@@ -1,0 +1,9 @@
+Repo: drsrennie-stack/medmasters-site (the MedMasters company site)
+Upload these three files to the repo root.
+
+index.html            The chalkcast card now says free to use, question banks from $39 a year.
+chalkcast.html        Free version, bank pricing ($39 one bank, $79 every bank, founders every bank for $39), and the 30-day rule.
+legal-policies.html   Section 4.4: no refund window for software tool subscriptions.
+
+NOT INCLUDED ON PURPOSE
+The Competency Practice page for students is left out, because the question banks are for instructors only.
