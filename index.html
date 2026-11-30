@@ -6,6 +6,18 @@
 <title>MedMasters Collaborative | Coaching and classroom tools for health science faculty</title>
 <meta name="description" content="Team-Based Learning coaching and classroom tools, including the chalkcast whiteboard recording studio, for medical and health science faculty.">
 <link rel="stylesheet" href="site.css">
+<style>
+/* Four coaching cards and the notes under them */
+.vl-grid.vl-four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.vl-grid.vl-four{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){.vl-grid.vl-four{grid-template-columns:1fr}}
+.vl-notes{margin:4px 0 18px;display:grid;gap:8px}
+.vl-gap{margin-top:34px}
+.vl-lead{margin:-6px 0 20px;font-size:16px;line-height:1.55;color:#0B1530;max-width:44em}
+.vl-notes p{margin:0;font-size:15px;line-height:1.55;color:#0B1530}
+.vl-notes a{color:#8B3A2E;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.vl-notes a:hover{color:#0B1530}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -93,7 +105,7 @@
 <!-- === COACHING INTRO === -->
 <div class="coach-intro" id="coaching">
   <div class="hero-eyebrow">Coaching · Team-Based Learning</div>
-  <h2 class="coach-headline">Build a deployable TBL component in <span class="accent">90 minutes</span>. The piece you actually need today.</h2>
+  <h2 class="coach-headline">Build a deployable TBL component in <span class="accent">two hours</span>. The piece you actually need today.</h2>
   <div class="hero-subhead coach-subhead">
     Team-Based Learning replaces passive lecture with structured team problem-solving and peer accountability. Project Lab sessions pair you with a TBL expert and an AI hub tool. Bring your content. Leave with a deployable, accessible, Canvas-ready artifact.
   </div>
@@ -129,7 +141,7 @@
 <!-- === HOW_IT_WORKS === -->
 <div class="hw-section">
   <div class="hw-eyebrow">How the build works</div>
-  <h2 class="hw-headline">From your <span class="accent">content</span> to your <span class="accent">classroom</span> in 90 minutes.</h2>
+  <h2 class="hw-headline">From your <span class="accent">content</span> to your <span class="accent">classroom</span> in two hours.</h2>
   <div class="hw-step">
     <div class="hw-num">01</div>
     <div class="hw-content">
@@ -162,30 +174,46 @@
 
 <!-- === VALUE_LADDER === -->
 <div class="vl-section" id="programs">
-  <div class="vl-eyebrow">Coaching · Three ways in</div>
+  <div class="vl-eyebrow">Coaching · Four ways in</div>
   <h2 class="vl-headline">Start with a <span class="accent">session</span>. Stay for a <span class="accent">system</span>.</h2>
-  <div class="vl-grid">
+  <div class="vl-grid vl-four">
     <div class="vl-card">
       <div class="vl-num">01</div>
       <div class="vl-tier">Project Lab</div>
-      <div class="vl-price">$147 first / $87 alumni</div>
-      <div class="vl-tagline">Build one active learning artifact in 90 minutes. Expert coaching plus an AI hub tool that handles the build.</div>
+      <div class="vl-price">$89 per session</div>
+      <div class="vl-tagline">Build one active learning piece in a two-hour live session, with expert coaching and an AI hub tool that handles the build.</div>
       <div class="vl-divider"></div>
       <div class="vl-includes">Includes</div>
       <ul class="vl-list">
-        <li>90-minute live session</li>
+        <li>2-hour live session, up to 8 people</li>
         <li>Generated HTML + accessible doc</li>
         <li>Canvas-ready embed</li>
-        <li>Your content, your branding</li>
+        <li>Follow-up review within 7 days</li>
       </ul>
-      <a href="https://www.medmasterscollaborative.com/medmasters-collaborative-programs#lab" target="_top" class="vl-cta cta-outline">Reserve a seat</a>
+      <a href="mailto:srennie@medmasterscollaborative.com?subject=Project%20Lab" class="vl-cta cta-outline">Ask for the next date</a>
+    </div>
+
+    <div class="vl-card">
+      <div class="vl-num">02</div>
+      <div class="vl-tier">Lab Pass</div>
+      <div class="vl-price">$290 a year · or $29 a month</div>
+      <div class="vl-tagline">A Project Lab every month, so you keep building all year at a lower price per session.</div>
+      <div class="vl-divider"></div>
+      <div class="vl-includes">Includes</div>
+      <ul class="vl-list">
+        <li>One Project Lab each month</li>
+        <li>Template library</li>
+        <li>Monthly office hour</li>
+        <li>Join in any month</li>
+      </ul>
+      <a href="mailto:srennie@medmasterscollaborative.com?subject=Lab%20Pass" class="vl-cta cta-outline">Ask about Lab Pass</a>
     </div>
 
     <div class="vl-card featured">
       <span class="vl-badge">Recommended</span>
-      <div class="vl-num">02</div>
+      <div class="vl-num">03</div>
       <div class="vl-tier">Project Sprint</div>
-      <div class="vl-price">$1,995 · 30 days</div>
+      <div class="vl-price">$579 · 30 days</div>
       <div class="vl-tagline">Build a complete TBL module in 30 days with weekly coaching and a cohort that holds you to it.</div>
       <div class="vl-divider"></div>
       <div class="vl-includes">Includes</div>
@@ -195,27 +223,56 @@
         <li>Faculty cohort + peer review</li>
         <li>Template library + checklist</li>
       </ul>
-      <a href="https://www.medmasterscollaborative.com/medmasters-collaborative-programs#sprint" target="_top" class="vl-cta cta-tc">Apply for next cohort</a>
+      <a href="mailto:srennie@medmasterscollaborative.com?subject=Project%20Sprint" class="vl-cta cta-tc">Apply for next cohort</a>
     </div>
 
     <div class="vl-card">
       <span class="vl-badge value">Best value</span>
-      <div class="vl-num">03</div>
+      <div class="vl-num">04</div>
       <div class="vl-tier">Annual Member</div>
-      <div class="vl-price">$5,995 · academic year</div>
+      <div class="vl-price">$1,495 · academic year</div>
       <div class="vl-tagline">Ten-month academic-year membership for faculty consistently shipping quality modules across their full course.</div>
       <div class="vl-divider"></div>
       <div class="vl-includes">Includes</div>
       <ul class="vl-list">
-        <li>10 monthly build cycles</li>
-        <li>Unlimited office hours</li>
-        <li>Complete course pathway</li>
-        <li>Priority community access</li>
+        <li>A Project Lab every month</li>
+        <li>Weekly office hours</li>
+        <li>A seat in every Project Sprint</li>
+        <li>Course planning call to start</li>
       </ul>
-      <a href="https://www.medmasterscollaborative.com/medmasters-collaborative-programs#annual" target="_top" class="vl-cta cta-nv">Schedule a fit call</a>
+      <a href="mailto:srennie@medmasterscollaborative.com?subject=Annual%20Member" class="vl-cta cta-nv">Schedule a fit call</a>
     </div>
   </div>
-  <div class="vl-aside">Need a custom 90-minute intensive? <a href="mailto:srennie@medmasterscollaborative.com?subject=Custom%201:1%20intensive">Book a 1:1 →</a></div>
+  <div class="vl-notes">
+    <p><strong>Bringing a whole department?</strong> Department chairs can email <a href="mailto:srennie@medmasterscollaborative.com?subject=Department%20pricing">srennie@medmasterscollaborative.com</a> for department pricing. <a href="for-departments.html" target="_top">See what is included</a>.</p>
+    <p><strong>New here?</strong> Start with the free <a href="project-build-workshop.html" target="_top">Project Build Workshop</a>.</p>
+  </div>
+  <div class="vl-eyebrow vl-gap">Custom builds · Done for you</div>
+  <h2 class="vl-headline">Bring me your biggest teaching <span class="accent">problem</span>.</h2>
+  <p class="vl-lead">I will propose a few solutions. We decide on one, and I build it. Here are examples of what a build can be.</p>
+  <div class="vl-grid vl-four">
+    <div class="vl-card">
+      <div class="vl-tier">Course Map page</div>
+      <div class="vl-price">$350</div>
+      <div class="vl-tagline">One page that organizes your whole course for students.</div>
+    </div>
+    <div class="vl-card">
+      <div class="vl-tier">Review game</div>
+      <div class="vl-price">$750</div>
+      <div class="vl-tagline">A question game loaded with your own questions.</div>
+    </div>
+    <div class="vl-card">
+      <div class="vl-tier">Interactive lesson or lab</div>
+      <div class="vl-price">$1,500</div>
+      <div class="vl-tagline">One multi-step activity that saves student progress.</div>
+    </div>
+    <div class="vl-card">
+      <div class="vl-tier">Custom app</div>
+      <div class="vl-price">Quoted, from $6,000</div>
+      <div class="vl-tagline">Larger tools with accounts and saved data.</div>
+    </div>
+  </div>
+  <div class="vl-notes"><p>Every build comes with an accessibility report and 30 days of fixes. <a href="custom-build.html" target="_top">Tell me your problem</a>.</p></div>
 </div>
 
 <!-- === ABOUT === -->
@@ -297,7 +354,7 @@
         <div class="faq-q">What exactly do I receive after a Project Lab session?</div>
         <div class="faq-toggle">+</div>
       </summary>
-      <div class="faq-a">Three things: a deployable interactive HTML artifact with a live URL ready for Canvas, an accessible companion document, and the underlying source files. You walk out of the 90-minute session with a working component, not a draft. Combine multiple Lab components over the semester, or move to Project Sprint to integrate them all into a complete TBL module across 30 days.</div>
+      <div class="faq-a">Three things: a deployable interactive HTML artifact with a live URL ready for Canvas, an accessible companion document, and the underlying source files. You walk out of the two-hour session with a working component, not a draft. Combine multiple Lab components over the semester, or move to Project Sprint to integrate them all into a complete TBL module across 30 days.</div>
     </details>
     
     <details class="faq-item">
@@ -354,7 +411,7 @@
   <div class="cta-benefits">
     <div class="cta-benefit">
       <div class="cta-benefit-num">01 · Founding price</div>
-      <div class="cta-benefit-text">Pay alumni rate ($87 vs $147) from day one. That pricing is locked in permanently.</div>
+      <div class="cta-benefit-text">Founding members keep their starting price for as long as they stay enrolled.</div>
     </div>
     <div class="cta-benefit">
       <div class="cta-benefit-num">02 · A voice in the roadmap</div>
