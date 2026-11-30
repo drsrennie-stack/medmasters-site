@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Build Workshop for teachers | MedMasters Collaborative</title>
+<meta name="description" content="A hands-on workshop where teachers and faculty build a working solution to a problem in their own course. Tell us if you are interested and whether you would come in person or online.">
+<link rel="stylesheet" href="site.css">
+<style>
+.ws-hero{background:#060A18;color:#FFFFFF;padding:56px max(40px,5vw) 64px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center}
+.ws-hero h1{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:800;font-size:clamp(32px,4.2vw,54px);line-height:1.08;letter-spacing:-0.01em;color:#FFFFFF;margin:0 0 18px}
+.ws-hero .ws-sub{font-size:18px;line-height:1.6;color:#E7E9EF;max-width:34em;margin:0 0 14px}
+.ws-hero .ws-by{font-size:15px;color:#E7E9EF;margin:18px 0 0}
+.ws-hero .ws-by b{color:#FFFFFF}
+.ws-card{background:#FFFFFF;color:#1B2336;border-radius:12px;padding:32px 30px 28px;box-shadow:0 18px 50px rgba(0,0,0,0.45)}
+.ws-card h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:800;font-size:25px;line-height:1.2;color:#060B1A;margin:0}
+.ws-card>p{color:#3A4256;margin:10px 0 20px;font-size:16px;line-height:1.55}
+.ws-card .ws-fine{font-size:14px;color:#3A4256;margin:16px 0 0}
+.ws-card a:focus-visible,.ws-card input:focus-visible,.ws-card button:focus-visible,.ws-card h2:focus-visible{outline:3px solid #8B3A2E;outline-offset:3px}
+.cc-form .kajabi-form--inline,.cc-form form,.cc-form .kajabi-form__content{background:transparent !important;padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;max-width:none !important;width:100% !important}
+.cc-form .kajabi-form__title,.cc-form .kajabi-form__subtitle{display:none !important}
+.cc-form fieldset{border:0 !important;padding:0 !important;margin:0 !important;min-width:0;display:grid !important;gap:14px}
+.cc-form .kajabi-form__form-item{margin:0 !important;padding:0 !important}
+.cc-form label.cc-lab,.cc-form .radio-buttons-field>label{display:block;font-size:13px;font-weight:700;color:#060B1A !important;margin:0 0 6px;letter-spacing:0.02em}
+.cc-form input[type="text"],.cc-form input[type="email"]{width:100% !important;height:auto !important;background:#FFFFFF !important;color:#060B1A !important;border:1px solid #5B6478 !important;border-radius:4px !important;padding:14px 16px !important;font-family:inherit !important;font-size:16px !important;line-height:1.3 !important;box-shadow:none !important;margin:0 !important}
+.cc-form .radio{margin:0 !important;padding:0 !important}
+.cc-form .radio label{display:flex !important;align-items:center;gap:12px;min-height:44px;padding:4px 0 !important;margin:0 !important;font-size:16px;font-weight:400;color:#1B2336 !important;cursor:pointer}
+.cc-form .radio .overlay{display:none !important}
+.cc-form .radio input[type="radio"]{appearance:auto !important;-webkit-appearance:radio !important;position:static !important;opacity:1 !important;width:20px !important;height:20px !important;margin:0 !important;flex:none;accent-color:#8B3A2E}
+.cc-form .radio .text{color:#1B2336 !important}
+.cc-form .kajabi-form__btn{display:block;width:100% !important;background:#8B3A2E !important;color:#FFFFFF !important;border:0 !important;border-radius:6px !important;padding:18px 26px !important;font-family:'Plus Jakarta Sans',Arial,sans-serif !important;font-size:15px !important;font-weight:700 !important;letter-spacing:0.08em;text-transform:uppercase;line-height:1.2 !important;cursor:pointer;margin:6px 0 0 !important;box-shadow:none !important}
+.cc-form .kajabi-form__btn:hover{background:#6F2C22 !important}
+.cc-form .parsley-errors-list,.cc-form [class^="parsley-errors"]{list-style:none !important;margin:6px 0 0 !important;padding:0 !important;color:#8B1E12 !important;font-size:14px !important}
+@media (max-width:900px){.ws-hero{grid-template-columns:1fr;padding:40px 24px 48px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <a href="index.html" target="_top" class="site-logo" aria-label="MedMasters Collaborative home">
+    <svg viewBox="0 0 720 200" role="img" aria-hidden="true">
+      <g transform="translate(0, 18)">
+        <g transform="translate(60, 0) rotate(8 0 130)">
+          <circle cx="0" cy="20" r="10" fill="#0B1530"/>
+          <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#0B1530"/>
+        </g>
+        <g transform="translate(100, 0)">
+          <circle cx="0" cy="10" r="11" fill="#8B3A2E"/>
+          <path d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z" fill="#8B3A2E"/>
+        </g>
+        <g transform="translate(140, 0) rotate(-8 0 130)">
+          <circle cx="0" cy="20" r="10" fill="#C9A14A"/>
+          <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#C9A14A"/>
+        </g>
+      </g>
+      <g transform="translate(240, 0)">
+        <text x="0" y="118" font-size="80" font-weight="800" letter-spacing="-2" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">
+          <tspan fill="#0B1530">Med</tspan><tspan fill="#8B3A2E">Masters</tspan>
+        </text>
+        <text x="0" y="165" font-size="22" font-weight="700" letter-spacing="6" fill="#0B1530" opacity="0.78" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">COLLABORATIVE</text>
+      </g>
+    </svg>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html#coaching" target="_top">Coaching</a>
+    <a href="index.html#tools" target="_top">Tools</a>
+    <a href="index.html#about" target="_top">About</a>
+    <a href="index.html#faq" target="_top">FAQ</a>
+    <a class="nav-login" href="https://www.medmasterscollaborative.com/library" target="_top">Member login</a>
+  </nav>
+</header>
+<main id="main">
+<div class="ws-hero">
+  <div>
+    <div class="prob-eyebrow">Project Build Workshop · For teachers and faculty</div>
+    <h1>Bring a teaching problem. Build the <span class="accent-light">solution</span>.</h1>
+    <p class="ws-sub">Most of us have something in our course we wish worked better: a study tool students would use, a practice set, a way to track who is falling behind. In this workshop you pick one of those and build a working first version of it.</p>
+    <p class="ws-sub">You work in a small team, the same way my students do in team-based learning. I am gauging interest before I set a date, and the first workshop will be free.</p>
+
+    <p class="ws-by">Led by <b>Dr. Sharilyn Rennie</b>, who builds the tools she uses in her own anatomy and physiology courses.</p>
+  </div>
+  <div class="ws-card">
+    <h2 id="join" tabindex="-1">Tell me you are interested</h2>
+    <p>This is an interest list, not a registration. Add your name, and tell me whether you would come in person or online.</p>
+    <div class="cc-form">
+      <script src="https://www.medmasterscollaborative.com/forms/2149798891/embed.js"></script>
+    </div>
+    <p class="ws-fine">You will get one email asking you to confirm your address. After that I will only write when there is a date to share. Unsubscribe any time. I never sell your email.</p>
+  </div>
+</div>
+<div class="hw-section">
+  <div class="hw-eyebrow">How the workshop runs</div>
+  <h2 class="hw-headline">One problem. One <span class="accent">build</span>.</h2>
+  <div class="hw-step"><div class="hw-num">01</div><div class="hw-content"><div class="hw-title">Bring one problem from your course.</div><div class="hw-desc">Something specific, such as students who do not practice between classes, or feedback that takes you too long to give.</div></div></div>
+  <div class="hw-step"><div class="hw-num">02</div><div class="hw-content"><div class="hw-title">Work in a small team.</div><div class="hw-desc">Teams talk through each problem first, so you start building with a clear plan.</div></div></div>
+  <div class="hw-step"><div class="hw-num">03</div><div class="hw-content"><div class="hw-title">Build it with guidance.</div><div class="hw-desc">We use AI tools to do the coding, so you do not need to know how to code. You make the teaching decisions.</div></div></div>
+  <div class="hw-step"><div class="hw-num">04</div><div class="hw-content"><div class="hw-title">Leave with a first version.</div><div class="hw-desc">The goal is that you walk out with something you can try with students, and know how to keep improving it.</div></div></div>
+</div>
+
+</main>
+<footer class="footer-section">
+  <div class="footer-top">
+    <div>
+      <a href="index.html" target="_top" class="footer-logo" aria-label="MedMasters Collaborative home">
+        <svg viewBox="0 0 720 200" role="img" aria-hidden="true">
+          <g transform="translate(0, 18)">
+            <g transform="translate(60, 0) rotate(8 0 130)">
+              <circle cx="0" cy="20" r="10" fill="#F5F1E8"/>
+              <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#F5F1E8"/>
+            </g>
+            <g transform="translate(100, 0)">
+              <circle cx="0" cy="10" r="11" fill="#8B3A2E"/>
+              <path d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z" fill="#8B3A2E"/>
+            </g>
+            <g transform="translate(140, 0) rotate(-8 0 130)">
+              <circle cx="0" cy="20" r="10" fill="#C9A14A"/>
+              <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#C9A14A"/>
+            </g>
+          </g>
+          <g transform="translate(240, 0)">
+            <text x="0" y="118" font-size="80" font-weight="800" letter-spacing="-2" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">
+              <tspan fill="#F5F1E8">Med</tspan><tspan fill="#8B3A2E">Masters</tspan>
+            </text>
+            <text x="0" y="165" font-size="22" font-weight="700" letter-spacing="6" fill="#F5F1E8" opacity="0.78" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">COLLABORATIVE</text>
+          </g>
+        </svg>
+      </a>
+      <div class="footer-tagline">Coaching and classroom tools for medical and health science faculty.</div>
+    </div>
+    <div>
+      <div class="footer-col-header">Coaching</div>
+      <a class="footer-link" href="index.html#programs" target="_top">Project Lab</a>
+      <a class="footer-link" href="index.html#programs" target="_top">Project Sprint</a>
+      <a class="footer-link" href="index.html#programs" target="_top">Annual Member</a>
+    </div>
+    <div>
+      <div class="footer-col-header">Tools</div>
+      <a class="footer-link" href="chalkcast.html" target="_top">chalkcast</a>
+      <a class="footer-link" href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">Try the chalkcast demo</a>
+    </div>
+    <div>
+      <div class="footer-col-header">Resources</div>
+      <a class="footer-link" href="https://www.medmasterscollaborative.com/free-primer" target="_top">Free TBL primer</a>
+      <a class="footer-link" href="index.html#faq" target="_top">FAQ</a>
+      <a class="footer-link" href="index.html#about" target="_top">About Sharilyn</a>
+    </div>
+    <div>
+      <div class="footer-col-header">Connect</div>
+      <a class="footer-link" href="mailto:srennie@medmasterscollaborative.com">Email</a>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61589619240720" class="footer-icon" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sharilyn-rennie-3921124" class="footer-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-header">Legal &amp; policies</div>
+      <a class="footer-link" href="legal-policies.html" target="_top">Privacy, terms, and refunds</a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2026 MedMasters Collaborative, LLC</div>
+    <div class="footer-cohort">Coaching and classroom tools</div>
+  </div>
+</footer>
+<script>
+/* Kajabi's form arrives with placeholder-only fields. Add visible labels, name the choice group, and set the button text. */
+(function(){var n=0,t=setInterval(function(){var w=document.querySelector('.cc-form');if(!w||++n>40){clearInterval(t);return}
+var a=w.querySelector('input[type="text"]:not([name="website_url"])'),b=w.querySelector('input[type="email"]');if(!b)return;clearInterval(t);
+function lab(el,txt,id,ac){if(!el)return;if(!el.id)el.id=id;el.setAttribute('autocomplete',ac);el.removeAttribute('placeholder');var l=document.createElement('label');l.className='cc-lab';l.htmlFor=el.id;l.textContent=txt;el.parentNode.insertBefore(l,el)}
+lab(a,'Name','cc-name','name');lab(b,'Email','cc-email','email');
+var g=w.querySelector('.radio-buttons-field');if(g){var gl=g.querySelector(':scope > label');if(gl){gl.id='cc-format';gl.removeAttribute('for');g.setAttribute('role','radiogroup');g.setAttribute('aria-labelledby','cc-format');if(!/\?$/.test(gl.textContent.trim()))gl.textContent=gl.textContent.trim()+'?'}}
+var btn=w.querySelector('.kajabi-form__btn');if(btn){if(btn.tagName==='INPUT')btn.value='Add me to the list';else btn.textContent='Add me to the list'}},250)})();
+/* Tells a page that embeds this one how tall it is, so the frame fits with no inner scroll bar. */
+(function(){function send(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);parent.postMessage({id:'medmasters-build-workshop',type:'iframe-height',height:h},'*');}
+window.addEventListener('load',send);window.addEventListener('resize',send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}send();})();
+</script>
+</body>
+</html>
