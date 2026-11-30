@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TBL facilitation software waitlist | MedMasters Collaborative</title>
-<meta name="description" content="Dr. Sharilyn Rennie is building software for running team-based learning in class. Join the waitlist to hear when it is ready to try.">
+<meta name="description" content="Dr. Sharilyn Rennie is building software for running team-based learning in class, with real-time stats planned. Join the waitlist for early access and help shape it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -55,6 +55,7 @@ h1 span{color:#8B3A2E}
 .cc-form .kajabi-form__btn{display:block;width:100% !important;background:#8B3A2E !important;color:#FFFFFF !important;border:0 !important;border-radius:6px !important;padding:18px 26px !important;font-family:'Plus Jakarta Sans',Arial,sans-serif !important;font-size:15px !important;font-weight:700 !important;letter-spacing:0.08em;text-transform:uppercase;line-height:1.2 !important;cursor:pointer;margin:6px 0 0 !important;box-shadow:none !important}
 .cc-form .kajabi-form__btn:hover{background:#6F2C22 !important}
 .cc-form .parsley-errors-list,.cc-form [class^="parsley-errors"]{list-style:none !important;margin:6px 0 0 !important;padding:0 !important;color:#8B1E12 !important;font-size:14px !important}
+.cc-form textarea{width:100% !important;min-height:96px;background:#FFFFFF !important;color:#060B1A !important;border:1px solid #5B6478 !important;border-radius:4px !important;padding:12px 16px !important;font-family:inherit !important;font-size:16px !important;line-height:1.4 !important;box-shadow:none !important;margin:0 !important;resize:vertical}
 </style>
 </head>
 <body>
@@ -86,14 +87,14 @@ h1 span{color:#8B3A2E}
   <div>
     <p class="eyebrow">Team-based learning · Software waitlist</p>
     <h1>Run team-based learning from <span>one place</span>.</h1>
-    <p class="lede">I am building the facilitation software I want for my own classroom. It is not ready yet. Join the waitlist and I will tell you when there is something to try.</p>
-    <ul class="pills"><li>In development</li><li>For TBL instructors</li></ul>
-    <ol class="steps"><li><span class="n" aria-hidden="true">01</span><span>Individual readiness tests, on each student's own device.</span></li><li><span class="n" aria-hidden="true">02</span><span>Team readiness tests, with teams seeing right away whether they were correct.</span></li><li><span class="n" aria-hidden="true">03</span><span>Application activities, with every team reporting at the same time.</span></li></ol>
+    <p class="lede">I am building the facilitation software I want for my own classroom, and I would like your help shaping it. Join the waitlist for early access, and tell me what would make a difference for you.</p>
+    <ul class="pills"><li>Early access for the waitlist</li><li>Real-time stats planned</li></ul>
+    <ol class="steps"><li><span class="n" aria-hidden="true">01</span><span>Individual and team readiness tests, with teams seeing right away whether they were correct.</span></li><li><span class="n" aria-hidden="true">02</span><span>Application activities, with every team reporting at the same time.</span></li><li><span class="n" aria-hidden="true">03</span><span>Real-time stats, so you can see how each team is doing while the session runs.</span></li></ol>
     <p class="by">From <b>Dr. Sharilyn Rennie</b>, MedMasters Collaborative.</p>
   </div>
   <div class="ws-card">
     <h2 id="join" tabindex="-1">Join the waitlist</h2>
-    <p>Add your name and email. I may ask what you need from it while I build.</p>
+    <p>Add your name and email, and tell me a little about how you teach.</p>
     <div class="cc-form">
       <script src="https://www.medmasterscollaborative.com/forms/2149798889/embed.js"></script>
     </div>
@@ -109,6 +110,7 @@ var a=w.querySelector('input[type="text"]:not([name="website_url"])'),b=w.queryS
 function lab(el,txt,id,ac){if(!el)return;if(!el.id)el.id=id;el.setAttribute('autocomplete',ac);el.removeAttribute('placeholder');var l=document.createElement('label');l.className='cc-lab';l.htmlFor=el.id;l.textContent=txt;el.parentNode.insertBefore(l,el)}
 lab(a,'Name','cc-name','name');lab(b,'Email','cc-email','email');
 w.querySelectorAll('.radio-buttons-field').forEach(function(g,i){var gl=g.querySelector(':scope > label');if(gl){gl.id='cc-group-'+i;gl.removeAttribute('for');g.setAttribute('role','radiogroup');g.setAttribute('aria-labelledby',gl.id);if(!/\?$/.test(gl.textContent.trim()))gl.textContent=gl.textContent.trim()+'?'}});
+w.querySelectorAll('textarea').forEach(function(ta,i){var q=ta.getAttribute('placeholder');if(!q)return;if(!ta.id)ta.id='cc-area-'+i;ta.removeAttribute('placeholder');var l=document.createElement('label');l.className='cc-lab';l.htmlFor=ta.id;l.textContent=q+(ta.required?'':' (optional)');ta.parentNode.insertBefore(l,ta)});
 var btn=w.querySelector('.kajabi-form__btn');if(btn){if(btn.tagName==='INPUT')btn.value='Join the waitlist';else btn.textContent='Join the waitlist'}},250)})();
 /* Tells a page that embeds this one how tall it is, so the frame fits with no inner scroll bar. */
 (function(){function send(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);parent.postMessage({id:'medmasters-tbl-waitlist',type:'iframe-height',height:h},'*');}
