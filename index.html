@@ -1,515 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedMasters Collaborative | Coaching and classroom tools for health science faculty</title>
-<meta name="description" content="Team-Based Learning coaching and classroom tools, including the chalkcast whiteboard recording studio, for medical and health science faculty.">
-<link rel="stylesheet" href="site.css">
+<title>MedMasters Collaborative | Coaching, classroom tools and Launch Studio</title>
+<meta name="description" content="MedMasters Collaborative: Team-Based Learning coaching and classroom tools for health science faculty, and Launch Studio websites and marketing for small businesses and clinics.">
+<!--
+  NOTES FOR DR. RENNIE
+  1. Dark tone: charcoal #1B1B1D everywhere (decided Dec 12).
+  2. Launch Studio links point to the Kajabi page /launch-studio-medmasters-collaborative . Confirm it is published.
+  3. Student programs (STAT Success, NCLEX tools) removed until they are ready.
+  4. Full coaching details (all four plans, evidence, faculty FAQ, primer signup) now live in coaching.html.
+     Make a Kajabi page at /coaching that embeds coaching.html (iframe id medmasters-coaching).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Four coaching cards and the notes under them */
-.vl-grid.vl-four{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1100px){.vl-grid.vl-four{grid-template-columns:1fr 1fr}}
-@media (max-width:800px){.vl-grid.vl-four{grid-template-columns:1fr}}
-.vl-notes{margin:4px 0 18px;display:grid;gap:8px}
-.vl-gap{margin-top:34px}
-.vl-lead{margin:-6px 0 20px;font-size:16px;line-height:1.55;color:#0B1530;max-width:44em}
-.vl-notes p{margin:0;font-size:15px;line-height:1.55;color:#0B1530}
-.vl-notes a{color:#8B3A2E;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.vl-notes a:hover{color:#0B1530}
+:root{
+  color-scheme:light;
+  --dk:#1B1B1D;      /* one dark tone for every dark band and main text */
+  --ox:#8B3A2E;      /* MedMasters oxblood, on white */
+  --ox-dk:#6F2D23;
+  --terra:#AD4D3F;   /* almost maroon, big numbers on dark */
+  --gold:#C9A14A;
+  --champ:#D9BC82;
+  --light:#F5F1E8;
+  --soft:#CFCFD3;
+  --grey:#4A4A4F;
+  --line:#E5E5E7;
+  --dline:rgba(201,161,74,.30);
+  --f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--dk);font:400 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(30px,3.8vw,44px);max-width:22ch}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+em.s{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;font-size:1.08em;color:var(--ox)}
+.dark em.s{color:var(--champ)}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
+section{padding:clamp(64px,9vw,112px) 0}
+.eb{font:700 12px/1.4 var(--f);letter-spacing:.28em;text-transform:uppercase;color:var(--ox);margin:0 0 20px}
+.dark .eb{color:var(--gold)}
+.sub{font-size:18px;color:var(--grey);max-width:58ch;margin:20px 0 0}
+.dark{background:var(--dk);color:var(--light)}
+.dark .sub{color:var(--soft)}
+.rule{width:48px;height:1px;border:0;background:var(--gold);margin:32px 0}
+.num{font:800 clamp(44px,5vw,60px)/1 var(--f);letter-spacing:-.03em;color:var(--ox)}
+.dark .num{color:var(--terra)}
+
+
+/* skip + focus */
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--dk);color:var(--light);padding:12px 20px;font:700 13px var(--f);letter-spacing:.06em;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px;border-radius:2px}
+.dark :focus-visible,footer :focus-visible{outline-color:var(--champ)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;border-radius:4px;transition:background 200ms ease,color 200ms ease,border-color 200ms ease}
+.btn.ox{background:var(--ox);border-color:var(--ox);color:#fff}
+.btn.ox:hover{background:var(--ox-dk);border-color:var(--ox-dk)}
+.btn.out{background:#fff;border-color:#B9BCC6;color:var(--dk)}
+.btn.out:hover{border-color:var(--dk)}
+.btn.gold{background:transparent;border-color:var(--gold);color:var(--champ)}
+.btn.gold:hover{background:var(--gold);color:var(--dk)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.tl{font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ox);border-bottom:1px solid currentColor;padding-bottom:4px}
+.tl:hover{color:var(--dk)}
+.dark .tl{color:var(--champ)}
+.dark .tl:hover{color:#fff}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
+.logo{display:block;text-decoration:none}
+.logo svg{height:62px;width:auto;display:block}
+.lg-ink{fill:var(--dk)}
+.lg-ox{fill:var(--ox)}
+.lg-gold{fill:var(--gold)}
+footer .lg-ink{fill:var(--light)}
+nav.main ul{list-style:none;display:flex;align-items:center;gap:2px;margin:0;padding:0}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font:700 12px var(--f);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--dk)}
+nav.main a:hover{color:var(--ox)}
+nav.main .login{margin-left:10px;border:1px solid var(--dk);border-radius:4px;padding:0 18px}
+nav.main .login:hover{background:var(--dk);color:#fff}
+.menu-btn{display:none;min-height:44px;padding:0 16px;background:#fff;border:1px solid var(--dk);border-radius:4px;color:var(--dk);font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+@media(max-width:1000px){
+  .menu-btn{display:inline-flex;align-items:center}
+  nav.main{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch;padding:8px 20px 20px}
+  nav.main .login{margin:8px 0 0;justify-content:center}
+  .logo svg{height:48px}
+}
+
+/* hero */
+.hero{padding:clamp(80px,11vw,140px) 0 0;text-align:center}
+.hero h1{max-width:16ch;margin:0 auto;color:#fff}
+.hero .sub{margin:28px auto 0;max-width:60ch}
+.hero .ctas{justify-content:center;margin-top:40px}
+.figs{display:block;margin:0 auto 34px;height:64px;width:auto}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(64px,8vw,100px);border-top:1px solid var(--dline);text-align:left}
+.doors a{display:block;padding:30px 26px 40px;border-left:1px solid var(--dline);text-decoration:none;transition:background 200ms ease}
+.doors a:first-child{border-left:0}
+.doors a:hover{background:rgba(255,255,255,.04)}
+.doors .num{font-size:40px;margin-bottom:16px}
+.doors h2{color:#fff;font-size:18px;margin-bottom:8px}
+.doors p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.doors .go{display:inline-block;margin-top:16px;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
+@media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.doors a{border-left:0;border-top:1px solid var(--dline);padding:26px 0 30px}.doors a:first-child{border-top:0}}
+
+/* educators */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:56px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:transform 200ms ease,box-shadow 200ms ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+@media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+.card .body{padding:30px 30px 34px}
+.tag{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+.card h3{font-size:26px;margin-bottom:6px}
+.price{font-weight:700;color:var(--ox);margin:0 0 14px;font-size:15px}
+.card p{color:var(--grey);font-size:16px}
+.card .ctas{margin-top:22px}
+.ladder{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ladder li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ladder h3{font-size:19px}
+.ladder .amt{font-weight:700;color:var(--ox);font-size:15px;text-align:right;white-space:nowrap}
+.ladder p{grid-column:1/-1;margin:0;color:var(--grey);font-size:15px}
+.ladder .rec{display:inline-block;margin-left:10px;padding:3px 10px;border:1px solid var(--gold);border-radius:3px;font:700 10px var(--f);letter-spacing:.2em;text-transform:uppercase;color:#7a5f22;vertical-align:middle}
+.side-h{font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
+.more{margin-top:26px;display:flex;flex-wrap:wrap;gap:22px}
+
+/* launch studio band */
+.ls-mark{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin-bottom:34px}
+.ls-mark b{font:600 clamp(22px,2.6vw,30px)/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:#fff;padding-left:.3em}
+.ls-mark span{font:700 12px/1 var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:12px;padding-left:.3em}
+.ls{text-align:center;padding-bottom:0}
+.ls h2{margin:0 auto;max-width:18ch;color:#fff}
+.ls .sub{margin:24px auto 0}
+.arc{display:block;width:100%;height:auto;margin-top:56px}
+.arc text{font-family:var(--f);font-size:12px;font-weight:700;letter-spacing:.28em;fill:var(--soft)}
+.arc .now{fill:var(--champ)}
+.arc .ring{stroke:var(--dk)}
+@media (prefers-reduced-motion:no-preference){
+  .arc .path{stroke-dasharray:1400;stroke-dashoffset:1400}
+  .arc.on .path{animation:draw 2.4s ease .2s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:left;border-top:1px solid var(--dline)}
+.cols>div{padding:34px 28px 10px;border-left:1px solid var(--dline)}
+.cols>div:first-child{padding-left:0;border-left:0}
+.cols h3{color:#fff;margin-bottom:10px}
+.cols p{color:var(--soft);font-size:15px;margin:0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{padding:26px 0 0;border-left:0;border-top:1px solid var(--dline)}.cols>div:first-child{border-top:0}}
+.sig{font:italic 500 clamp(22px,2.4vw,28px)/1.35 var(--serif);color:var(--champ);max-width:34ch;margin:64px auto 0}
+.ls .ctas{justify-content:center;margin-top:36px}
+.ls-end{height:clamp(64px,9vw,112px)}
+
+/* standards */
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin-top:52px}
+.grid4>div{padding:34px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid4>div:nth-child(2n){border-right:0}
+.grid4>div:nth-last-child(-n+2){border-bottom:0}
+.grid4 .num{font-size:44px;margin-bottom:16px}
+.grid4 h3{margin-bottom:8px}
+.grid4 p{color:var(--grey);margin:0;font-size:16px}
+@media(max-width:720px){.grid4{grid-template-columns:minmax(0,1fr)}.grid4>div{border-right:0}.grid4>div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.about h2{color:#fff}
+.about p{color:var(--soft)}
+.about .quote{font:italic 500 26px/1.35 var(--serif);color:var(--champ);margin:30px 0 0;padding-top:26px;border-top:1px solid var(--dline)}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}}
+
+/* contact */
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:52px}
+.paths .card .body{padding:36px}
+.paths h3{font-size:24px;margin-bottom:10px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.mail{margin-top:40px;color:var(--grey);font-size:16px}
+.mail a{color:var(--ox);font-weight:700}
+
+/* footer */
+footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:36px}
+.ft .logo svg{height:56px}
+.ft p{color:var(--soft);font-size:15px;margin:18px 0 0;max-width:30ch}
+.ft h2{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li a{display:inline-block;padding:6px 0;color:var(--soft);font-size:15px;text-decoration:none}
+.ft li a:hover{color:#fff;text-decoration:underline}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--dline);font-size:13px;color:var(--soft)}
+@media(max-width:900px){.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft>div:first-child{grid-column:1/-1}}
+
+/* gentle reveal */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity 700ms ease,transform 700ms ease}
+  .js .rv.in{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<a href="#main" class="skip-link">Skip to main content</a>
-<header class="site-header">
-  <a href="https://www.medmasterscollaborative.com/" target="_top" class="site-logo" aria-label="MedMasters Collaborative home">
-    <svg viewBox="0 0 720 200" role="img" aria-hidden="true">
-      <g transform="translate(0, 18)">
-        <g transform="translate(60, 0) rotate(8 0 130)">
-          <circle cx="0" cy="20" r="10" fill="#0B1530"/>
-          <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#0B1530"/>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a href="https://www.medmasterscollaborative.com/" target="_top" class="logo" aria-label="MedMasters Collaborative home">
+      <svg viewBox="0 0 720 200" aria-hidden="true">
+        <g transform="translate(0, 18)">
+          <g transform="translate(60, 0) rotate(8 0 130)"><circle cx="0" cy="20" r="10" class="lg-ink"/><path class="lg-ink" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
+          <g transform="translate(100, 0)"><circle cx="0" cy="10" r="11" class="lg-ox"/><path class="lg-ox" d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z"/></g>
+          <g transform="translate(140, 0) rotate(-8 0 130)"><circle cx="0" cy="20" r="10" class="lg-gold"/><path class="lg-gold" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
         </g>
-        <g transform="translate(100, 0)">
-          <circle cx="0" cy="10" r="11" fill="#8B3A2E"/>
-          <path d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z" fill="#8B3A2E"/>
+        <g transform="translate(240, 0)">
+          <text x="0" y="118" font-size="80" font-weight="800" letter-spacing="-2" font-family="'Plus Jakarta Sans', system-ui, sans-serif"><tspan class="lg-ink">Med</tspan><tspan class="lg-ox">Masters</tspan></text>
+          <text x="0" y="165" font-size="22" font-weight="700" letter-spacing="6" class="lg-ink" opacity="0.78" font-family="'Plus Jakarta Sans', system-ui, sans-serif">COLLABORATIVE</text>
         </g>
-        <g transform="translate(140, 0) rotate(-8 0 130)">
-          <circle cx="0" cy="20" r="10" fill="#C9A14A"/>
-          <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#C9A14A"/>
-        </g>
-      </g>
-      <g transform="translate(240, 0)">
-        <text x="0" y="118" font-size="80" font-weight="800" letter-spacing="-2" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">
-          <tspan fill="#0B1530">Med</tspan><tspan fill="#8B3A2E">Masters</tspan>
-        </text>
-        <text x="0" y="165" font-size="22" font-weight="700" letter-spacing="6" fill="#0B1530" opacity="0.78" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">COLLABORATIVE</text>
-      </g>
-    </svg>
-  </a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="#coaching">Coaching</a>
-    <a href="#tools">Tools</a>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
-    <a class="nav-login" href="https://www.medmasterscollaborative.com/library" target="_top">Member login</a>
-  </nav>
+      </svg>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#educators">Educators</a></li>
+        <li><a href="#launch">Launch Studio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="login" href="https://www.medmasterscollaborative.com/library" target="_top">Member login</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
+
 <main id="main">
 
-
 <!-- === HERO === -->
-<div class="hero-card">
-  <div class="hero-content">
-    <div class="hero-eyebrow">Active learning · Medical &amp; Health Science Faculty</div>
-    <h1 class="hero-headline">
-      <span class="accent">Coaching</span> and classroom <span class="accent">tools</span> for faculty who teach actively.
-    </h1>
-    <div class="hero-subhead">
-      Build your course with an expert beside you, or pick up a tool your students can use this week.
+<section class="hero dark" aria-labelledby="hero-title">
+  <div class="wrap">
+    <svg class="figs" viewBox="-30 0 200 150" role="img" aria-label="Three figures standing together, the MedMasters Collaborative mark">
+      <g transform="translate(0, 0) rotate(8 0 130)"><circle cx="0" cy="20" r="10" fill="#F5F1E8"/><path fill="#F5F1E8" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
+      <g transform="translate(40, 0)"><circle cx="0" cy="10" r="11" fill="#AD4D3F"/><path fill="#AD4D3F" d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z"/></g>
+      <g transform="translate(80, 0) rotate(-8 0 130)"><circle cx="0" cy="20" r="10" fill="#C9A14A"/><path fill="#C9A14A" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
+    </svg>
+    <p class="eb">MedMasters Collaborative</p>
+    <h1 id="hero-title">Built by an educator. <em class="s">Made to work.</em></h1>
+    <p class="sub">Clinical training, classroom experience and hands-on building, in one studio. Coaching and classroom tools for health science faculty, and Launch Studio for small businesses ready to grow.</p>
+    <div class="ctas">
+      <a class="btn gold" href="#educators">I teach</a>
+      <a class="btn ox" href="#launch">I run a business</a>
     </div>
-    <div class="hero-ctas">
-      <a href="#coaching" class="cta-primary">Build with coaching</a>
-      <a href="#tools" class="cta-secondary">See the tools</a>
-    </div>
-  </div>
-</div>
 
-<!-- === TOOLS === -->
-<div class="tools-section" id="tools">
-  <div class="tools-eyebrow">Tools for your classroom</div>
-  <h2 class="tools-headline">Ready to use with your <span class="accent">students</span> this week.</h2>
-  <div class="tools-grid">
-    <div class="tool-card">
-      <a href="https://www.medmasterscollaborative.com/chalkcast" target="_top" class="tool-img"><img src="images/chalkcast-board.jpg" width="1000" height="590" alt="chalkcast: a student's whiteboard with a blood flow diagram, a camera circle, and a rubric"></a>
-      <div class="tool-body">
-        <div class="tool-num">01</div>
-        <div class="tool-name">chalkcast</div>
-        <div class="tool-price">Free to use. Question banks from $39 a year.</div>
-        <div class="tool-text">A whiteboard recording studio for graded teaching assignments. Students draw, explain their reasoning on camera, and turn in a video you can grade. The recorder is free with your own problems, and membership adds question banks and one-attempt assignment defense. No student accounts, and no student names or videos are stored.</div>
-        <div class="tool-ctas">
-          <a href="https://www.medmasterscollaborative.com/chalkcast" target="_top" class="cta-primary">See chalkcast</a>
-          <a href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener" class="cta-secondary">Try the one-minute demo</a>
+    <nav class="doors" aria-label="Ways to work with MedMasters">
+      <a href="#educators">
+        <div class="num" aria-hidden="true">01</div>
+        <h2>Faculty coaching</h2>
+        <p>Team-Based Learning coaching. Build a deployable piece in two hours or a full module in 30 days.</p>
+        <span class="go">See coaching</span>
+      </a>
+      <a href="#tools">
+        <div class="num" aria-hidden="true">02</div>
+        <h2>Classroom tools</h2>
+        <p>chalkcast, a whiteboard recording studio for graded teaching assignments. Free to use.</p>
+        <span class="go">See the tools</span>
+      </a>
+      <a href="#launch">
+        <div class="num" aria-hidden="true">03</div>
+        <h2>Launch Studio</h2>
+        <p>Websites, online booking and monthly marketing for small businesses and clinics.</p>
+        <span class="go">Explore Launch Studio</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- === EDUCATORS === -->
+<section id="educators" aria-labelledby="edu-title">
+  <div class="wrap">
+    <p class="eb rv">For faculty</p>
+    <h2 id="edu-title" class="rv">Coaching and tools for faculty who <em class="s">teach actively.</em></h2>
+    <p class="sub rv">Build your course with an expert beside you, or pick up a tool your students can use this week. Each tool starts in my own anatomy and physiology classes before it is offered here.</p>
+
+    <div class="split">
+      <article class="card rv" id="tools" aria-labelledby="cc-title">
+        <a href="https://www.medmasterscollaborative.com/chalkcast" target="_top" tabindex="-1" aria-hidden="true"><img src="images/chalkcast-board.jpg" width="1000" height="590" alt=""></a>
+        <div class="body">
+          <p class="tag">Classroom tool</p>
+          <h3 id="cc-title">chalkcast</h3>
+          <p class="price">Free to use. Question banks from $39 a year.</p>
+          <p>A whiteboard recording studio for graded teaching assignments. Students draw, explain their reasoning on camera, and turn in a video you can grade. No student accounts, and no student names or videos are stored.</p>
+          <div class="ctas">
+            <a class="btn ox" href="https://www.medmasterscollaborative.com/chalkcast" target="_top">See chalkcast</a>
+            <a class="tl" href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">Try the one-minute demo</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="rv">
+        <p class="side-h">Team-Based Learning coaching</p>
+        <ul class="ladder">
+          <li><h3>Project Lab</h3><span class="amt">$89 a session</span><p>Build one active learning piece in a two-hour live session.</p></li>
+          <li><h3>Lab Pass</h3><span class="amt">$29 a month</span><p>A Project Lab every month, so you keep building all year.</p></li>
+          <li><h3>Project Sprint <span class="rec">Recommended</span></h3><span class="amt">$579, 30 days</span><p>A complete TBL module in 30 days, with weekly coaching and a cohort.</p></li>
+          <li><h3>Annual Member</h3><span class="amt">$1,495 a year</span><p>Ten months of Labs, office hours and every Sprint.</p></li>
+          <li><h3>Custom builds</h3><span class="amt">From $350</span><p>Bring me your biggest teaching problem. I propose solutions and build the one we choose.</p></li>
+        </ul>
+        <div class="more">
+          <a class="tl" href="https://www.medmasterscollaborative.com/coaching" target="_top">All coaching plans</a>
+          <a class="tl" href="https://www.medmasterscollaborative.com/free-primer" target="_top">New to TBL? Free primer</a>
+          <a class="tl" href="https://www.medmasterscollaborative.com/departments" target="_top">Department pricing</a>
+          <a class="tl" href="https://www.medmasterscollaborative.com/build" target="_top">Custom builds</a>
         </div>
       </div>
     </div>
-    <div class="tool-card tool-next">
-      <div class="tool-body">
-        <div class="tool-num">02</div>
-        <div class="tool-name">More tools are on the way</div>
-        <div class="tool-text">Each tool starts in my own anatomy and physiology classes before it is offered here.</div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- === COACHING INTRO === -->
-<div class="coach-intro" id="coaching">
-  <div class="hero-eyebrow">Coaching · Team-Based Learning</div>
-  <h2 class="coach-headline">Build a deployable TBL component in <span class="accent">two hours</span>. The piece you actually need today.</h2>
-  <div class="hero-subhead coach-subhead">
-    Team-Based Learning replaces passive lecture with structured team problem-solving and peer accountability. Project Lab sessions pair you with a TBL expert and an AI hub tool. Bring your content. Leave with a deployable, accessible, Canvas-ready artifact.
   </div>
-  <div class="hero-ctas">
-    <a href="https://www.medmasterscollaborative.com/free-primer" target="_top" class="cta-primary">New to TBL? Start the free primer</a>
-    <a href="#programs" class="cta-secondary">See Project Lab sessions</a>
-  </div>
-</div>
+</section>
 
-<!-- === PROBLEM === -->
-<div class="prob-section">
-  <div class="prob-eyebrow">Where the work breaks down</div>
-  <h2 class="prob-headline">You weren't <span class="accent">trained</span> in this. You don't have to invent it <span class="accent">alone</span>.</h2>
-  <div class="prob-grid">
-    <div class="prob-card">
-      <div class="prob-num">01</div>
-      <div class="prob-title">40 hours per module.</div>
-      <div class="prob-body">Building one solid active learning opportunity can take 30 to 40 hours. The next one starts close to scratch. Materials never quite compound.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num">02</div>
-      <div class="prob-title">Prompting is a skill.</div>
-      <div class="prob-body">Faculty are told to use AI without being shown how. Outputs come back generic, inaccessible, or pedagogically thin. The work piles up.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num">03</div>
-      <div class="prob-title">No system, no peers.</div>
-      <div class="prob-body">Most active learning gets built in isolation. No peer review, no shared templates, no faculty community. Every educator reinvents the wheel.</div>
-    </div>
-  </div>
-</div>
+<!-- === LAUNCH STUDIO === -->
+<section id="launch" class="ls dark" aria-labelledby="ls-title">
+  <div class="wrap">
+    <div class="ls-mark rv" aria-hidden="true"><b>Launch Studio</b><span>by MedMasters</span></div>
+    <p class="eb rv">For small businesses and clinics</p>
+    <h2 id="ls-title" class="rv">Launch it right. <em class="s">Then scale it.</em></h2>
+    <p class="sub rv">You may own a small business, but you don't have to build it alone. Launch Studio builds your website and online booking, then runs the monthly marketing that keeps your calendar full.</p>
 
-<!-- === HOW_IT_WORKS === -->
-<div class="hw-section">
-  <div class="hw-eyebrow">How the build works</div>
-  <h2 class="hw-headline">From your <span class="accent">content</span> to your <span class="accent">classroom</span> in two hours.</h2>
-  <div class="hw-step">
-    <div class="hw-num">01</div>
-    <div class="hw-content">
-      <div class="hw-title">Bring your content.</div>
-      <div class="hw-desc">Your course learning objectives plus links to your study guide, lecture, or syllabus. No prep beyond that.</div>
-    </div>
-  </div>
-  <div class="hw-step">
-    <div class="hw-num">02</div>
-    <div class="hw-content">
-      <div class="hw-title">Refine the inputs together.</div>
-      <div class="hw-desc">The hub tool's intake plus expert coaching sharpens objectives, audience, and pedagogical fit.</div>
-    </div>
-  </div>
-  <div class="hw-step">
-    <div class="hw-num">03</div>
-    <div class="hw-content">
-      <div class="hw-title">AI does the heavy lifting.</div>
-      <div class="hw-desc">The tool generates the prompt; AI builds the first draft. You stay in command of tone and depth.</div>
-    </div>
-  </div>
-  <div class="hw-step">
-    <div class="hw-num">04</div>
-    <div class="hw-content">
-      <div class="hw-title">Review, refine, and ship.</div>
-      <div class="hw-desc">Live coaching shapes the final artifact. Leave with HTML, the accessible companion doc, and Canvas-ready embed code.</div>
-    </div>
-  </div>
-</div>
+    <svg class="arc" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="arc-t">
+      <title id="arc-t">A gold line rises from Launch, through Grow, to Scale.</title>
+      <line x1="0" y1="230" x2="1200" y2="230" stroke="rgba(201,161,74,.35)" stroke-width="1"/>
+      <path class="path" d="M40 226 C 320 222, 480 200, 600 160 S 960 40, 1160 22" fill="none" stroke="#C9A14A" stroke-width="1.5"/>
+      <g fill="#AD4D3F" class="ring" stroke-width="3"><circle cx="200" cy="216" r="8"/><circle cx="600" cy="160" r="8"/><circle cx="1000" cy="58" r="8"/></g>
+      <g fill="none" stroke="#AD4D3F" stroke-width="1" opacity=".55"><circle cx="200" cy="216" r="14"/><circle cx="600" cy="160" r="14"/><circle cx="1000" cy="58" r="14"/></g>
+      <circle cx="1160" cy="22" r="4" fill="#D9BC82"/>
+      <text x="200" y="252" text-anchor="middle" aria-hidden="true">LAUNCH</text>
+      <text x="600" y="252" text-anchor="middle" aria-hidden="true">GROW</text>
+      <text x="1000" y="252" text-anchor="middle" class="now" aria-hidden="true">SCALE</text>
+    </svg>
 
-<!-- === VALUE_LADDER === -->
-<div class="vl-section" id="programs">
-  <div class="vl-eyebrow">Coaching · Four ways in</div>
-  <h2 class="vl-headline">Start with a <span class="accent">session</span>. Stay for a <span class="accent">system</span>.</h2>
-  <div class="vl-grid vl-four">
-    <div class="vl-card">
-      <div class="vl-num">01</div>
-      <div class="vl-tier">Project Lab</div>
-      <div class="vl-price">$89 per session</div>
-      <div class="vl-tagline">Build one active learning piece in a two-hour live session, with expert coaching and an AI hub tool that handles the build.</div>
-      <div class="vl-divider"></div>
-      <div class="vl-includes">Includes</div>
-      <ul class="vl-list">
-        <li>2-hour live session, up to 8 people</li>
-        <li>Generated HTML + accessible doc</li>
-        <li>Canvas-ready embed</li>
-        <li>Follow-up review within 7 days</li>
-      </ul>
-      <a href="mailto:srennie@medmasterscollaborative.com?subject=Project%20Lab" class="vl-cta cta-outline">Ask for the next date</a>
+    <div class="cols">
+      <div class="rv"><h3>Launch</h3><p>A website, online booking and launch pages that look as established as you are.</p></div>
+      <div class="rv"><h3>Grow</h3><p>Monthly marketing campaigns, planned and run with you, so new customers keep finding you.</p></div>
+      <div class="rv"><h3>Scale</h3><p>Better Together: a long-term growth partner that adds what you need as you grow.</p></div>
     </div>
 
-    <div class="vl-card">
-      <div class="vl-num">02</div>
-      <div class="vl-tier">Lab Pass</div>
-      <div class="vl-price">$290 a year · or $29 a month</div>
-      <div class="vl-tagline">A Project Lab every month, so you keep building all year at a lower price per session.</div>
-      <div class="vl-divider"></div>
-      <div class="vl-includes">Includes</div>
-      <ul class="vl-list">
-        <li>One Project Lab each month</li>
-        <li>Template library</li>
-        <li>Monthly office hour</li>
-        <li>Join in any month</li>
-      </ul>
-      <a href="mailto:srennie@medmasterscollaborative.com?subject=Lab%20Pass" class="vl-cta cta-outline">Ask about Lab Pass</a>
+    <p class="sig rv">Your budget determines the scope of our work, never the quality.</p>
+    <div class="ctas rv">
+      <a class="btn gold" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Explore Launch Studio</a>
+      <a class="tl" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#contact" target="_top">Let's talk about your business</a>
     </div>
+    <div class="ls-end"></div>
+  </div>
+</section>
 
-    <div class="vl-card featured">
-      <span class="vl-badge">Recommended</span>
-      <div class="vl-num">03</div>
-      <div class="vl-tier">Project Sprint</div>
-      <div class="vl-price">$579 · 30 days</div>
-      <div class="vl-tagline">Build a complete TBL module in 30 days with weekly coaching and a cohort that holds you to it.</div>
-      <div class="vl-divider"></div>
-      <div class="vl-includes">Includes</div>
-      <ul class="vl-list">
-        <li>4 weekly group coaching calls</li>
-        <li>Complete module build</li>
-        <li>Faculty cohort + peer review</li>
-        <li>Template library + checklist</li>
-      </ul>
-      <a href="mailto:srennie@medmasterscollaborative.com?subject=Project%20Sprint" class="vl-cta cta-tc">Apply for next cohort</a>
-    </div>
-
-    <div class="vl-card">
-      <span class="vl-badge value">Best value</span>
-      <div class="vl-num">04</div>
-      <div class="vl-tier">Annual Member</div>
-      <div class="vl-price">$1,495 · academic year</div>
-      <div class="vl-tagline">Ten-month academic-year membership for faculty consistently shipping quality modules across their full course.</div>
-      <div class="vl-divider"></div>
-      <div class="vl-includes">Includes</div>
-      <ul class="vl-list">
-        <li>A Project Lab every month</li>
-        <li>Weekly office hours</li>
-        <li>A seat in every Project Sprint</li>
-        <li>Course planning call to start</li>
-      </ul>
-      <a href="mailto:srennie@medmasterscollaborative.com?subject=Annual%20Member" class="vl-cta cta-nv">Schedule a fit call</a>
+<!-- === STANDARDS === -->
+<section aria-labelledby="std-title">
+  <div class="wrap">
+    <h2 id="std-title" class="rv">One standard for <em class="s">everything I build.</em></h2>
+    <p class="sub rv">A course module, a classroom tool or a clinic's website gets the same care.</p>
+    <div class="grid4">
+      <div class="rv"><div class="num" aria-hidden="true">01</div><h3>Accessible from the start</h3><p>Designed to WCAG 2.2 standards, with keyboard access, readable contrast and screen reader structure built in.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">02</div><h3>Tested before it is offered</h3><p>Tools are used in my own classes first. Nothing goes out that I would not use myself.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">03</div><h3>Plain language</h3><p>Clear words for students, faculty and customers. No jargon where a simple sentence works.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">04</div><h3>Partnership, not a hand-off</h3><p>Coaching, builds and marketing are done with you, and I stay involved after launch.</p></div>
     </div>
   </div>
-  <div class="vl-notes">
-    <p><strong>Bringing a whole department?</strong> Department chairs can email <a href="mailto:srennie@medmasterscollaborative.com?subject=Department%20pricing">srennie@medmasterscollaborative.com</a> for department pricing. <a href="https://www.medmasterscollaborative.com/departments" target="_top">See what is included</a>.</p>
-    <p><strong>New here?</strong> Start with the free <a href="https://www.medmasterscollaborative.com/workshop" target="_top">Project Build Workshop</a>.</p>
-  </div>
-  <div class="vl-eyebrow vl-gap">Custom builds · Done for you</div>
-  <h2 class="vl-headline">Bring me your biggest teaching <span class="accent">problem</span>.</h2>
-  <p class="vl-lead">I will propose a few solutions. We decide on one, and I build it. Here are examples of what a build can be.</p>
-  <div class="vl-grid vl-four">
-    <div class="vl-card">
-      <div class="vl-tier">Course Map page</div>
-      <div class="vl-price">$350</div>
-      <div class="vl-tagline">One page that organizes your whole course for students.</div>
-    </div>
-    <div class="vl-card">
-      <div class="vl-tier">Review game</div>
-      <div class="vl-price">$750</div>
-      <div class="vl-tagline">A question game loaded with your own questions.</div>
-    </div>
-    <div class="vl-card">
-      <div class="vl-tier">Interactive lesson or lab</div>
-      <div class="vl-price">$1,500</div>
-      <div class="vl-tagline">One multi-step activity that saves student progress.</div>
-    </div>
-    <div class="vl-card">
-      <div class="vl-tier">Custom app</div>
-      <div class="vl-price">Quoted, from $6,000</div>
-      <div class="vl-tagline">Larger tools with accounts and saved data.</div>
-    </div>
-  </div>
-  <div class="vl-notes"><p>Every build comes with an accessibility report, two rounds of changes, and 30 days of fixes if anything does not work as agreed. <a href="https://www.medmasterscollaborative.com/build" target="_top">Tell me your problem</a>.</p></div>
-</div>
+</section>
 
 <!-- === ABOUT === -->
-<div class="about-section" id="about">
-  <div class="about-eyebrow">About Sharilyn</div>
-  <h2 class="about-headline">Twenty years at the <span class="accent">bedside</span>. A decade in <span class="accent">classrooms</span>. One method.</h2>
-  <div class="about-layout">
-    <div class="about-photo">
-      <img src="https://raw.githubusercontent.com/drsrennie-stack/STAT/main/sharilyn.jpg" alt="Sharilyn Rennie, ND" />
-    </div>
-    <div>
-      <div class="about-bio">I'm Sharilyn Rennie, ND, a physician-trained educator. My clinical background is in bedside military medicine, with a short period of practice in functional medicine. For over ten years, I've taught anatomy, physiology, and the medical sciences across California community colleges and graduate health-science programs. I also build the classroom tools I use with my own students, and I share them here.</div>
-      <div class="about-quote">
-        <div class="about-quote-text">Student success starts with faculty.</div>
-      </div>
+<section id="about" class="dark" aria-labelledby="about-title">
+  <div class="wrap about">
+    <img class="rv" src="images/sharilyn.jpg" width="600" height="750" alt="Portrait of Dr. Sharilyn Rennie">
+    <div class="rv">
+      <p class="eb">About</p>
+      <h2 id="about-title">Twenty years at the bedside. A decade in classrooms. <em class="s">One studio.</em></h2>
+      <div class="rule"></div>
+      <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative. I'm a physician-trained educator with a clinical background in bedside military medicine. For over ten years I've taught anatomy, physiology and the medical sciences across California community colleges and graduate health science programs.</p>
+      <p>I build the tools I use with my own students and share them here. Launch Studio brings the same approach to small businesses and clinics: listen first, build carefully, and stay involved as you grow.</p>
+      <p class="quote">Student success starts with faculty. Business success starts with partnership.</p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- === EVIDENCE === -->
-<div class="evidence-section">
-  <div class="ev-eyebrow">Why this works</div>
-  <h2 class="ev-headline">TBL is the most-studied <span class="accent">active learning</span> method in medical education.</h2>
-  <div class="ev-subhead">Peer-reviewed studies show meaningful gains in exam performance, knowledge acquisition, and engagement across the health sciences.</div>
-  
-  <div class="ev-grid">
-    <div class="ev-card">
-      <div class="ev-card-label">01 · Board exam performance</div>
-      <div class="ev-card-finding">NBME subject exam scores in TBL anatomy were significantly higher than in lecture-based preclinical courses, with progressive gains over five years of data.</div>
-      <div class="ev-card-cite">Vasan, DeFouw &amp; Compton · 2011<br/>Anatomical Sciences Education</div>
+<!-- === CONTACT === -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="eb rv">Get started</p>
+    <h2 id="contact-title" class="rv">Find your <em class="s">starting point.</em></h2>
+    <div class="paths">
+      <article class="card rv">
+        <div class="body">
+          <p class="tag">Faculty and departments</p>
+          <h3>Start with the free TBL primer.</h3>
+          <p>Five short emails on Team-Based Learning fundamentals, plus first access to the next Project Lab.</p>
+          <div class="ctas"><a class="btn ox" href="https://www.medmasterscollaborative.com/free-primer" target="_top">Get the free primer</a></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="body">
+          <p class="tag">Businesses and clinics</p>
+          <h3>Book a Launch Studio consult.</h3>
+          <p>Tell me about your business. We'll map where to start and what fits your budget.</p>
+          <div class="ctas"><a class="btn out" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#contact" target="_top">Let's build something together</a></div>
+        </div>
+      </article>
     </div>
-    <div class="ev-card">
-      <div class="ev-card-label">02 · Across the literature</div>
-      <div class="ev-card-finding">Systematic review across PubMed, SCOPUS, ERIC, and Cochrane found significant improvement in exam performance and significant superiority to control groups.</div>
-      <div class="ev-card-cite">Chytas et al. · 2023<br/>Morphologie</div>
-    </div>
-    <div class="ev-card">
-      <div class="ev-card-label">03 · Engagement &amp; learning</div>
-      <div class="ev-card-finding">Students reported 91.5% knowledge acquisition, 89.1% peer learning, and 87.2% content engagement in team-based clinical scenarios.</div>
-      <div class="ev-card-cite">Al-Badri, Davila &amp; Castorina · 2025<br/>Anatomical Sciences Education</div>
-    </div>
-    <div class="ev-card">
-      <div class="ev-card-label">04 · Across the health sciences</div>
-      <div class="ev-card-finding">Statistically significant satisfaction across MBBS, Nursing, Pharm D, and Medical Laboratory Sciences programs (mean ratings 4.1 to 4.9 on a 5-point scale).</div>
-      <div class="ev-card-cite">Al-Neklawy &amp; Ismail · 2021<br/>Clinical Anatomy</div>
-    </div>
+    <p class="mail rv">Prefer email? Write to <a href="mailto:srennie@medmasterscollaborative.com">srennie@medmasterscollaborative.com</a></p>
   </div>
-  
-  <div class="ev-footer">
-    <div class="ev-footer-note">A full annotated bibliography is included in every Project Sprint and Annual Membership.</div>
-    <a class="ev-footer-cta" href="mailto:srennie@medmasterscollaborative.com?subject=Citations%20brief%20request">Request the citations brief →</a>
-  </div>
-</div>
-
-<!-- === FAQ === -->
-<div class="faq-section" id="faq">
-  <div class="faq-eyebrow">Faculty questions</div>
-  <h2 class="faq-headline">What faculty want to know <span class="accent">upfront</span>.</h2>
-  
-  <div class="faq-list">
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">Will this work with my Canvas LMS?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">Yes. Every artifact embeds in Canvas via iframe and is tested against Canvas's default Content Security Policy. If your institution's IT has locked down external iframes, you receive the source files to host on your own infrastructure. The accessible companion document drops directly into Canvas Pages.</div>
-    </details>
-    
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">Do I have to redesign my whole course, or can I add TBL to a class I've already built?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">No, you don't have to redesign anything. Most faculty start by adding one TBL module to a course they've already built, often replacing a single lecture or unit. Project Lab is designed for incremental adoption: build one module, test it with students, then decide whether to expand. Everything else in your course stays exactly as it is.</div>
-    </details>
-    
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">What exactly do I receive after a Project Lab session?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">Three things: a deployable interactive HTML artifact with a live URL ready for Canvas, an accessible companion document, and the underlying source files. You walk out of the two-hour session with a working component, not a draft. Combine multiple Lab components over the semester, or move to Project Sprint to integrate them all into a complete TBL module across 30 days.</div>
-    </details>
-    
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">Is the output accessible? WCAG 2.2 and Section 508?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">We design every artifact to meet WCAG 2.2 and Section 508 standards. The interactive artifact uses semantic HTML, color contrast, keyboard navigation, and alt-text. Every deliverable includes a companion document with full text content and screen-reader-friendly structure. We do not certify formal compliance, since institutional accessibility standards and audit processes vary. If your institution's accessibility review identifies issues, we will revise the artifact at no additional cost or provide an alternative deliverable that meets your institutional requirements.</div>
-    </details>
-    
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">Do I need any technical skills?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">None. You don't touch code, GitHub, or any AI prompt directly. You bring your content and learning objectives. We build the artifact during the live session, you review and refine it, then we publish to a live URL ready for Canvas.</div>
-    </details>
-    
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">Who owns what I create?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">You do. Every artifact you build belongs to you. Your content, your learning objectives, your final say on edits. You can use it across courses, share it with your department, or include it in your accreditation portfolio.</div>
-    </details>
-    
-    <details class="faq-item">
-      <summary>
-        <div class="faq-q">How is this different from using ChatGPT myself?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">Two things. First, TBL methodology is built into how each artifact is structured: readiness assurance, application exercises, and peer accountability are designed into the output rather than bolted on. Second, you're not prompting alone. You're working alongside someone who knows both the pedagogy and the tooling, so the result is a defensible TBL artifact, not a generic worksheet.</div>
-    </details>
-  <details class="faq-item">
-      <summary>
-        <div class="faq-q">Do I need coaching to use the tools?</div>
-        <div class="faq-toggle">+</div>
-      </summary>
-      <div class="faq-a">No. Tools like chalkcast work on their own. You set up an assignment, share a link, and your students use it. Coaching is there when you want help building the rest of your course.</div>
-    </details>
-  </div>
-  
-  <div class="faq-footer">
-    Have a different question? <a href="mailto:srennie@medmasterscollaborative.com?subject=Question%20about%20MedMasters">EMAIL SHARILYN DIRECTLY →</a>
-  </div>
-</div>
-
-<!-- === FINAL_CTA === -->
-<div class="cta-section">
-  <div class="cta-eyebrow">Founding cohort</div>
-  <h2 class="cta-headline">Start with the <span class="accent">primer</span>. Stay for the <span class="accent">first cohort</span>.</h2>
-  <div class="cta-subhead">Five short emails on TBL fundamentals, plus a free Course Branding Tool on Day 1 and first access to the founding Project Lab cohort.</div>
-  
-  <div class="cta-benefits">
-    <div class="cta-benefit">
-      <div class="cta-benefit-num">01 · Founding price</div>
-      <div class="cta-benefit-text">Founding members keep their starting price for as long as they stay enrolled.</div>
-    </div>
-    <div class="cta-benefit">
-      <div class="cta-benefit-num">02 · A voice in the roadmap</div>
-      <div class="cta-benefit-text">Help choose which Project Labs come next: Essay &amp; Long-Answer Grading, Concept Lecture Video Player, Application Exercise Builder, Readiness Assurance Engine.</div>
-    </div>
-    <div class="cta-benefit">
-      <div class="cta-benefit-num">03 · Personal review</div>
-      <div class="cta-benefit-text">One-on-one feedback from Sharilyn on your first deployed module.</div>
-    </div>
-  </div>
-  
-  <div class="cta-form-wrap">
-    <script src="https://www.medmasterscollaborative.com/forms/2149577159/embed.js"></script>
-  </div>
-  <div class="cta-privacy">Five emails over eight days. Unsubscribe with one click. We never sell your email.</div>
-</div>
-
+</section>
 
 </main>
-<footer class="footer-section">
-  <div class="footer-top">
-    <div>
-      <a href="https://www.medmasterscollaborative.com/" target="_top" class="footer-logo" aria-label="MedMasters Collaborative home">
-        <svg viewBox="0 0 720 200" role="img" aria-hidden="true">
-          <g transform="translate(0, 18)">
-            <g transform="translate(60, 0) rotate(8 0 130)">
-              <circle cx="0" cy="20" r="10" fill="#F5F1E8"/>
-              <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#F5F1E8"/>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a href="https://www.medmasterscollaborative.com/" target="_top" class="logo" aria-label="MedMasters Collaborative home">
+          <svg viewBox="0 0 720 200" aria-hidden="true">
+            <g transform="translate(0, 18)">
+              <g transform="translate(60, 0) rotate(8 0 130)"><circle cx="0" cy="20" r="10" class="lg-ink"/><path class="lg-ink" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
+              <g transform="translate(100, 0)"><circle cx="0" cy="10" r="11" fill="#AD4D3F"/><path fill="#AD4D3F" d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z"/></g>
+              <g transform="translate(140, 0) rotate(-8 0 130)"><circle cx="0" cy="20" r="10" class="lg-gold"/><path class="lg-gold" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
             </g>
-            <g transform="translate(100, 0)">
-              <circle cx="0" cy="10" r="11" fill="#8B3A2E"/>
-              <path d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z" fill="#8B3A2E"/>
+            <g transform="translate(240, 0)">
+              <text x="0" y="118" font-size="80" font-weight="800" letter-spacing="-2" font-family="'Plus Jakarta Sans', system-ui, sans-serif"><tspan class="lg-ink">Med</tspan><tspan fill="#AD4D3F">Masters</tspan></text>
+              <text x="0" y="165" font-size="22" font-weight="700" letter-spacing="6" class="lg-ink" opacity="0.78" font-family="'Plus Jakarta Sans', system-ui, sans-serif">COLLABORATIVE</text>
             </g>
-            <g transform="translate(140, 0) rotate(-8 0 130)">
-              <circle cx="0" cy="20" r="10" fill="#C9A14A"/>
-              <path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#C9A14A"/>
-            </g>
-          </g>
-          <g transform="translate(240, 0)">
-            <text x="0" y="118" font-size="80" font-weight="800" letter-spacing="-2" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">
-              <tspan fill="#F5F1E8">Med</tspan><tspan fill="#8B3A2E">Masters</tspan>
-            </text>
-            <text x="0" y="165" font-size="22" font-weight="700" letter-spacing="6" fill="#F5F1E8" opacity="0.78" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif">COLLABORATIVE</text>
-          </g>
-        </svg>
-      </a>
-      <div class="footer-tagline">Coaching and classroom tools for medical and health science faculty.</div>
-    </div>
-    <div>
-      <div class="footer-col-header">Coaching</div>
-      <a class="footer-link" href="#programs">Project Lab</a>
-      <a class="footer-link" href="#programs">Project Sprint</a>
-      <a class="footer-link" href="#programs">Annual Member</a>
-    </div>
-    <div>
-      <div class="footer-col-header">Tools</div>
-      <a class="footer-link" href="https://www.medmasterscollaborative.com/chalkcast" target="_top">chalkcast</a>
-      <a class="footer-link" href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">Try the chalkcast demo</a>
-    </div>
-    <div>
-      <div class="footer-col-header">Resources</div>
-      <a class="footer-link" href="https://www.medmasterscollaborative.com/free-primer" target="_top">Free TBL primer</a>
-      <a class="footer-link" href="#faq">FAQ</a>
-      <a class="footer-link" href="#about">About Sharilyn</a>
-    </div>
-    <div>
-      <div class="footer-col-header">Connect</div>
-      <a class="footer-link" href="mailto:srennie@medmasterscollaborative.com">Email</a>
-      <div class="footer-social">
-        <a href="https://www.facebook.com/profile.php?id=61589619240720" class="footer-icon" aria-label="Facebook" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </svg>
         </a>
-        <a href="https://www.linkedin.com/in/sharilyn-rennie-3921124" class="footer-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        </a>
+        <p>Coaching and classroom tools for health science education. Launch Studio for small businesses.</p>
       </div>
+      <div><h2>Faculty</h2><ul>
+        <li><a href="https://www.medmasterscollaborative.com/coaching" target="_top">TBL coaching</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/departments" target="_top">For departments</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/workshop" target="_top">Project Build Workshop</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/free-primer" target="_top">Free TBL primer</a></li>
+      </ul></div>
+      <div><h2>Tools</h2><ul>
+        <li><a href="https://www.medmasterscollaborative.com/chalkcast" target="_top">chalkcast</a></li>
+        <li><a href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">chalkcast demo</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/build" target="_top">Custom builds</a></li>
+      </ul></div>
+      <div><h2>Launch Studio</h2><ul>
+        <li><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Websites and marketing</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#contact" target="_top">Book a consult</a></li>
+      </ul></div>
+      <div><h2>Connect</h2><ul>
+        <li><a href="mailto:srennie@medmasterscollaborative.com">Email</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61589619240720" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/in/sharilyn-rennie-3921124" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/legal" target="_top">Privacy, terms and refunds</a></li>
+      </ul></div>
     </div>
-    <div>
-      <div class="footer-col-header">Legal &amp; policies</div>
-      <a class="footer-link" href="https://www.medmasterscollaborative.com/legal" target="_top">Privacy, terms, and refunds</a>
-    </div>
-  </div>
-  
-  <div class="footer-bottom">
-    <div class="footer-copyright">© 2026 MedMasters Collaborative, LLC</div>
-    <div class="footer-cohort">Coaching and classroom tools</div>
+    <div class="fb"><span>© 2026 MedMasters Collaborative, LLC</span><span>Education · Tools · Launch Studio</span></div>
   </div>
 </footer>
+
 <script>
-/* Menu links that point to a section of this page scroll to it. When this page is shown inside another page, the outer page does the scrolling. */
-(function(){var framed=window.parent!==window;function go(id){var el=document.getElementById(id);if(!el)return false;if(framed){parent.postMessage({id:'medmasters-home',type:'iframe-scroll',top:el.getBoundingClientRect().top+window.pageYOffset},'*');}else{el.scrollIntoView();}if(!el.hasAttribute('tabindex')){el.setAttribute('tabindex','-1');}el.focus({preventScroll:true});return true;}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(id&&framed&&go(id)){e.preventDefault();}});
-window.addEventListener('load',function(){if(framed&&location.hash){setTimeout(function(){go(location.hash.slice(1));},300);}});})();
+{
+  document.documentElement.classList.add('js');
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('main-nav');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const items = document.querySelectorAll('.rv, .arc');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add(en.target.classList.contains('arc') ? 'on' : 'in');
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => revealObserver.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in', 'on'));
+  }
+}
 </script>
 <script>
-/* Tells a page that embeds this one how tall it is, so the frame fits with no inner scroll bar. */
-(function(){function send(){var h=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);parent.postMessage({id:'medmasters-home',type:'iframe-height',height:h},'*');}
-window.addEventListener('load',send);window.addEventListener('resize',send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}send();})();
+/* Menu links that point to a section of this page scroll to it. When this page is shown inside another page (Kajabi), the outer page does the scrolling. */
+(function(){var framed=window.parent!==window&&document.documentElement.scrollHeight<=window.innerHeight+4;function go(id){var el=document.getElementById(id);if(!el)return false;if(framed){parent.postMessage({id:'medmasters-home',type:'iframe-scroll',top:el.getBoundingClientRect().top+window.pageYOffset},'*');}else{el.scrollIntoView();}if(!el.hasAttribute('tabindex')){el.setAttribute('tabindex','-1');}el.focus({preventScroll:true});return true;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);framed=window.parent!==window&&document.documentElement.scrollHeight<=window.innerHeight+4;if(id&&framed&&go(id)){e.preventDefault();}});})();
+</script>
+<script>
+/* Iframe height sender: tells a page that embeds this one (Kajabi) how tall it is. */
+(function(){
+  function send(){
+    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    parent.postMessage({ id: 'medmasters-home', type: 'iframe-height', height: h }, '*');
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if (window.ResizeObserver) { new ResizeObserver(send).observe(document.body); }
+  send();
+})();
 </script>
 </body>
 </html>
