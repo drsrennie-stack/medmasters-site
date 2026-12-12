@@ -2,7 +2,7 @@
 
 ## 1. Project
 - Project: MedMasters Collaborative home page redesign
-- Files covered: `index.html` (new home page). `coaching.html` is the previous home page moved unchanged, apart from its title and iframe id.
+- Files covered: `index.html` (new home page).
 - Date: December 12, 2026
 
 ## 2. WCAG version and level
@@ -37,14 +37,13 @@ WCAG 2.2, level AA met. AAA contrast met for all body text.
 | Maroon big numbers on charcoal | #AD4D3F on #1B1B1D | 3.20:1 | AA large text pass (decorative, hidden from screen readers) |
 
 ## 4. Keyboard navigation flow
-Skip link, logo, main menu (or Menu button on small screens), Member login, hero buttons ("I teach", "I run a business"), the three "ways in" links, chalkcast links, coaching links, Launch Studio buttons, contact cards, email link, footer links. Same-page links move focus to the target section.
+Skip link, logo, main menu (or Menu button on small screens), Member login, hero buttons ("I teach", "I run a business"), the three "ways in" links, chalkcast links, custom build links, Launch Studio buttons, contact cards, email link, footer links. Same-page links move focus to the target section.
 
 ## 5. Screen reader testing
 Checked in a headless browser with the accessibility tree: landmarks, heading order and link names read correctly. Still needs a hands-on pass with VoiceOver (Safari) and NVDA (Firefox) before launch.
 
 ## 6. Known limitations and plan
 - The page has not yet had a hands-on screen reader test. Do this before merging.
-- The links to /coaching need a Kajabi page that embeds `coaching.html`. Until that page exists, those links will not work.
 - The "Recommended" tag reaches AA, not AAA. It could be darkened to reach 7:1 if needed.
 
 ## 7. Reviewer

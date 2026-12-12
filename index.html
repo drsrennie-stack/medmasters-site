@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedMasters Collaborative | Coaching, Tools and Launch Studio</title>
-<meta name="description" content="TBL coaching and classroom tools for health science faculty, plus Launch Studio websites and monthly marketing for small businesses and clinics.">
+<title>MedMasters Collaborative | Classroom Tools and Launch Studio</title>
+<meta name="description" content="Built by an educator. Made to work. Classroom tools and custom builds for health science faculty and Launch Studio websites and marketing for small businesses.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MedMasters Collaborative">
-<meta property="og:title" content="MedMasters Collaborative | Coaching, Tools and Launch Studio">
-<meta property="og:description" content="TBL coaching and classroom tools for health science faculty, plus Launch Studio websites and monthly marketing for small businesses and clinics.">
+<meta property="og:title" content="MedMasters Collaborative | Classroom Tools and Launch Studio">
+<meta property="og:description" content="Built by an educator. Made to work. Classroom tools and custom builds for health science faculty and Launch Studio websites and marketing for small businesses.">
 <meta property="og:url" content="https://www.medmasterscollaborative.com/">
 <meta property="og:image" content="https://raw.githubusercontent.com/drsrennie-stack/medmasters-site/main/images/home-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,7 @@
   1. Dark tone: charcoal #1B1B1D everywhere (decided Dec 12).
   2. Launch Studio links point to the Kajabi page /launch-studio-medmasters-collaborative . Confirm it is published.
   3. Student programs (STAT Success, NCLEX tools) removed until they are ready.
-  4. Full coaching details (all four plans, evidence, faculty FAQ, primer signup) now live in coaching.html.
-     Make a Kajabi page at /coaching that embeds coaching.html (iframe id medmasters-coaching).
+  4. Coaching was removed from the home page at Dr. Rennie's request (Dec 12).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,7 +202,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 
 /* footer */
 footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
-.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:36px}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
 .ft .logo svg{height:56px}
 .ft p{color:var(--soft);font-size:15px;margin:18px 0 0;max-width:30ch}
 .ft h2{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
@@ -263,24 +262,24 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
     </svg>
     <p class="eb">MedMasters Collaborative</p>
     <h1 id="hero-title">Built by an educator. <em class="s">Made to work.</em></h1>
-    <p class="sub">Clinical training, classroom experience and hands-on building, in one studio. Coaching and classroom tools for health science faculty, and Launch Studio for small businesses ready to grow.</p>
+    <p class="sub">Clinical training, classroom experience and hands-on building, in one studio. Classroom tools and custom builds for health science faculty, and Launch Studio for small businesses ready to grow.</p>
     <div class="ctas">
       <a class="btn gold" href="#educators">I teach</a>
       <a class="btn ox" href="#launch">I run a business</a>
     </div>
 
     <nav class="doors" aria-label="Ways to work with MedMasters">
-      <a href="#educators">
-        <div class="num" aria-hidden="true">01</div>
-        <h2>Faculty coaching</h2>
-        <p>Team-Based Learning coaching. Build a deployable piece in two hours or a full module in 30 days.</p>
-        <span class="go">See coaching</span>
-      </a>
       <a href="#tools">
-        <div class="num" aria-hidden="true">02</div>
+        <div class="num" aria-hidden="true">01</div>
         <h2>Classroom tools</h2>
         <p>chalkcast, a whiteboard recording studio for graded teaching assignments. Free to use.</p>
         <span class="go">See the tools</span>
+      </a>
+      <a href="#builds">
+        <div class="num" aria-hidden="true">02</div>
+        <h2>Custom builds</h2>
+        <p>Bring me your biggest teaching problem. I propose solutions and build the one we choose.</p>
+        <span class="go">See custom builds</span>
       </a>
       <a href="#launch">
         <div class="num" aria-hidden="true">03</div>
@@ -296,8 +295,8 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 <section id="educators" aria-labelledby="edu-title">
   <div class="wrap">
     <p class="eb rv">For faculty</p>
-    <h2 id="edu-title" class="rv">Coaching and tools for faculty who <em class="s">teach actively.</em></h2>
-    <p class="sub rv">Build your course with an expert beside you, or pick up a tool your students can use this week. Each tool starts in my own anatomy and physiology classes before it is offered here.</p>
+    <h2 id="edu-title" class="rv">Classroom tools for faculty who <em class="s">teach actively.</em></h2>
+    <p class="sub rv">Pick up a tool your students can use this week, or have one built for your course. Each tool starts in my own anatomy and physiology classes before it is offered here.</p>
 
     <div class="split">
       <article class="card rv" id="tools" aria-labelledby="cc-title">
@@ -314,20 +313,17 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
         </div>
       </article>
 
-      <div class="rv">
-        <p class="side-h">Team-Based Learning coaching</p>
+      <div class="rv" id="builds">
+        <p class="side-h">Custom builds, done for you</p>
         <ul class="ladder">
-          <li><h3>Project Lab</h3><span class="amt">$89 a session</span><p>Build one active learning piece in a two-hour live session.</p></li>
-          <li><h3>Lab Pass</h3><span class="amt">$29 a month</span><p>A Project Lab every month, so you keep building all year.</p></li>
-          <li><h3>Project Sprint <span class="rec">Recommended</span></h3><span class="amt">$579, 30 days</span><p>A complete TBL module in 30 days, with weekly coaching and a cohort.</p></li>
-          <li><h3>Annual Member</h3><span class="amt">$1,495 a year</span><p>Ten months of Labs, office hours and every Sprint.</p></li>
-          <li><h3>Custom builds</h3><span class="amt">From $350</span><p>Bring me your biggest teaching problem. I propose solutions and build the one we choose.</p></li>
+          <li><h3>Course Map page</h3><span class="amt">$350</span><p>One page that organizes your whole course for students.</p></li>
+          <li><h3>Review game</h3><span class="amt">$750</span><p>A question game loaded with your own questions.</p></li>
+          <li><h3>Interactive lesson or lab</h3><span class="amt">$1,500</span><p>One multi-step activity that saves student progress.</p></li>
+          <li><h3>Custom app</h3><span class="amt">Quoted, from $6,000</span><p>Larger tools with accounts and saved data.</p></li>
         </ul>
+        <p style="margin:18px 0 0;color:var(--grey);font-size:15px">Every build comes with an accessibility report, two rounds of changes, and 30 days of fixes if anything does not work as agreed.</p>
         <div class="more">
-          <a class="tl" href="https://www.medmasterscollaborative.com/coaching" target="_top">All coaching plans</a>
-          <a class="tl" href="https://www.medmasterscollaborative.com/free-primer" target="_top">New to TBL? Free primer</a>
-          <a class="tl" href="https://www.medmasterscollaborative.com/departments" target="_top">Department pricing</a>
-          <a class="tl" href="https://www.medmasterscollaborative.com/build" target="_top">Custom builds</a>
+          <a class="tl" href="https://www.medmasterscollaborative.com/build" target="_top">Tell me your problem</a>
         </div>
       </div>
     </div>
@@ -379,7 +375,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
       <div class="rv"><div class="num" aria-hidden="true">01</div><h3>Accessible from the start</h3><p>Designed to WCAG 2.2 standards, with keyboard access, readable contrast and screen reader structure built in.</p></div>
       <div class="rv"><div class="num" aria-hidden="true">02</div><h3>Tested before it is offered</h3><p>Tools are used in my own classes first. Nothing goes out that I would not use myself.</p></div>
       <div class="rv"><div class="num" aria-hidden="true">03</div><h3>Plain language</h3><p>Clear words for students, faculty and customers. No jargon where a simple sentence works.</p></div>
-      <div class="rv"><div class="num" aria-hidden="true">04</div><h3>Partnership, not a hand-off</h3><p>Coaching, builds and marketing are done with you, and I stay involved after launch.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">04</div><h3>Partnership, not a hand-off</h3><p>Builds and marketing are done with you, and I stay involved after launch.</p></div>
     </div>
   </div>
 </section>
@@ -408,9 +404,9 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
       <article class="card rv">
         <div class="body">
           <p class="tag">Faculty and departments</p>
-          <h3>Start with the free TBL primer.</h3>
-          <p>Five short emails on Team-Based Learning fundamentals, plus first access to the next Project Lab.</p>
-          <div class="ctas"><a class="btn ox" href="https://www.medmasterscollaborative.com/free-primer" target="_top">Get the free primer</a></div>
+          <h3>Bring me your biggest teaching problem.</h3>
+          <p>I'll propose a few solutions. We choose one together, and I build it for your course.</p>
+          <div class="ctas"><a class="btn ox" href="https://www.medmasterscollaborative.com/build" target="_top">Start a custom build</a></div>
         </div>
       </article>
       <article class="card rv">
@@ -445,18 +441,13 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
             </g>
           </svg>
         </a>
-        <p>Coaching and classroom tools for health science education. Launch Studio for small businesses.</p>
+        <p>Classroom tools and custom builds for health science education. Launch Studio for small businesses.</p>
       </div>
-      <div><h2>Faculty</h2><ul>
-        <li><a href="https://www.medmasterscollaborative.com/coaching" target="_top">TBL coaching</a></li>
-        <li><a href="https://www.medmasterscollaborative.com/departments" target="_top">For departments</a></li>
-        <li><a href="https://www.medmasterscollaborative.com/workshop" target="_top">Project Build Workshop</a></li>
-        <li><a href="https://www.medmasterscollaborative.com/free-primer" target="_top">Free TBL primer</a></li>
-      </ul></div>
       <div><h2>Tools</h2><ul>
         <li><a href="https://www.medmasterscollaborative.com/chalkcast" target="_top">chalkcast</a></li>
         <li><a href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">chalkcast demo</a></li>
         <li><a href="https://www.medmasterscollaborative.com/build" target="_top">Custom builds</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/library" target="_top">Member login</a></li>
       </ul></div>
       <div><h2>Launch Studio</h2><ul>
         <li><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Websites and marketing</a></li>
@@ -469,7 +460,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
         <li><a href="https://www.medmasterscollaborative.com/legal" target="_top">Privacy, terms and refunds</a></li>
       </ul></div>
     </div>
-    <div class="fb"><span>© 2026 MedMasters Collaborative, LLC</span><span>Education · Tools · Launch Studio</span></div>
+    <div class="fb"><span>© 2026 MedMasters Collaborative, LLC</span><span>Classroom tools · Custom builds · Launch Studio</span></div>
   </div>
 </footer>
 
