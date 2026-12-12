@@ -6,7 +6,8 @@ The MedMasters Collaborative website. Plain HTML files, no build step.
 
 | File | What it is |
 |------|------------|
-| `index.html` | Home page: coaching and tools |
+| `index.html` | Home page: classroom tools, custom builds, and Launch Studio |
+| `compliance-notes.md` | Accessibility notes for the home page |
 | `chalkcast.html` | chalkcast product page |
 | `legal-policies.html` | Legal and policies |
 | `site.css` | Colors, fonts, and layout shared by the home page and chalkcast page |
@@ -28,8 +29,8 @@ To replace a picture, upload a new file to `images/` with the same name.
 
 ## Adding a new tool to the home page
 
-In `index.html`, find `<!-- === TOOLS === -->`. Copy the whole first `<div class="tool-card">` block, paste it under itself, and change the number, name, price, text, picture, and links.
+In `index.html`, find `<!-- === EDUCATORS === -->`. Copy the chalkcast `<article class="card">` block, paste it under itself, and change the name, price, text, picture, and links.
 
 ## The header and footer
 
-The menu at the top and the footer are repeated in `index.html` and `chalkcast.html`. If you change a menu link, change it in both files.
+The home page (`index.html`) has its own menu and footer. The older menu and footer are in `chalkcast.html`. If you change a menu link, change it in both files.
