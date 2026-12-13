@@ -48,3 +48,13 @@ Checked in a headless browser with the accessibility tree: landmarks, heading or
 
 ## 7. Reviewer
 Prepared by Claude for Dr. Sharilyn Rennie. Final review: Dr. Sharilyn Rennie.
+
+
+## SOMA landing page (`soma/index.html`), December 12, 2026
+
+- WCAG 2.2 AA target. Skip link, one h1, ordered headings, header/main/footer landmarks, visible 3 px focus outline, 44 px buttons, decorative hero image with empty alt, prefers-reduced-motion respected.
+- Contrast: charcoal #41443D text on warm white #FAF9F6 (9.41:1), soft ivory #F3F0E9 (8.71:1), white (9.91:1), pale sage #E4E7DF (7.93:1); warm white on charcoal buttons (9.41:1). Olive #777D6D badge borders 4.04:1 (non-text, passes 3:1).
+- Evidence badges carry a text label, not color alone.
+- Keyboard: all links reachable in reading order; checked in headless Chrome at 1280 px and 390 px with no script errors.
+- Screen reader: not yet tested. Planned: VoiceOver and NVDA, inside the Kajabi iframe.
+- Palette note: SOMA keeps its own approved sage and ivory palette (decision December 5, 2026), separate from the MedMasters primary palette.
