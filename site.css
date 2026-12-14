@@ -1174,3 +1174,9 @@ html { scroll-behavior: smooth; }
   padding-left: max(40px, 5vw);
   padding-right: max(40px, 5vw);
 }
+
+/* chalkcast overview video */
+.cc-film { text-align: center; }
+.cc-film .prob-eyebrow { margin: 0 0 18px; }
+.cc-film video { display: block; width: 100%; max-width: 960px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 10px; border: 0.5px solid rgba(255,255,255,0.25); background: #000; }
+.cc-film-note { font-size: 13px; color: #FFFFFF; opacity: 0.86; margin: 14px 0 0; }
