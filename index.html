@@ -24,7 +24,7 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -50,8 +50,8 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08}
 h1{font-size:clamp(40px,6vw,72px)}
 h2{font-size:clamp(30px,3.8vw,44px);max-width:22ch}
 h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-em.s{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;font-size:1.08em;color:var(--ox)}
-.dark em.s{color:var(--champ)}
+.s{font:inherit;color:var(--ox)}
+.dark .s{color:var(--champ)}
 p{margin:0 0 1em}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -191,7 +191,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .cols h3{color:#fff;margin-bottom:10px}
 .cols p{color:var(--soft);font-size:15px;margin:0}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{padding:26px 0 0;border-left:0;border-top:1px solid var(--dline)}.cols>div:first-child{border-top:0}}
-.sig{font:italic 500 clamp(22px,2.4vw,28px)/1.35 var(--serif);color:var(--champ);max-width:34ch;margin:64px auto 0}
+.sig{font:600 clamp(20px,2.2vw,26px)/1.4 var(--f);color:var(--champ);max-width:34ch;margin:64px auto 0}
 .ls .ctas{justify-content:center;margin-top:36px}
 .ls-end{height:clamp(64px,9vw,112px)}
 
@@ -210,7 +210,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
 .about h2{color:#fff}
 .about p{color:var(--soft)}
-.about .quote{font:italic 500 26px/1.35 var(--serif);color:var(--champ);margin:30px 0 0}
+.about .quote{font:600 22px/1.45 var(--f);color:var(--champ);margin:30px 0 0}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}}
 
 /* contact */
@@ -282,7 +282,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
       <g transform="translate(80, 0) rotate(-8 0 130)"><circle cx="0" cy="20" r="10" fill="#C9A14A"/><path fill="#C9A14A" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
     </svg>
     <p class="eb">MedMasters Collaborative</p>
-    <h1 id="hero-title">Built by an educator. <em class="s">Made to work.</em></h1>
+    <h1 id="hero-title">Built by an educator. <span class="s">Made to work.</span></h1>
     <p class="sub">Websites, monthly marketing and custom tools for small businesses, clinics and classrooms. One studio, one standard, from your first page to the tool that solves your biggest problem.</p>
     <div class="ctas">
       <a class="btn ox" href="#launch">I run a business</a>
@@ -317,7 +317,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
   <div class="wrap">
     <div class="ls-mark rv" aria-hidden="true"><b>Launch Studio</b><span>by MedMasters</span></div>
     <p class="eb rv">For small businesses, clinics and classrooms</p>
-    <h2 id="ls-title" class="rv">Launch it right. <em class="s">Then scale it.</em></h2>
+    <h2 id="ls-title" class="rv">Launch it right. <span class="s">Then scale it.</span></h2>
     <p class="sub rv">You may own a small business, but you don't have to build it alone. Launch Studio builds your website and online booking, runs the monthly marketing that keeps your calendar full, and builds custom tools when a website isn't the answer.</p>
 
     <svg class="arc" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="arc-t">
@@ -351,7 +351,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 <section id="educators" aria-labelledby="edu-title">
   <div class="wrap">
     <p class="eb rv">Launch Studio custom tools</p>
-    <h2 id="edu-title" class="rv">Don't need a website? <em class="s">Maybe you need a tool.</em></h2>
+    <h2 id="edu-title" class="rv">Don't need a website? <span class="s">Maybe you need a tool.</span></h2>
     <p class="sub rv">Sometimes the problem isn't being found online. It's a process that takes too long, or something your customers or students can't do on their own. Launch Studio builds tools that solve it, for businesses, clinics and classrooms. Here is one I built for my own classroom.</p>
 
     <div class="split">
@@ -410,7 +410,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
     <img class="rv" src="images/sharilyn.jpg" width="600" height="750" alt="Portrait of Dr. Sharilyn Rennie">
     <div class="rv">
       <p class="eb">About</p>
-      <h2 id="about-title" style="margin-bottom:28px">Twenty years at the bedside. A decade in classrooms. <em class="s">One studio.</em></h2>
+      <h2 id="about-title" style="margin-bottom:28px">Twenty years at the bedside. A decade in classrooms. <span class="s">One studio.</span></h2>
       <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative. I'm a physician-trained educator with a clinical background in bedside military medicine. For over ten years I've taught anatomy, physiology and the medical sciences across California community colleges and graduate health science programs.</p>
       <p>I build the tools I use with my own students and share them here. Launch Studio brings the same approach to small businesses and clinics: listen first, build carefully, and stay involved as you grow.</p>
       <p class="quote">Student success starts with faculty. Business success starts with partnership.</p>
@@ -421,7 +421,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 <!-- === STANDARDS === -->
 <section aria-labelledby="std-title">
   <div class="wrap">
-    <h2 id="std-title" class="rv">One standard for <em class="s">everything I build.</em></h2>
+    <h2 id="std-title" class="rv">One standard for <span class="s">everything I build.</span></h2>
     <p class="sub rv">A course module, a classroom tool or a clinic's website gets the same care.</p>
     <div class="grid4">
       <div class="rv"><div class="num" aria-hidden="true">01</div><h3>Accessible from the start</h3><p>Designed to WCAG 2.2 standards, with keyboard access, readable contrast and screen reader structure built in.</p></div>
@@ -436,7 +436,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 <section id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <p class="eb rv">Get started</p>
-    <h2 id="contact-title" class="rv">Find your <em class="s">starting point.</em></h2>
+    <h2 id="contact-title" class="rv">Find your <span class="s">starting point.</span></h2>
     <div class="paths">
       <article class="card rv">
         <div class="body">
