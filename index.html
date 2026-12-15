@@ -145,6 +145,27 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .ladder .amt{font-weight:700;color:var(--ox);font-size:15px;text-align:right;white-space:nowrap}
 .ladder p{grid-column:1/-1;margin:0;color:var(--grey);font-size:15px}
 .ladder .rec{display:inline-block;margin-left:10px;padding:3px 10px;border:1px solid var(--gold);border-radius:3px;font:700 10px var(--f);letter-spacing:.2em;text-transform:uppercase;color:#7a5f22;vertical-align:middle}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);margin-top:88px;align-items:start}
+@media(max-width:900px){.req{grid-template-columns:minmax(0,1fr)}}
+.req h3{font-size:clamp(26px,3vw,34px);margin:0 0 14px}
+.req>div>p{color:var(--grey);font-size:16px}
+.req .steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:st}
+.req .steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:14px 0;color:var(--grey);font-size:15px}
+.req .steps li+li{border-top:1px solid var(--line)}
+.req .steps li::before{content:counter(st,decimal-leading-zero);font:800 13px var(--f);color:var(--ox);padding-top:2px}
+.req .fine{font-size:14px;color:var(--grey);margin:16px 0 0}
+.tf{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:clamp(24px,3vw,36px)}
+.tf .kajabi-form--inline,.tf form,.tf .kajabi-form__content{background:transparent !important;padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;max-width:none !important;width:100% !important}
+.tf .kajabi-form__title,.tf .kajabi-form__subtitle{display:none !important}
+.tf fieldset{border:0 !important;padding:0 !important;margin:0 !important;min-width:0;display:grid !important;gap:16px}
+.tf .kajabi-form__form-item{margin:0 !important;padding:0 !important}
+.tf label.tf-lab{display:block;font:700 13px var(--f);color:var(--dk) !important;margin:0 0 6px;letter-spacing:.02em}
+.tf input[type="text"],.tf input[type="email"],.tf textarea{width:100% !important;height:auto !important;background:#fff !important;color:var(--dk) !important;border:1px solid #6E6E74 !important;border-radius:4px !important;padding:13px 15px !important;font:400 16px/1.4 var(--f) !important;box-shadow:none !important;margin:0 !important}
+.tf textarea{min-height:96px;resize:vertical}
+.tf input:focus-visible,.tf textarea:focus-visible,.tf .kajabi-form__btn:focus-visible{outline:3px solid var(--ox) !important;outline-offset:2px}
+.tf .kajabi-form__btn{display:block;width:100% !important;background:var(--ox) !important;color:#fff !important;border:0 !important;border-radius:4px !important;padding:18px 26px !important;font:700 14px var(--f) !important;letter-spacing:.14em;text-transform:uppercase;line-height:1.2 !important;cursor:pointer;margin:6px 0 0 !important;box-shadow:none !important}
+.tf .kajabi-form__btn:hover{background:#6F2C22 !important}
+.tf .parsley-errors-list,.tf [class^="parsley-errors"]{list-style:none !important;margin:6px 0 0 !important;padding:0 !important;color:#8B1E12 !important;font-size:14px !important}
 .side-h{font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
 .more{margin-top:26px;display:flex;flex-wrap:wrap;gap:22px}
 
@@ -358,8 +379,25 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
         </ul>
         <p style="margin:18px 0 0;color:var(--grey);font-size:15px">Every build comes with an accessibility report, two rounds of changes, and 30 days of fixes if anything does not work as agreed.</p>
         <div class="more">
-          <a class="tl" href="https://www.medmasterscollaborative.com/build" target="_top">Tell me your problem</a>
+          <a class="tl" href="#request">Request a custom tool</a>
         </div>
+      </div>
+    </div>
+
+    <div class="req" id="request">
+      <div class="rv">
+        <p class="side-h">Custom tool request</p>
+        <h3 id="req-title" tabindex="-1">Tell me what the tool should do.</h3>
+        <p>For businesses, clinics and classrooms. There is no charge to ask, and nothing is billed until we agree on a scope.</p>
+        <ol class="steps">
+          <li>You describe the problem and who will use the tool.</li>
+          <li>I reply within two business days with a few ways to solve it.</li>
+          <li>We pick one together, and I send a scope and price for your OK.</li>
+        </ol>
+        <p class="fine">Faculty with a course-specific problem can also use the <a href="https://www.medmasterscollaborative.com/build" target="_top">classroom build request</a>.</p>
+      </div>
+      <div class="tf rv" aria-labelledby="req-title">
+        <script src="https://www.medmasterscollaborative.com/forms/2149814215/embed.js"></script>
       </div>
     </div>
 
@@ -413,7 +451,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
           <p class="tag">Launch Studio custom tools</p>
           <h3>Bring me your biggest problem.</h3>
           <p>I'll propose a few solutions. We choose one together, and I build it for your business or your course.</p>
-          <div class="ctas"><a class="btn out" href="https://www.medmasterscollaborative.com/build" target="_top">Start a custom build</a></div>
+          <div class="ctas"><a class="btn out" href="#request">Request a custom tool</a></div>
         </div>
       </article>
     </div>
@@ -449,7 +487,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
       <div><h2>Tools</h2><ul>
         <li><a href="https://www.medmasterscollaborative.com/chalkcast" target="_top">chalkcast</a></li>
         <li><a href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">chalkcast demo</a></li>
-        <li><a href="https://www.medmasterscollaborative.com/build" target="_top">Custom builds</a></li>
+        <li><a href="#request">Request a custom tool</a></li>
         <li><a href="https://www.medmasterscollaborative.com/library" target="_top">Member login</a></li>
       </ul></div>
       <div><h2>Connect</h2><ul>
@@ -501,6 +539,13 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);framed=window.parent!==window&&document.documentElement.scrollHeight<=window.innerHeight+4;if(id&&framed&&go(id)){e.preventDefault();}});})();
 </script>
 <script>
+/* Kajabi's form arrives with placeholder-only fields. Turn each placeholder into a visible label and set the button text. */
+(function(){var n=0,t=setInterval(function(){var w=document.querySelector('.tf');if(!w||++n>40){clearInterval(t);return}
+if(!w.querySelector('input[type="email"]'))return;clearInterval(t);
+w.querySelectorAll('input[type="text"],input[type="email"],textarea').forEach(function(el,i){if(el.name==='website_url')return;var q=el.getAttribute('placeholder');if(!q)return;if(!el.id)el.id='tf-'+i;el.removeAttribute('placeholder');
+var ac={Name:'name',Email:'email'}[q];if(ac)el.setAttribute('autocomplete',ac);if(/Business/.test(q))el.setAttribute('autocomplete','organization');
+var l=document.createElement('label');l.className='tf-lab';l.htmlFor=el.id;l.textContent=q+(el.required||ac?'':' (optional)');el.parentNode.insertBefore(l,el)});
+var b=w.querySelector('.kajabi-form__btn');if(b){if(b.tagName==='INPUT')b.value='Send my request';else b.textContent='Send my request'}},250)})();
 /* Iframe height sender: tells a page that embeds this one (Kajabi) how tall it is. */
 (function(){
   function send(){
