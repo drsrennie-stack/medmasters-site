@@ -118,6 +118,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .hero .what{text-wrap:balance;margin:26px auto 0;max-width:40ch;font:600 clamp(19px,2.2vw,24px)/1.4 var(--f);color:var(--light)}
 .hero .sub{margin:28px auto 0;max-width:60ch}
 .hero .ctas{justify-content:center;margin-top:40px}
+.hero{padding-bottom:clamp(56px,7vw,88px)}
 .figs{display:block;margin:0 auto 34px;height:64px;width:auto}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(64px,8vw,100px);text-align:left}
 .doors a{display:block;padding:30px 26px 40px;border-left:1px solid var(--dline);text-decoration:none;transition:background 200ms ease}
@@ -170,6 +171,20 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .tf .kajabi-form__btn{display:block;width:100% !important;background:var(--ox) !important;color:#fff !important;border:0 !important;border-radius:4px !important;padding:18px 26px !important;font:700 14px var(--f) !important;letter-spacing:.14em;text-transform:uppercase;line-height:1.2 !important;cursor:pointer;margin:6px 0 0 !important;box-shadow:none !important}
 .tf .kajabi-form__btn:hover{background:#6F2C22 !important}
 .tf .parsley-errors-list,.tf [class^="parsley-errors"]{list-style:none !important;margin:6px 0 0 !important;padding:0 !important;color:#8B1E12 !important;font-size:14px !important}
+/* short home: what we do + options */
+.what3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px}
+.what3>div{padding:8px 32px 8px 0}
+.what3>div+div{border-left:1px solid var(--line);padding-left:32px}
+.what3 .num{font-size:40px;margin-bottom:14px}
+.what3 h3{margin-bottom:8px}
+.what3 p{color:var(--grey);margin:0;font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--dline);border-radius:4px;padding:32px 28px 34px}
+.opt .tag{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--champ);margin:0 0 14px}
+.opt h3{color:#fff;font-size:24px;margin:0 0 10px}
+.opt p:not(.tag){color:var(--soft);font-size:16px;margin:0 0 26px;flex:1}
+#req-sec .req{margin-top:0}
+@media(max-width:900px){.what3,.opts{grid-template-columns:minmax(0,1fr)}.what3>div+div{border-left:0;border-top:1px solid var(--line);padding:24px 0 8px}.what3>div{padding-right:0}}
 .side-h{font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
 .more{margin-top:26px;display:flex;flex-wrap:wrap;gap:22px}
 
@@ -265,10 +280,10 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main" id="main-nav" aria-label="Main">
       <ul>
-        <li><a href="#launch">Launch Studio</a></li>
-        <li><a href="#educators">Custom tools</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#what">What we do</a></li>
+        <li><a href="#options">Your options</a></li>
+        <li><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Launch Studio</a></li>
+        <li><a href="#request">Contact</a></li>
         <li><a class="login" href="https://www.medmasterscollaborative.com/library" target="_top">Member login</a></li>
       </ul>
     </nav>
@@ -290,13 +305,13 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
     <p class="what">We build it, handle the tech, and stay with you after launch, at a price that stays within reach.</p>
 
     <nav class="doors two" aria-label="Choose your path">
-      <a href="#launch">
+      <a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">
         <div class="num" aria-hidden="true">01</div>
         <h2>I run a business</h2>
         <p>Launch Studio builds your website and online booking, then runs the monthly marketing that keeps customers finding you.</p>
         <span class="go">See Launch Studio</span>
       </a>
-      <a href="#educators">
+      <a href="#options">
         <div class="num" aria-hidden="true">02</div>
         <h2>I'm an educator</h2>
         <p>Review games, interactive labs and course pages built for your course, plus chalkcast, a free whiteboard recording studio for teaching assignments.</p>
@@ -306,78 +321,50 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
   </div>
 </section>
 
-<!-- === LAUNCH STUDIO === -->
-<section id="launch" class="ls dark" aria-labelledby="ls-title">
+<!-- === WHAT WE DO === -->
+<section id="what" aria-labelledby="what-title">
   <div class="wrap">
-    <div class="ls-mark rv" aria-hidden="true"><b>Launch Studio</b><span>by MedMasters</span></div>
-    <p class="eb rv">For small businesses, clinics and classrooms</p>
-    <h2 id="ls-title" class="rv">Launch it right. <span class="s">Then scale it.</span></h2>
-    <p class="sub rv">You may own a small business, but you don't have to build it alone. Launch Studio builds your website and online booking, runs the monthly marketing that keeps your calendar full, and builds custom tools when a website isn't the answer.</p>
-
-    <svg class="arc" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="arc-t">
-      <title id="arc-t">A gold line rises from Launch, through Grow, to Scale.</title>
-      <line x1="0" y1="230" x2="1200" y2="230" stroke="rgba(201,161,74,.35)" stroke-width="1"/>
-      <path class="path" d="M40 226 C 320 222, 480 200, 600 160 S 960 40, 1160 22" fill="none" stroke="#C9A14A" stroke-width="1.5"/>
-      <g fill="#AD4D3F" class="ring" stroke-width="3"><circle cx="200" cy="216" r="8"/><circle cx="600" cy="160" r="8"/><circle cx="1000" cy="58" r="8"/></g>
-      <g fill="none" stroke="#AD4D3F" stroke-width="1" opacity=".55"><circle cx="200" cy="216" r="14"/><circle cx="600" cy="160" r="14"/><circle cx="1000" cy="58" r="14"/></g>
-      <circle cx="1160" cy="22" r="4" fill="#D9BC82"/>
-      <text x="200" y="252" text-anchor="middle" aria-hidden="true">LAUNCH</text>
-      <text x="600" y="252" text-anchor="middle" aria-hidden="true">GROW</text>
-      <text x="1000" y="252" text-anchor="middle" class="now" aria-hidden="true">SCALE</text>
-    </svg>
-
-    <div class="cols">
-      <div class="rv"><h3>Launch</h3><p>A website, online booking and launch pages that look as established as you are.</p></div>
-      <div class="rv"><h3>Grow</h3><p>Monthly marketing campaigns, planned and run with you, so new customers keep finding you.</p></div>
-      <div class="rv"><h3>Scale</h3><p>Better Together: a long-term growth partner that adds what you need as you grow, including custom tools.</p></div>
+    <p class="eb rv">What we do</p>
+    <h2 id="what-title" class="rv">One studio. <span class="s">Everything you need to get going.</span></h2>
+    <div class="what3">
+      <div class="rv"><div class="num" aria-hidden="true">01</div><h3>Websites and booking</h3><p>A site that looks as established as you are, with online booking built in.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">02</div><h3>Monthly marketing</h3><p>Posts and ads, planned and run with you, so new customers keep finding you.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">03</div><h3>Custom tools</h3><p>Don't need a website? Bring us the problem, and we'll build the tool that solves it.</p></div>
     </div>
-
-    <p class="sig rv">Your budget determines the scope of our work, never the quality.</p>
-    <div class="ctas rv">
-      <a class="btn gold" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Explore Launch Studio</a>
-      <a class="tl" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#contact" target="_top">Let's talk about your business</a>
-    </div>
-    <div class="ls-end"></div>
   </div>
 </section>
 
-<!-- === EDUCATORS === -->
-<section id="educators" aria-labelledby="edu-title">
+<!-- === OPTIONS === -->
+<section id="options" class="dark" aria-labelledby="opt-title">
   <div class="wrap">
-    <p class="eb rv">Launch Studio custom tools</p>
-    <h2 id="edu-title" class="rv">Don't need a website? <span class="s">Maybe you need a tool.</span></h2>
-    <p class="sub rv">Sometimes the problem isn't being found online. It's a process that takes too long, or something your customers or students can't do on their own. Launch Studio builds tools that solve it, for businesses, clinics and classrooms. Here is one I built for my own classroom.</p>
-
-    <div class="split">
-      <article class="card rv" id="tools" aria-labelledby="cc-title">
-        <a href="https://www.medmasterscollaborative.com/chalkcast" target="_top" tabindex="-1" aria-hidden="true"><img src="images/chalkcast-board.jpg" width="1000" height="590" alt=""></a>
-        <div class="body">
-          <p class="tag">Built for my own classroom</p>
-          <h3 id="cc-title">chalkcast</h3>
-          <p class="price">Free to use. Question banks from $39 a year.</p>
-          <p>A whiteboard recording studio for graded teaching assignments. Students draw, explain their reasoning on camera, and turn in a video you can grade. No student accounts, and no student names or videos are stored.</p>
-          <div class="ctas">
-            <a class="btn ox" href="https://www.medmasterscollaborative.com/chalkcast" target="_top">See chalkcast</a>
-            <a class="tl" href="https://drsrennie-stack.github.io/student-teaching-studio/teaching-studio.html?demo" target="_blank" rel="noopener">Try the one-minute demo</a>
-          </div>
-        </div>
+    <p class="eb rv">Your options</p>
+    <h2 id="opt-title" class="rv">Pick your <span class="s">starting point.</span></h2>
+    <div class="opts">
+      <article class="opt rv">
+        <p class="tag">Businesses and clinics</p>
+        <h3>Launch Studio</h3>
+        <p>Websites, booking and monthly marketing, at a price that fits where you are now.</p>
+        <a class="btn ox" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Explore Launch Studio</a>
       </article>
-
-      <div class="rv" id="builds">
-        <p class="side-h">Example builds and starting prices</p>
-        <ul class="ladder">
-          <li><h3>Course Map page</h3><span class="amt">$350</span><p>One page that organizes your whole course for students.</p></li>
-          <li><h3>Review game</h3><span class="amt">$750</span><p>A question game loaded with your own questions.</p></li>
-          <li><h3>Interactive lesson or lab</h3><span class="amt">$1,500</span><p>One multi-step activity that saves student progress.</p></li>
-          <li><h3>Custom app</h3><span class="amt">Quoted, from $6,000</span><p>Larger tools with accounts and saved data.</p></li>
-        </ul>
-        <p style="margin:18px 0 0;color:var(--grey);font-size:15px">Every build comes with an accessibility report, two rounds of changes, and 30 days of fixes if anything does not work as agreed.</p>
-        <div class="more">
-          <a class="tl" href="#request">Request a custom tool</a>
-        </div>
-      </div>
+      <article class="opt rv">
+        <p class="tag">Have a problem to solve</p>
+        <h3>A custom tool</h3>
+        <p>Tell us what the tool should do. There is no charge to ask.</p>
+        <a class="btn gold" href="#request">Request a custom tool</a>
+      </article>
+      <article class="opt rv">
+        <p class="tag">Teachers</p>
+        <h3>Classroom tools</h3>
+        <p>chalkcast, a whiteboard recording studio for graded assignments. Free to use.</p>
+        <a class="btn gold" href="https://www.medmasterscollaborative.com/chalkcast" target="_top">See chalkcast</a>
+      </article>
     </div>
+  </div>
+</section>
 
+<!-- === CUSTOM TOOL REQUEST === -->
+<section id="req-sec" aria-labelledby="req-title">
+  <div class="wrap">
     <div class="req" id="request">
       <div class="rv">
         <p class="side-h">Custom tool request</p>
@@ -394,62 +381,6 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
         <script src="https://www.medmasterscollaborative.com/forms/2149814215/embed.js"></script>
       </div>
     </div>
-
-  </div>
-</section>
-
-<!-- === ABOUT === -->
-<section id="about" class="dark" aria-labelledby="about-title">
-  <div class="wrap about">
-    <img class="rv" src="images/sharilyn.jpg" width="600" height="750" alt="Portrait of Dr. Sharilyn Rennie">
-    <div class="rv">
-      <p class="eb">About</p>
-      <h2 id="about-title" style="margin-bottom:28px">Twenty years at the bedside. A decade in classrooms. <span class="s">One studio.</span></h2>
-      <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative. I'm a physician-trained educator with a clinical background in bedside military medicine. For over ten years I've taught anatomy, physiology and the medical sciences across California community colleges and graduate health science programs.</p>
-      <p>I build the tools I use with my own students and share them here. Launch Studio brings the same approach to small businesses and clinics: listen first, build carefully, and stay involved as you grow.</p>
-      <p class="quote">Student success starts with faculty. Business success starts with partnership.</p>
-    </div>
-  </div>
-</section>
-
-<!-- === STANDARDS === -->
-<section aria-labelledby="std-title">
-  <div class="wrap">
-    <h2 id="std-title" class="rv">One standard for <span class="s">everything I build.</span></h2>
-    <p class="sub rv">A course module, a classroom tool or a clinic's website gets the same care.</p>
-    <div class="grid4">
-      <div class="rv"><div class="num" aria-hidden="true">01</div><h3>Accessible from the start</h3><p>Designed to WCAG 2.2 standards, with keyboard access, readable contrast and screen reader structure built in.</p></div>
-      <div class="rv"><div class="num" aria-hidden="true">02</div><h3>Tested before it is offered</h3><p>Tools are used in my own classes first. Nothing goes out that I would not use myself.</p></div>
-      <div class="rv"><div class="num" aria-hidden="true">03</div><h3>Plain language</h3><p>Clear words for students, faculty and customers. No jargon where a simple sentence works.</p></div>
-      <div class="rv"><div class="num" aria-hidden="true">04</div><h3>Partnership, not a hand-off</h3><p>Builds and marketing are done with you, and I stay involved after launch.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- === CONTACT === -->
-<section id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <p class="eb rv">Get started</p>
-    <h2 id="contact-title" class="rv">Find your <span class="s">starting point.</span></h2>
-    <div class="paths">
-      <article class="card rv">
-        <div class="body">
-          <p class="tag">Businesses and clinics</p>
-          <h3>Book a Launch Studio consult.</h3>
-          <p>Tell me about your business. We'll map where to start and what fits your budget.</p>
-          <div class="ctas"><a class="btn ox" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#contact" target="_top">Let's build something together</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="body">
-          <p class="tag">Launch Studio custom tools</p>
-          <h3>Bring me your biggest problem.</h3>
-          <p>I'll propose a few solutions. We choose one together, and I build it for your business or your course.</p>
-          <div class="ctas"><a class="btn out" href="#request">Request a custom tool</a></div>
-        </div>
-      </article>
-    </div>
-    <p class="mail rv">Prefer email? Write to <a href="mailto:srennie@medmasterscollaborative.com">srennie@medmasterscollaborative.com</a></p>
   </div>
 </section>
 
