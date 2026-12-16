@@ -115,35 +115,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .hero h1{max-width:20ch;margin:0 auto;color:#fff}
 .hero h1 .yr{display:block;font-size:.62em;font-weight:300;color:#fff;margin-bottom:.18em;letter-spacing:-.01em}
 .hero .s.ox-dark{color:#B5523F}
-/* story opening: four short scenes, then the headline */
-.hero .stage{display:grid;align-items:center;min-height:clamp(300px,42vh,420px)}
-.hero .stage>div{grid-area:1/1}
-.hero .hook{text-wrap:balance;margin:0 auto;max-width:30ch;font:800 clamp(30px,4.6vw,56px)/1.12 var(--f);letter-spacing:-.02em;color:#fff}
-.hero .hook2{margin:14px auto 0;max-width:40ch;text-wrap:balance;font:300 clamp(22px,3vw,36px)/1.3 var(--f);color:var(--champ)}
-.hero .hook2.big2{font-size:clamp(30px,4.6vw,56px)}
-.hero .s2 .hook2,.hero .s4 .hook2{margin-top:6px}
-.hero .s4 .x{position:relative;width:max-content;margin-left:auto;margin-right:auto}
-.hero .x .pen{position:absolute;left:-6%;top:-8%;width:112%;height:116%;overflow:visible;pointer-events:none}
-.hero .x .pen path{fill:none;stroke:#B5523F;stroke-width:3.5px;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.hero .what{text-wrap:balance;margin:26px auto 0;max-width:36ch;font:600 clamp(19px,2.2vw,24px)/1.4 var(--f);color:var(--light)}
-@media (prefers-reduced-motion:reduce){.hero .scA{display:none}}
-@media (prefers-reduced-motion:no-preference){
-  .hero .scA{opacity:0;animation:scA 3.8s ease forwards}
-  .hero .scA .hook2{opacity:0;animation:rise .7s ease forwards}
-  .hero .s1{animation-delay:.3s}.hero .s1 .hook2{animation-delay:1s}
-  .hero .s2{animation-delay:4.2s;animation-duration:4.6s}.hero .s2 .l1{animation-delay:5s}.hero .s2 .l2{animation-delay:5.9s}.hero .s2 .l3{animation-delay:6.8s}
-  .hero .s3{animation-delay:8.9s}.hero .s3 .hook2{animation-delay:9.7s}
-  .hero .s4{animation-delay:12.8s;animation-duration:6.4s}.hero .s4 .x1{animation-delay:13.4s}.hero .s4 .x2{animation-delay:14.2s}.hero .s4 .x3{animation-delay:15s}
-  .hero .s4 .pen{clip-path:inset(0 100% 0 0);animation:pen .7s cubic-bezier(.45,0,.3,1) forwards}
-  .hero .s4 .x1 .pen{animation-delay:15.8s}.hero .s4 .x2 .pen{animation-delay:16.7s}.hero .s4 .x3 .pen{animation-delay:17.6s}
-  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 19.3s forwards}
-  .hero .scB .what{opacity:0;animation:rise .8s ease 19.9s forwards}
-}
-@keyframes rise{to{opacity:1;transform:none}}
-@keyframes pen{to{clip-path:inset(0 0 0 0)}}
-@keyframes scA{0%{opacity:0;transform:translateY(14px)}15%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px);visibility:hidden}}
-.hero.done .scB,.hero.done .scB .what,.hero.done .scA .hook2{opacity:1!important;transform:none!important;animation:none!important}
-.hero.done .scA{display:none}
+.hero .what{text-wrap:balance;margin:26px auto 0;max-width:40ch;font:600 clamp(19px,2.2vw,24px)/1.4 var(--f);color:var(--light)}
 .hero .sub{margin:28px auto 0;max-width:60ch}
 .hero .ctas{justify-content:center;margin-top:40px}
 .figs{display:block;margin:0 auto 34px;height:64px;width:auto}
@@ -155,7 +127,8 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .doors h2{color:#fff;font-size:18px;margin-bottom:8px}
 .doors p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
 .doors .go{display:inline-block;margin-top:16px;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
-@media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.doors a{border-left:0;border-top:1px solid var(--dline);padding:26px 0 30px}.doors a:first-child{border-top:0}}
+.doors.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin:clamp(44px,6vw,72px) auto 0}
+@media(max-width:900px){.doors,.doors.two{grid-template-columns:minmax(0,1fr)}.doors a{border-left:0;border-top:1px solid var(--dline);padding:26px 0 30px}.doors a:first-child{border-top:0}}
 
 /* educators */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:56px;align-items:start}
@@ -313,51 +286,21 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
       <g transform="translate(80, 0) rotate(-8 0 130)"><circle cx="0" cy="20" r="10" fill="#C9A14A"/><path fill="#C9A14A" d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z"/></g>
     </svg>
     <p class="eb">MedMasters Collaborative</p>
-    <div class="stage">
-      <div class="scA s1">
-        <p class="hook">Have you ever had a</p>
-        <p class="hook2 big2">great idea?</p>
-      </div>
-      <div class="scA s2">
-        <p class="hook">Then you hit the wall.</p>
-        <p class="hook2 l1">The tech.</p><p class="hook2 l2">The learning curve.</p><p class="hook2 l3">Not enough time.</p>
-      </div>
-      <div class="scA s3">
-        <p class="hook">So you ask for help...</p>
-        <p class="hook2">and the quote is way out of budget.</p>
-      </div>
-      <div class="scA s4">
-        <p class="hook">We cross them off your list.</p>
-        <p class="hook2 x x1">The tech.<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 82 C 20 74, 38 60, 52 52 S 82 30, 99 16"/></svg></p><p class="hook2 x x2">The learning curve.<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 82 C 20 74, 38 60, 52 52 S 82 30, 99 16"/></svg></p><p class="hook2 x x3">The cost.<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 82 C 20 74, 38 60, 52 52 S 82 30, 99 16"/></svg></p>
-      </div>
-      <div class="scB">
-        <h1 id="hero-title"><span class="yr">This is your year.</span> Let's build it, then grow it <span class="s ox-dark">together.</span></h1>
-        <p class="what">You bring the idea. We build the tech: websites, booking, marketing and custom tools for businesses, clinics and classrooms.</p>
-      </div>
-    </div>
-    <div class="ctas">
-      <a class="btn ox" href="#launch">I run a business</a>
-      <a class="btn gold" href="#educators">I need a tool</a>
-    </div>
+    <h1 id="hero-title"><span class="yr">This is your year.</span> Websites and teaching tools for <span class="s ox-dark">small businesses and educators.</span></h1>
+    <p class="what">We build it, handle the tech, and stay with you after launch, at a price that stays within reach.</p>
 
-    <nav class="doors" aria-label="Ways to work with MedMasters">
+    <nav class="doors two" aria-label="Choose your path">
       <a href="#launch">
         <div class="num" aria-hidden="true">01</div>
-        <h2>Launch Studio</h2>
-        <p>Websites, online booking and monthly marketing for small businesses and clinics.</p>
-        <span class="go">Explore Launch Studio</span>
+        <h2>I run a business</h2>
+        <p>Launch Studio builds your website and online booking, then runs the monthly marketing that keeps customers finding you.</p>
+        <span class="go">See Launch Studio</span>
       </a>
-      <a href="#builds">
+      <a href="#educators">
         <div class="num" aria-hidden="true">02</div>
-        <h2>Custom tools</h2>
-        <p>Part of Launch Studio. Don't need a website? Bring me the problem, and I'll build the tool that solves it.</p>
-        <span class="go">See custom tools</span>
-      </a>
-      <a href="#tools">
-        <div class="num" aria-hidden="true">03</div>
-        <h2>Classroom tools</h2>
-        <p>chalkcast, a whiteboard recording studio for graded teaching assignments. Free to use.</p>
-        <span class="go">See chalkcast</span>
+        <h2>I'm an educator</h2>
+        <p>Review games, interactive labs and course pages built for your course, plus chalkcast, a free whiteboard recording studio for teaching assignments.</p>
+        <span class="go">See teaching tools</span>
       </a>
     </nav>
   </div>
@@ -590,9 +533,6 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);framed=window.parent!==window&&document.documentElement.scrollHeight<=window.innerHeight+4;if(id&&framed&&go(id)){e.preventDefault();}});})();
 </script>
 <script>
-/* Story opening: any scroll, wheel, tap or key skips straight to the headline. */
-(function(){var h=document.getElementById('top');if(!h)return;var done=false;var ev=['scroll','wheel','touchstart','pointerdown','keydown'];function skip(){if(done)return;done=true;h.classList.add('done');ev.forEach(function(e){window.removeEventListener(e,skip,true);});}
-ev.forEach(function(e){window.addEventListener(e,skip,{capture:true,passive:true});});setTimeout(skip,21500);})();
 /* Kajabi's form arrives with placeholder-only fields. Turn each placeholder into a visible label and set the button text. */
 (function(){var n=0,t=setInterval(function(){var w=document.querySelector('.tf');if(!w||++n>40){clearInterval(t);return}
 if(!w.querySelector('input[type="email"]'))return;clearInterval(t);
