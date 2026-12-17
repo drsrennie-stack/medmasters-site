@@ -199,6 +199,8 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .arc text{font-family:var(--f);font-size:12px;font-weight:700;letter-spacing:.28em;fill:var(--soft)}
 .arc .now{fill:var(--champ)}
 .arc .ring{stroke:var(--dk)}
+.arc.mini{margin:0 0 28px}
+.arc.mini text{font-size:20px;letter-spacing:.22em}
 @media (prefers-reduced-motion:no-preference){
   .arc .path{stroke-dasharray:1400;stroke-dashoffset:1400}
   .arc.on .path{animation:draw 2.4s ease .2s forwards}
@@ -335,6 +337,17 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
       <article class="opt rv">
         <h3>Launch Studio</h3>
         <p>Websites, booking and monthly marketing, at a price that fits where you are now.</p>
+        <svg class="arc mini" viewBox="0 0 600 170" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="arc-t">
+          <title id="arc-t">A gold line rises from Launch, through Grow, to Scale.</title>
+          <line x1="0" y1="130" x2="600" y2="130" stroke="rgba(201,161,74,.35)" stroke-width="1"/>
+          <path class="path" d="M20 128 C 160 126, 240 114, 300 92 S 480 30, 580 18" fill="none" stroke="#C9A14A" stroke-width="2"/>
+          <g fill="#AD4D3F" class="ring" stroke-width="3"><circle cx="100" cy="122" r="8"/><circle cx="300" cy="92" r="8"/><circle cx="500" cy="38" r="8"/></g>
+          <g fill="none" stroke="#AD4D3F" stroke-width="1" opacity=".55"><circle cx="100" cy="122" r="14"/><circle cx="300" cy="92" r="14"/><circle cx="500" cy="38" r="14"/></g>
+          <circle cx="580" cy="18" r="4" fill="#D9BC82"/>
+          <text x="100" y="164" text-anchor="middle" aria-hidden="true">LAUNCH</text>
+          <text x="300" y="164" text-anchor="middle" aria-hidden="true">GROW</text>
+          <text x="500" y="164" text-anchor="middle" class="now" aria-hidden="true">SCALE</text>
+        </svg>
         <a class="btn ox" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">Explore Launch Studio</a>
       </article>
       <article class="opt rv">
