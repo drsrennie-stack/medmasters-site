@@ -127,7 +127,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .doors .num{font-size:40px;margin-bottom:16px}
 .doors h2{color:#fff;font-size:18px;margin-bottom:8px}
 .doors p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
-.doors .go{display:inline-block;margin-top:14px;font:600 15px var(--f);color:var(--champ);text-decoration:underline;text-underline-offset:4px}
+.doors .go{display:inline-block;margin-top:16px;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
 .doors.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin:clamp(32px,4vw,52px) auto 0}
 @media(max-width:900px){.doors,.doors.two{grid-template-columns:minmax(0,1fr)}.doors a{border-left:0;border-top:1px solid var(--dline);padding:26px 0 30px}.doors a:first-child{border-top:0}}
 
@@ -157,7 +157,7 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .req .steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:st}
 .req .steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:14px 0;color:var(--grey);font-size:15px}
 .req .steps li+li{border-top:1px solid var(--line)}
-.req .steps li::before{content:counter(st) ".";font:800 13px var(--f);color:var(--ox);padding-top:2px}
+.req .steps li::before{content:counter(st,decimal-leading-zero);font:800 13px var(--f);color:var(--ox);padding-top:2px}
 .req .fine{font-size:14px;color:var(--grey);margin:16px 0 0}
 .tf{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:clamp(24px,3vw,36px)}
 .tf .kajabi-form--inline,.tf form,.tf .kajabi-form__content{background:transparent !important;padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;max-width:none !important;width:100% !important}
@@ -300,11 +300,13 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 
     <nav class="doors two" aria-label="Choose your path">
       <a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_top">
+        <div class="num" aria-hidden="true">01</div>
         <h2>I run a business</h2>
         <p>Launch Studio builds your website and online booking, then runs the monthly marketing that keeps customers finding you.</p>
         <span class="go">See Launch Studio</span>
       </a>
       <a href="#options">
+        <div class="num" aria-hidden="true">02</div>
         <h2>I'm an educator</h2>
         <p>Review games, interactive labs and course pages built for your course, plus chalkcast, a free whiteboard recording studio for teaching assignments.</p>
         <span class="go">See teaching tools</span>
@@ -316,11 +318,11 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 <!-- === WHAT WE DO === -->
 <section id="what" aria-labelledby="what-title">
   <div class="wrap">
-    <h2 id="what-title" class="rv">What we do</h2>
+    <h2 id="what-title" class="rv">One studio. <span class="s">Everything you need to get going.</span></h2>
     <div class="what3">
-      <div class="rv"><h3>Websites and booking</h3><p>A site that looks as established as you are, with online booking built in.</p></div>
-      <div class="rv"><h3>Monthly marketing</h3><p>Posts and ads, planned and run with you, so new customers keep finding you.</p></div>
-      <div class="rv"><h3>Custom tools</h3><p>Don't need a website? Bring us the problem, and we'll build the tool that solves it.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">01</div><h3>Websites and booking</h3><p>A site that looks as established as you are, with online booking built in.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">02</div><h3>Monthly marketing</h3><p>Posts and ads, planned and run with you, so new customers keep finding you.</p></div>
+      <div class="rv"><div class="num" aria-hidden="true">03</div><h3>Custom tools</h3><p>Don't need a website? Bring us the problem, and we'll build the tool that solves it.</p></div>
     </div>
   </div>
 </section>
@@ -328,7 +330,7 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
 <!-- === OPTIONS === -->
 <section id="options" class="dark" aria-labelledby="opt-title">
   <div class="wrap">
-    <h2 id="opt-title" class="rv">Where to start</h2>
+    <h2 id="opt-title" class="rv">Pick your <span class="s">starting point.</span></h2>
     <div class="opts">
       <article class="opt rv">
         <h3>Launch Studio</h3>
