@@ -176,6 +176,16 @@ nav.main .login:hover{background:var(--dk);color:#fff}
 .tf .kajabi-form__btn:hover{background:#6F2C22 !important}
 .tf .parsley-errors-list,.tf [class^="parsley-errors"]{list-style:none !important;margin:6px 0 0 !important;padding:0 !important;color:#8B1E12 !important;font-size:14px !important}
 /* short home: what we do + options */
+.reel{padding-bottom:0}
+.reel h2{max-width:22ch}
+.reel .sub{color:var(--grey);margin:16px 0 0;max-width:56ch}
+.reel figure{margin:36px 0 0;max-width:960px}
+.reel .rw{position:relative}
+.reel video{display:block;width:100%;height:auto;background:#fff}
+.reel .rp{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(27,27,29,.75);color:#fff;font:700 13px var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.reel .rp:hover{background:var(--dk)}
+.reel .rp:focus-visible{outline:3px solid var(--champ);outline-offset:2px}
+.reel figcaption{font:600 16px var(--f);color:var(--dk);margin-top:8px}
 .what3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px}
 .what3>div{padding:8px 32px 8px 0}
 .what3>div+div{border-left:1px solid var(--line);padding-left:32px}
@@ -322,6 +332,22 @@ footer{background:var(--dk);color:var(--light);padding:72px 0 36px}
         <span class="go">See teaching tools</span>
       </a>
     </nav>
+  </div>
+</section>
+
+<!-- === WORK REEL === -->
+<section id="work" class="reel" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="eb rv">Our work</p>
+    <h2 id="work-title" class="rv">You build the experience. <span class="s">I build the reach.</span></h2>
+    <p class="sub rv">The experience you give people is what brings them back and gets them talking. Here are a few of the sites, apps and tools built in this studio.</p>
+    <figure class="rv">
+      <div class="rw">
+      <video id="reel-v" src="work-reel.mp4" poster="work-reel-poster.jpg" muted loop playsinline preload="metadata" aria-label="A short silent montage of studio builds: Mastery OS, Refinery Aesthetics, Rounds, Vital Strike, SOMA, ECG Learning Lab, chalkcast, Dispatch, CVRN/OS and WordDX."></video>
+      <button type="button" class="rp" id="reel-btn" aria-label="Pause the video">II</button>
+      </div>
+      <figcaption>100+ apps, games and course tools built this year.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -497,6 +523,14 @@ var b=w.querySelector('.kajabi-form__btn');if(b){if(b.tagName==='INPUT')b.value=
   if (window.ResizeObserver) { new ResizeObserver(send).observe(document.body); }
   send();
 })();
+</script>
+<script>
+/* Work reel: plays silently unless the visitor prefers reduced motion. The button pauses and plays it. */
+(function(){var v=document.getElementById('reel-v'),b=document.getElementById('reel-btn');if(!v||!b)return;
+function set(playing){b.textContent=playing?'II':'\u25B6';b.setAttribute('aria-label',playing?'Pause the video':'Play the video')}
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){set(false)}else{v.autoplay=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){set(false)})}
+b.addEventListener('click',function(){if(v.paused){v.play();set(true)}else{v.pause();set(false)}})})();
 </script>
 </body>
 </html>
