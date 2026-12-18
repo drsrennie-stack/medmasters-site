@@ -517,7 +517,8 @@ var b=w.querySelector('.kajabi-form__btn');if(b){if(b.tagName==='INPUT')b.value=
 /* Iframe height sender: tells a page that embeds this one (Kajabi) how tall it is. */
 (function(){
   function send(){
-    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    /* Measure the content itself. scrollHeight never shrinks below the iframe's own height, which left white space under the footer. */
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset + (parseFloat(getComputedStyle(document.body).marginBottom) || 0));
     parent.postMessage({ id: 'medmasters-home', type: 'iframe-height', height: h }, '*');
   }
   window.addEventListener('load', send);
