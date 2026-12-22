@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A business at The Radical Table</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="page"></div>
+<script src="page.js"></script>
+<script src="show.js"></script>
+<script>
+(function () {
+  var FRAME_ID = 'business-page';
+  var last = 0;
+  function send() {
+    var h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight));
+    if (h === last) return;
+    last = h;
+    window.parent.postMessage({ type: 'iframe-height', id: FRAME_ID, height: h }, '*');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+})();
+</script>
+</body>
+</html>

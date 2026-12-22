@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Radical Website Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div><a href="https://www.theradicaltable.com/" target="_top"><img src="../images/name.webp" alt="The Radical Table" width="720" height="76"></a><p>Website Studio</p></div></header>
+<main id="main" tabindex="-1">
+
+<section id="start">
+<h1 tabindex="-1">Make a page for your business</h1>
+<p>Pick a design, add your words and photos, and watch the page take shape beside you.</p>
+<p class="soft" id="mode"></p>
+<form id="startform">
+<div class="f"><label for="from">What would you like to start with?</label><select id="from"><option value="">A blank page</option></select></div>
+<div class="row"><button class="btn" type="submit">Start</button><button class="btn alt" type="button" id="resume" hidden>Open the page I was working on</button></div>
+<p class="note" id="startnote" role="status"></p>
+</form>
+</section>
+
+<div id="work" hidden>
+<div class="panel">
+<nav aria-label="Steps"><ol id="steps"></ol></nav>
+<form id="form" novalidate></form>
+<div class="row move"><button class="btn alt" type="button" id="prev">Back</button><button class="btn" type="button" id="next">Next</button></div>
+<p class="note" id="saved" role="status"></p>
+</div>
+<section class="see" aria-labelledby="seeh">
+<div class="row seebar"><h2 id="seeh">Your page so far</h2><div class="row" role="group" aria-label="Preview size"><button class="btn alt small" type="button" data-w="1280" aria-pressed="true">Computer</button><button class="btn alt small" type="button" data-w="390" aria-pressed="false">Phone</button></div></div>
+<div id="stage"><iframe id="frame" title="Preview of your page" src="../page/?preview"></iframe></div>
+<p class="soft" id="exnote">Anything you have not added yet shows as an example. Examples never appear on a finished page.</p>
+</section>
+</div>
+</main>
+<script src="../desk/supabase.js"></script>
+<script src="../page/page.js"></script>
+<script src="studio.js"></script>
+<script>
+(function () {
+  var FRAME_ID = 'website-studio';
+  var last = 0;
+  function send() {
+    var h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight));
+    if (h === last) return;
+    last = h;
+    window.parent.postMessage({ type: 'iframe-height', id: FRAME_ID, height: h }, '*');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+})();
+</script>
+</body>
+</html>
