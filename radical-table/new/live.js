@@ -26,8 +26,8 @@
     add(v,photo(b,''));return add(c,v,add(el('h3'),link(pageOf(b.slug),b.name)),el('p',null,b.summary),el('p','small soft',b.area));
   }
   function offer(b,o){
-    var from=add(el('p','small soft','From '),link(pageOf(b.slug),b.name));
-    return add(el('li'),add(el('div'),el('span','tag',o.kind),el('h3',null,o.title),el('p',null,o.description),from),o.link_url?link(o.link_url,o.link_label||'Learn more','btn alt'):null);
+    var from=add(el('p','small soft'),link(pageOf(b.slug),b.name));
+    return add(el('li'),add(el('div'),o.kind==='Service'?null:el('span','tag',o.kind),el('h3',null,o.title),el('p',null,o.description),from),o.link_url?link(o.link_url,o.link_label||'Learn more','btn alt'):null);
   }
   function byPlace(x,y){return x.position-y.position}
   function section(title,body){return add(el('section'),el('h2',null,title),body)}
@@ -60,7 +60,8 @@
       var spots=[].slice.call(first.querySelectorAll('.open'));first.textContent='';
       list.slice(-3).reverse().forEach(function(b){first.appendChild(card(b))});
       spots.slice(0,Math.max(0,3-list.length)).forEach(function(s){first.appendChild(s)});
-      document.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n||'Open'});
+      var full=0; /* the list of types appears once four of them have a business */
+      document.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n;a.parentNode.hidden=!n;if(n)full++});document.getElementById('types').hidden=full<4;
       if(offers.length){some.textContent='';offers.slice(0,3).forEach(function(o){some.appendChild(o)})}
     }
     if(all){all.textContent='';offers.forEach(function(o){all.appendChild(o)})}
