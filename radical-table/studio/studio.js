@@ -43,7 +43,7 @@
       offers: rec ? rec.listings : [], action: u ? { label: d.action.label || 'Get in touch', url: u } : x ? { label: d.action.label || 'Your main button', url: 'https://example.com/' } : null
     };
   }
-  function show() { if (ready && d) $('frame').contentWindow.postMessage({ type: 'studio-page', page: page(true) }, location.origin); }
+  function show() { if (ready && d) $('frame').contentWindow.postMessage({ type: 'studio-page', page: page(true), at: { Story: 'about', Services: 'services', Photos: 'photos', Contact: 'contact', 'Kind words': 'about', Extras: 'services' }[STEPS[step][0]] || 'home' }, location.origin); }
   function size() { var b = $('stage'), k = Math.min(1, b.clientWidth / wide), f = $('frame'); f.style.width = wide + 'px'; f.style.height = b.clientHeight / k + 'px'; f.style.transform = 'scale(' + k + ')'; f.style.marginLeft = Math.max(0, (b.clientWidth - wide * k) / 2) + 'px'; }
   window.addEventListener('message', function (e) { if (e.origin === location.origin && e.source === $('frame').contentWindow && e.data && e.data.type === 'studio-ready') { ready = true; show(); } });
   if ('ResizeObserver' in window) new ResizeObserver(size).observe($('stage'));
@@ -125,7 +125,7 @@
     ['Design', 'Pick a design', 'You can change this at any time. Your words and photos stay the same.', function (f) {
       f.append(choose('looks', 'Designs', 'template', looks.map(function (t) { return [t.id, t.name, t.fits]; }), function (o) { return el('span', { style: 'padding:0' }, el('img', { src: 'looks/' + o[0] + '.webp', alt: '', width: 420, height: 295 }), el('span', {}, el('b', { text: o[1] }), el('small', { text: o[2] }))); }));
       var fs = el('fieldset', { 'class': 'kinds' }, el('legend', { text: 'Which version?' }));
-      [[false, 'Included', 'Comes with your membership. Everything people need to find you and call.'], [true, 'Upgraded', 'A larger opening, a photo for each service, how it works, questions and answers, and photos that open larger.']].forEach(function (o) {
+      [[false, 'Included: a landing page', 'One page that comes with your membership. Everything people need to find you and call.'], [true, 'Upgraded: a website', 'Separate pages for home, services, about, photos and contact, with a menu. Click the menu in the preview to look around.']].forEach(function (o) {
         var i = el('input', { type: 'radio', name: 'plus' }); i.checked = d.plus === o[0]; i.addEventListener('change', function () { d.plus = o[0]; touched(); }); fs.append(el('label', {}, i, el('span', {}, el('b', { text: o[1] }), el('small', { text: o[2] }))));
       });
       f.append(fs, el('p', { 'class': 'soft', text: 'You can try both. Switching never changes your words or photos.' }));
@@ -217,6 +217,7 @@
     var ol = $('steps'); ol.textContent = ''; STEPS.forEach(function (x, i) { var b = el('button', { type: 'button', text: x[0], on: function () { go(i); } }); if (i === step) b.setAttribute('aria-current', 'step'); ol.append(el('li', {}, b)); });
     $('prev').hidden = !step; $('next').hidden = step === STEPS.length - 1; $('next').textContent = step < STEPS.length - 1 ? 'Next: ' + STEPS[step + 1][0] : '';
     if (!still) { h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+    show();
   }
   $('prev').addEventListener('click', function () { go(step - 1); }); $('next').addEventListener('click', function () { go(step + 1); }); $('form').addEventListener('submit', function (e) { e.preventDefault(); });
 

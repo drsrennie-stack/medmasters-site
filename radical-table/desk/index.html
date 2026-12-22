@@ -83,6 +83,8 @@ html{scroll-padding-bottom:140px}
 <div class="row head"><h1 tabindex="-1">Businesses</h1><button class="btn" id="add" type="button">Add a business</button></div>
 <p id="listnote" role="status"></p>
 <ul class="list" id="rows"></ul>
+<div id="asks" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Requests from members</h2>
+<p class="soft">Changes, upgrades and questions sent from the Request a change page. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
 <div id="hellos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">New members</h2>
 <p class="soft">Their answers from the welcome page. Start their business page, send it to them to check, then press Done.</p><p id="hellonote" role="status"></p><ul class="list" id="hellorows"></ul></div>
 <div id="stops" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Unsubscribe requests</h2>
@@ -190,8 +192,26 @@ html{scroll-padding-bottom:140px}
       if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
     });
-    showHellos();showStops();
+    showAsks();showHellos();showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
+  }
+
+  async function showAsks(said){
+    var r=await db.rpc('desk_requests');
+    if(r.error){$('asks').hidden=false;return note('asknote',plain(r.error),true)}
+    var ul=$('askrows'),rows=r.data||[];ul.textContent='';
+    $('asks').hidden=!rows.length&&!said;
+    rows.forEach(function(o){
+      var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),s=document.createElement('span'),acts=document.createElement('div'),m=document.createElement('a'),who=' request '+o.id;
+      e.textContent=o.id+': '+o.kind;s.className='state '+(o.status==='working'?'published':'draft');s.textContent=o.status==='working'?'Working on it':'New';d.append(e);
+      [['From',[o.name,o.business].filter(Boolean).join(', ')],['Email',o.email+(o.known?' (we have this email for a member)':' (not an email we have, so check first)')],['Request',o.details],['Sent',new Date(o.sent_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})]].forEach(function(q){var p=document.createElement('p');p.className='soft';p.style.whiteSpace='pre-line';p.style.overflowWrap='anywhere';p.textContent=q[0]+': '+q[1];d.append(p)});
+      d.append(s);acts.className='row';
+      m.className='btn alt';m.textContent='Write back';m.setAttribute('aria-label','Write back about'+who);m.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('Your request '+o.id+' at The Radical Table');acts.append(m);
+      function set(t,to,msg){var b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent=t;b.setAttribute('aria-label',t+':'+who);b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_request_set',{which:o.id,to_status:to});if(x.error){b.disabled=false;return note('asknote',plain(x.error),true)}await showAsks('Request '+o.id+msg);$('asks').querySelector('h2').focus()};acts.append(b)}
+      if(o.status==='new')set('Working on it','working',' is marked as working on it.');set('Done','done',' is done.');
+      li.append(d,acts);ul.append(li);
+    });
+    note('asknote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' open request.':' open requests.'):'Nothing is waiting.'));
   }
 
   async function showHellos(said){

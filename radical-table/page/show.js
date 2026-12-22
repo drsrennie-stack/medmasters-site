@@ -1,12 +1,19 @@
 /* Shows one published page (?b=slug), or a preview sent by the studio on the same address (?preview). */
 (function () {
   var q = new URLSearchParams(location.search), box = document.getElementById('page');
-  if (q.has('preview')) {
+  /* the upgraded version is a website: ?p=about shows its About page, and moving between pages does not reload */
+  var data, sent, name = '', preview = q.has('preview'), at = q.get('p') || 'home';
+  function href(k) { var u = new URLSearchParams(location.search); u.delete('p'); if (k !== 'home') u.set('p', k); return '?' + u.toString().replace(/=(?=&|$)/g, ''); }
+  function draw() { var t = RTPage.render(box, data, { page: at, href: href, go: go }); if (name) document.title = t ? t + ', ' + name : name; }
+  function show(k) { at = k; draw(); window.scrollTo(0, 0); document.getElementById('main').focus({ preventScroll: true }); }
+  function go(k) { if (!preview) history.pushState(null, '', href(k)); show(k); }
+  if (!preview) window.addEventListener('popstate', function () { if (data) show(new URLSearchParams(location.search).get('p') || 'home'); });
+  if (preview) {
     window.addEventListener('message', function (e) {
       if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== 'studio-page') return;
-      var y = window.scrollY;
-      RTPage.render(box, e.data.page, true);
-      window.scrollTo(0, y);
+      var y = window.scrollY; data = e.data.page;
+      if (e.data.at && e.data.at !== sent) { at = sent = e.data.at; y = 0; }
+      draw(); window.scrollTo(0, y);
     });
     /* links in a preview should not leave the studio */
     document.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href').charAt(0) !== '#') e.preventDefault(); });
@@ -18,7 +25,7 @@
     var j = document.createElement('script'); j.src = 'samples/samples.js';
     j.onload = function () {
       var p = RTSamples[q.get('sample')]; if (!p) return gone('This page is not available.');
-      RTPage.render(box, Object.assign({}, p, { plus: q.has('plus') })); document.title = 'Sample page: ' + p.name;
+      data = Object.assign({}, p, { plus: q.has('plus') }); name = 'Sample page: ' + p.name; draw();
       var n = document.createElement('aside'); n.className = 'sample'; n.textContent = 'This is a sample. The business is made up.'; box.before(n);
     };
     document.body.append(j); return;
@@ -35,8 +42,8 @@
       var b = l[0], p = b && b.business_pages;
       if (Array.isArray(p)) p = p[0];
       if (!p || p.status !== 'published') return gone('This page is not available.');
-      RTPage.render(box, RTPage.merge(b, p.content, p.template_id, p.page_templates && p.page_templates.settings));
-      document.title = b.name; var m = document.createElement('meta'); m.name = 'description'; m.content = b.summary; document.head.append(m);
+      data = RTPage.merge(b, p.content, p.template_id, p.page_templates && p.page_templates.settings); name = b.name; draw();
+      var m = document.createElement('meta'); m.name = 'description'; m.content = b.summary; document.head.append(m);
     })
     .catch(function () { gone('We could not load this page. Please try again in a minute.'); });
 })();

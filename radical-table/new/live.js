@@ -20,6 +20,16 @@
     b.disabled=true;said.textContent='Sending...';
     fetch(DB+'/rest/v1/rpc/send_welcome',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;hi.reset();said.textContent='Thank you, '+d.first_name+'. We have your answers. Next, say hello to everyone.'}).catch(function(){said.textContent='That did not go through. Your answers are still here, so please try again.'}).then(function(){b.disabled=false});
   });
+  var tk=R.getElementById('ticket');
+  if(tk)tk.addEventListener('submit',function(ev){
+    ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('ticketsaid'),b=tk.querySelector('button'),d={kind:''},bad='',pick=tk.querySelector('[name=kind]:checked');
+    tk.querySelectorAll('input:not([type=radio]),textarea').forEach(function(x){d[x.name]=x.value.trim();x.removeAttribute('aria-invalid')});if(pick)d.kind=pick.value;
+    [['kind','Please choose what this is about.'],['details','Please tell us what you would like us to do.'],['name','Please type your name.'],['email','Please type your whole email address, such as name@example.com.']].forEach(function(q){
+      if(!d[q[0]]||q[0]=='email'&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(d.email)){if(q[0]!='kind')g(q[0]).setAttribute('aria-invalid','true');if(!bad){bad=q[1];(q[0]=='kind'?tk.querySelector('[name=kind]'):g(q[0])).focus()}}});
+    if(bad){said.textContent=bad;return}
+    b.disabled=true;said.textContent='Sending...';
+    fetch(DB+'/rest/v1/rpc/send_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(n){tk.reset();said.textContent='We have it. Your request number is '+n+'. We will write to you at '+d.email+'.'}).catch(function(){said.textContent='That did not go through. Your words are still here, so please try again.'}).then(function(){b.disabled=false});
+  });
   if(!one&&!first&&!all&&!hits)return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}

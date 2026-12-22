@@ -7,8 +7,9 @@ window.RTPage = (function () {
     lively: ['Bricolage', 'Figtree', 'Lively'], warm: ['Fraunces', 'Figtree', 'Warm serif'], plain: ['Libre Franklin', 'Libre Franklin', 'Clean and simple']
   };
   var WORDS = { services: 'Services', story: 'Our story', gallery: 'Photos', quotes: 'Kind words', offers: 'Offers', contact: 'Get in touch', steps: 'How it works', faq: 'Questions people ask' };
-  /* the upgraded page has its own order, with contact details last because the button and phone number are always in view */
-  var PLUS = ['services', 'story', 'steps', 'gallery', 'quotes', 'offers', 'faq', 'contact'];
+  /* the upgraded version is a small website: each page, its name in the menu, and what it holds */
+  var SITE = [['home', 'Home', ['services', 'story', 'gallery', 'quotes']], ['services', 'Services', ['services', 'steps', 'offers', 'faq']], ['about', 'About', ['story', 'quotes']], ['photos', 'Photos', ['gallery']], ['contact', 'Contact', ['contact']]];
+  var MORE = { services: ['services', 'See all services'], story: ['about', 'Read our story'], gallery: ['photos', 'See all photos'] };
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
   function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.append(arguments[i]); return p; }
 
@@ -48,7 +49,9 @@ window.RTPage = (function () {
     };
   }
 
-  function render(root, d, preview) {
+  /* web = { page: 'about', href: function (page), go: function (page) } tells the upgraded version which page to show and how to reach the others */
+  function render(root, d, web) {
+    web = web || {};
     var s = d.settings || {}, id = /^[a-z]{3,20}$/.test(d.template || '') ? d.template : 'clear', words = Object.assign({}, WORDS, s.words), f = FONTS[d.font] || FONTS[s.font] || FONTS.plain;
     var brand = good(d.brand) ? d.brand : good(s.brand) ? s.brand : '#3A2A1E';
     root.textContent = ''; var plus = d.plus === true; root.className = 'biz t-' + id + (plus ? ' plus' : '');
@@ -57,7 +60,8 @@ window.RTPage = (function () {
 
     function act(c) { return d.action && safe(d.action.url) ? link(d.action.url, d.action.label || 'Get in touch', c || 'go') : null; }
     var logo = d.logo && photo({ url: d.logo.url, alt: d.name }, 'logo');
-    var top = add(el('header', 'top'), add(el('p', 'who'), logo || d.name), act('go small'));
+    function to(k, t, c) { var a = add(el('a', c), t); a.href = web.href ? web.href(k) : '#'; a.addEventListener('click', function (e) { if (!web.go || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); web.go(k); }); return a; }
+    var top = add(el('header', 'top'), add(el('p', 'who'), plus ? to('home', logo || d.name) : logo || d.name), act('go small'));
     var hero = el('div', 'hero'), say = add(el('div', 'say'), el('h1', null, d.headline || d.name), d.intro ? el('p', 'intro', d.intro) : null, act(), d.area ? el('p', 'area', d.area) : null), pic = photo(d.hero, 'pic');
     if (!pic) hero.classList.add('nopic');
     add(hero, say, pic);
@@ -91,14 +95,32 @@ window.RTPage = (function () {
         return add(x, w);
       }
     };
-    var main = el('main'); main.id = 'main'; main.tabIndex = -1; add(main, hero, plus ? facts() : null);
-    var order = plus ? PLUS : list(s.order).filter(function (k) { return make[k]; }); Object.keys(make).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
-    var rest = el('div', 'rest');
-    var menu = el('ul'); order.forEach(function (k) { var x = el('section', 's-' + k), h = el('h2', null, words[k]); h.id = 'h-' + k; x.setAttribute('aria-labelledby', h.id); x.append(h); if (!make[k](x)) return; rest.append(x); if (plus && /^(services|story|gallery|faq|contact)$/.test(k)) { var a = el('a', null, { services: 'Services', story: 'About', gallery: 'Photos', faq: 'Questions', contact: 'Contact' }[k]); a.href = '#h-' + k; h.tabIndex = -1; menu.append(add(el('li'), a)); } });
-    main.append(rest);
-    if (plus) { add(main, closing()); var nav = add(el('nav'), menu); nav.setAttribute('aria-label', 'On this page'); top.insertBefore(nav, top.children[1] || null); }
+    var main = el('main'), rest = el('div', 'rest'), title = ''; main.id = 'main'; main.tabIndex = -1;
+    function section(k, bare) { var x = el('section', 's-' + k), h = el('h2', bare ? 'sr' : null, words[k]); h.id = 'h-' + k; x.setAttribute('aria-labelledby', h.id); x.append(h); return make[k](x) ? x : null; }
+    if (plus) {
+      var pages = SITE.filter(function (g) { return g[0] === 'home' || g[2].some(function (k) { return section(k); }); }), now = pages.filter(function (g) { return g[0] === web.page; })[0] || pages[0], front = now[0] === 'home';
+      root.classList.add('on-' + now[0]); title = front ? '' : now[1];
+      if (front) add(main, hero, facts()); else main.append(add(el('div', 'pagehead'), el('h1', null, now[1])));
+      now[2].forEach(function (k) {
+        var all = d.gallery; if (front && k === 'gallery') d.gallery = list(all).slice(0, 3);
+        var x = section(k, !front && k === now[2][0]); d.gallery = all; if (!x) return;
+        if (front && MORE[k]) (k === 'story' ? x.querySelector('.prose') : x).append(add(el('p', 'more'), to(MORE[k][0], MORE[k][1])));
+        rest.append(x);
+      });
+      if (now[0] === 'contact' && d.action) rest.append(add(el('p', 'ask'), act()));
+      add(main, rest, now[0] === 'contact' ? null : closing());
+      var menu = el('ul'), nav = el('nav'), b = el('button', 'menu', 'Menu'); pages.forEach(function (g) { var a = to(g[0], g[1]); if (g === now) a.setAttribute('aria-current', 'page'); menu.append(add(el('li'), a)); });
+      menu.id = 'menu'; b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'menu'); nav.setAttribute('aria-label', 'Main');
+      b.addEventListener('click', function () { b.setAttribute('aria-expanded', String(nav.classList.toggle('open'))); });
+      nav.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+      top.insertBefore(add(nav, b, menu), top.children[1] || null);
+    } else {
+      var order = list(s.order).filter(function (k) { return make[k]; }); Object.keys(make).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+      order.forEach(function (k) { add(rest, section(k)); }); add(main, hero, rest);
+    }
     var home = el('a', null, 'The Radical Table'); home.href = 'https://www.theradicaltable.com/'; home.target = '_top';
     root.append(top, main, add(el('footer', 'end'), add(el('p'), d.name + ' is a member of ', home, '.')));
+    return title;
   }
   return { render: render, merge: merge, FONTS: FONTS, safe: safe, good: good };
 })();
