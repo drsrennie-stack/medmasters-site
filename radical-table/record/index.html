@@ -53,7 +53,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 <p class="soft">Your words roll up the screen while you read. Record as many takes as you like. Nothing leaves this device until you save a take and share it yourself.</p>
 
 <div class="row" role="group" aria-label="Which script" style="margin:26px 0 12px">
-<button class="btn" type="button" data-s="light" aria-pressed="true">Your words, lightly edited</button>
+<button class="btn" type="button" data-s="part" aria-pressed="true">Only the part to redo</button>
+<button class="btn" type="button" data-s="light" aria-pressed="false">Your words, lightly edited</button>
 <button class="btn" type="button" data-s="draft" aria-pressed="false">Your words</button>
 <button class="btn" type="button" data-s="spoken" aria-pressed="false">Earlier version</button>
 </div>
@@ -87,7 +88,9 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 
 <script>
 (function(){
-var S={spoken:`Hi, I'm Sharilyn. I served in the military. I've worked in medicine. Now I teach. And all three taught me the same thing.
+var S={part:`As an entrepreneur, I've often felt something very different.
+I've poured countless hours into things I genuinely believe in, and felt like I was shouting into an empty room.
+And I know that I'm not alone.`,spoken:`Hi, I'm Sharilyn. I served in the military. I've worked in medicine. Now I teach. And all three taught me the same thing.
 
 Relationships are at the heart of our success. And as an introvert, that was an important realization, although a scary one.
 
@@ -217,7 +220,7 @@ function paras(){return $('script').value.split(/\n\s*\n/).map(function(x){retur
 function pick(k){now=k;$('script').value=mine[k]||S[k];document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===k)});long()}
 document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){pick(b.dataset.s)}});
 $('script').addEventListener('input',function(){mine[now]=this.value;if(this.value.trim()===''||this.value===S[now])delete mine[now];try{localStorage.setItem(K,JSON.stringify(mine))}catch(e){}long()});
-pick('light');
+pick('part');
 
 var stream,rec,bits,ctx,meter,raf,at,done,last,run=false,saving=false,P=[],began=0,taken=0,from,session=0,urls=0;
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
