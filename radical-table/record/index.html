@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record your story: The Radical Table</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:Schibsted;src:url(../images/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#120D0A}
+body{margin:0;background:#120D0A;color:#F8EFE3;font:400 1.05rem/1.55 Schibsted,system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2{font-weight:500;line-height:1.2;margin:0}h1{font-size:clamp(1.7rem,3.4vw,2.3rem)}h2{font-size:1.3rem}
+p{margin:.5em 0}.soft{color:#D8C9B8}
+:focus-visible{outline:3px solid #E3B58C;outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#17130F;padding:12px 18px;z-index:9}.skip:focus{left:12px;top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{max-width:860px;margin:auto;padding:36px 22px 60px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:9px 26px;border:1px solid #C99767;border-radius:99px;background:transparent;color:#F8EFE3;font:inherit;cursor:pointer;text-decoration:none}
+.btn:hover{background:#35281E}.btn.main{background:#F8EFE3;color:#17130F;border-color:#F8EFE3;font-weight:500}.btn.main:hover{background:#fff}
+.btn[aria-pressed=true]{background:#4A3526}
+.btn[disabled]{opacity:.55;cursor:default}
+label{font-weight:500;display:block}
+select,textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #A88B70;border-radius:10px;background:#1E1612;color:#F8EFE3;font:inherit}
+textarea{min-height:300px;font-size:1.1rem;line-height:1.6;resize:vertical;margin-top:8px}
+input[type=range]{width:100%;height:32px;accent-color:#E3B58C}
+input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margin:0}
+.check{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;margin:24px 0}
+.level{height:14px;border-radius:9px;background:#33271F;overflow:hidden;margin:10px 0 4px;border:1px solid #A88B70}.level i{display:block;height:100%;width:100%;background:#E3B58C;transform-origin:0 0;transform:scaleX(0)}
+#stage{position:fixed;inset:0;background:#120D0A;z-index:5;display:flex;flex-direction:column}
+#roll{flex:1;overflow:hidden;position:relative;min-height:0}
+#lines{position:absolute;left:0;right:0;top:0;max-width:1000px;margin:auto;padding:0 28px;will-change:transform}
+#lines p{margin:0 0 .85em;font-size:var(--size,2.5rem);line-height:1.32;font-weight:500;color:#A8968A}
+#lines p.on{color:#fff}
+#count{position:absolute;inset:0;display:grid;place-items:center;background:#120D0A;font-size:7rem;font-weight:500;z-index:2}
+.bar{border-top:1px solid #4A3A2E;padding:12px 22px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center}
+.bar .level{width:130px;margin:0}
+.bar .slide{width:180px;font-size:.96rem}
+#clock{font-variant-numeric:tabular-nums;min-width:8.5em}
+#clock.rec::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#FF6B57;margin-right:9px}
+.take{border-top:1px solid #4A3A2E;padding:18px 0}.take audio{width:100%;margin:10px 0}
+.note{font-weight:500;color:#FFC7B0;min-height:1.5em}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}#lines{padding:0 20px}.bar{padding:10px 14px;gap:10px}.bar .btn{min-height:46px;padding:7px 18px}.bar .slide{width:44%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
+<h1>Record your story</h1>
+<p class="soft">Your words roll up the screen while you read. Record as many takes as you like. Nothing leaves this device until you save a take and share it yourself.</p>
+
+<div class="row" role="group" aria-label="Which script" style="margin:26px 0 12px">
+<button class="btn" type="button" data-s="spoken" aria-pressed="true">Spoken version</button>
+<button class="btn" type="button" data-s="original" aria-pressed="false">Your original</button>
+</div>
+<label for="script">What you will read</label>
+<p class="soft" id="sh" style="margin:2px 0">Change anything that does not sound like you. A blank line makes a pause.</p>
+<textarea id="script" aria-describedby="sh long"></textarea>
+<p class="soft" id="long" aria-live="polite"></p>
+
+<div class="grid">
+<div><label for="mic">Microphone</label><select id="mic"><option value="">The one this device uses now</option></select></div>
+<div><label class="check" style="margin-top:22px"><input type="checkbox" id="clean" checked> Soften the background noise in the room</label></div>
+</div>
+<div class="row"><button class="btn main" type="button" id="go">Start recording</button><button class="btn" type="button" id="practice">Practice without recording</button></div>
+<p class="note" id="note" role="alert"></p>
+
+<section aria-labelledby="th" id="takes" hidden><h2 id="th" tabindex="-1">Your takes</h2><p class="soft">Takes disappear when you close this page, so save the ones you like.</p><div id="list"></div></section>
+</main>
+
+<div id="stage" role="dialog" aria-modal="true" aria-label="Recording" hidden>
+<div id="roll"><div id="lines"></div><div id="count" aria-live="assertive"></div></div>
+<div class="bar">
+<span id="clock"></span>
+<span class="level" id="lv"><i></i></span>
+<label class="slide">Speed<input type="range" id="speed" min="80" max="190" step="5" value="135"></label>
+<label class="slide">Text size<input type="range" id="size" min="1.5" max="4.2" step="0.1" value="2.5"></label>
+<button class="btn" type="button" id="pause">Pause</button>
+<button class="btn main" type="button" id="stop">Finish</button>
+<button class="btn" type="button" id="again">Start over</button>
+</div>
+</div>
+
+<script>
+(function(){
+var S={spoken:`I served in the military. I've worked in medicine. Now I teach. And all three taught me the same thing.
+
+Relationships are at the heart of our success.
+
+In healthcare, people get better care when we work together. And I tell my students the same thing. Lean on each other. What somebody else knows can help you do better.
+
+But it's more than doing well. It means something when people show up for you. They don't want anything. They just care.
+
+And it means something to be that person for somebody else.
+
+Being an entrepreneur has felt very different. I've put countless hours into things I really believe in, and it felt like I was shouting into an empty room.
+
+And I know I'm not alone.
+
+We have all this amazing technology, and it's still so hard to be heard. It's hard to be known. It's hard to build a real relationship.
+
+So I started to wonder. What would business look like if we cared about other people's success as much as our own?
+
+What if we shared what we know? What if we introduced people and didn't expect anything back? What if we could just be happy for somebody when they do well?
+
+I wanted to bring real people back to the table.
+
+Now, I'm an introvert. So I had to ask myself if I really wanted to start a community.
+
+And I realized it was exactly what I needed.
+
+So I created The Radical Table.
+
+You can be ambitious here, and you can be kind. We use the technology, and we stay human. You can show up as yourself, and we'll show up for each other.
+
+I believe the most radical way to succeed in business is to genuinely help others succeed.
+
+If you believe that too, there's a place for you at our table.
+
+Welcome to The Radical Table.
+
+For radically genuine humans.`,
+original:`Throughout my life, from military service to medicine to education, I've learned something that has fundamentally shaped the way I see the world.
+
+Relationships are at the heart of our success.
+
+I've seen it in healthcare, where better outcomes come from people working together. I see it in my classroom, where I teach my students that the knowledge, experiences and strengths of others can help us become more successful ourselves.
+
+But beyond success, there is something deeply meaningful about having people show up for you.
+
+Not because of what you can do for them, but simply because they care.
+
+And there is something equally meaningful about being that person for someone else.
+
+As an entrepreneur, I've often experienced something very different. I've poured countless hours into creating things I genuinely believe in, only to feel as though I was shouting into an empty room.
+
+And I know I'm not alone.
+
+In an age of extraordinary technology and innovation, being heard, being known and building genuine relationships can feel increasingly difficult.
+
+I began to wonder what business might look like if we cared as much about the success of others as we did our own.
+
+What if we shared our expertise generously? Made introductions without expecting something in return? Celebrated someone else's success without comparing it to our own?
+
+What if we built relationships simply because people matter?
+
+I wanted to bring real people back to the table.
+
+As an introvert, I had to ask myself whether creating a community like this was really something I wanted.
+
+I realized it was exactly what I needed.
+
+So I created The Radical Table.
+
+Not another social network. Not another networking obligation. But a community rooted in service, generosity, collaboration and genuine human connection.
+
+A place where ambition and kindness coexist. Where technology empowers us without diminishing our humanity. Where we can show up as ourselves and show up for one another.
+
+Because I believe the most radical way to succeed in business is to genuinely help others succeed.
+
+If you believe that too, there's a place for you at our table.
+
+Welcome to The Radical Table.
+
+For radically genuine humans.`};
+var $=function(i){return document.getElementById(i)},now='spoken',mine={},K='radical-table-script';
+try{mine=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function words(t){return (t.match(/\S+/g)||[]).length}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function long(){$('long').textContent='About '+mmss(total()*60/speed)+' at your reading speed.'}
+var speed=135,GAP=1.8; /* each blank line counts as about a second of quiet */
+function total(){var p=paras();return words(p.join(' '))+p.length*GAP}
+function paras(){return $('script').value.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean)}
+function pick(k){now=k;$('script').value=mine[k]||S[k];document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===k)});long()}
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){pick(b.dataset.s)}});
+$('script').addEventListener('input',function(){mine[now]=this.value;if(this.value.trim()===''||this.value===S[now])delete mine[now];try{localStorage.setItem(K,JSON.stringify(mine))}catch(e){}long()});
+pick('spoken');
+
+var stream,rec,bits,ctx,meter,raf,at,done,last,run=false,saving=false,P=[],began=0,taken=0,from,session=0,urls=0;
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function build(){
+  $('lines').textContent='';P=[];var c=0;
+  paras().forEach(function(t){var e=document.createElement('p');e.textContent=t;$('lines').append(e);P.push({e:e,s:c,n:words(t)+GAP});c+=words(t)+GAP});done=c;
+}
+function place(){
+  var i=0;while(i<P.length-1&&at>=P[i].s+P[i].n)i++;
+  P.forEach(function(p,k){p.e.className=k===i?'on':''});
+  var p=P[i],into=calm?0:Math.min(1,(at-p.s)/p.n),y=p.e.offsetTop+into*(p.e.offsetHeight);
+  $('lines').style.transform='translateY('+($('roll').clientHeight*.36-y)+'px)';
+}
+function loop(t){
+  raf=requestAnimationFrame(loop);
+  if(meter){var a=new Uint8Array(meter.fftSize);meter.getByteTimeDomainData(a);var m=0;a.forEach(function(v){m=Math.max(m,Math.abs(v-128))});$('lv').firstElementChild.style.transform='scaleX('+Math.min(1,m/90)+')'}
+  if(run){var dt=Math.min(.25,(t-last)/1000);at=Math.min(done,at+dt*speed/60);taken+=dt;$('clock').textContent=(saving?'Recording ':'Practice ')+mmss(taken)}
+  last=t;place();
+}
+function hush(){if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;if(ctx)ctx.close();ctx=meter=null;$('lv').firstElementChild.style.transform='scaleX(0)'}
+async function open(record,btn){
+  if(!paras().length){$('note').textContent='Please add some words to read first.';return}
+  $('note').textContent='';from=btn;saving=record;
+  if(record){
+    if(!navigator.mediaDevices||!window.MediaRecorder){$('note').textContent='This browser cannot record. Please open this page in Chrome or Safari.';return}
+    try{
+      hush();stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:$('mic').value?{exact:$('mic').value}:undefined,echoCancellation:false,noiseSuppression:$('clean').checked,autoGainControl:false}});
+    }catch(e){$('note').textContent=e.name==='NotAllowedError'?'The microphone is blocked for this page. Click the icon beside the web address, allow the microphone, and try again.':'We could not find a microphone. Plug one in or choose another, and try again.';return}
+    ctx=new (window.AudioContext||window.webkitAudioContext)();meter=ctx.createAnalyser();ctx.createMediaStreamSource(stream).connect(meter);mics();
+  }
+  $('lv').hidden=!record;$('main').inert=true;$('stage').hidden=false;document.body.style.overflow='hidden';build();begin();
+}
+async function begin(){
+  var me=++session;run=false;at=0;taken=0;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  $('pause').textContent='Pause';$('pause').disabled=true;$('clock').className='';$('clock').textContent='Get ready';$('count').hidden=false;$('stop').focus();
+  for(var i=3;i;i--){$('count').textContent=i;await new Promise(function(r){setTimeout(r,900)});if(me!==session)return}
+  $('count').hidden=true;$('count').textContent='';
+  if(saving){
+    var type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0],b=[];
+    rec=new MediaRecorder(stream,{mimeType:type,audioBitsPerSecond:192000});bits=b;rec.ondataavailable=function(e){if(e.data.size)b.push(e.data)};rec.start(1000);$('clock').className='rec';
+  }
+  $('pause').disabled=false;run=true;last=performance.now();
+}
+function toggle(){
+  if($('pause').disabled)return;run=!run;$('pause').textContent=run?'Pause':'Keep going';$('clock').className=run&&saving?'rec':'';
+  if(rec&&rec.state!=='inactive')run?rec.resume():rec.pause();if(!run)$('clock').textContent='Paused '+mmss(taken);
+}
+function halt(keep){
+  session++;run=false;var r=rec,b=bits,t=taken;rec=null;
+  return new Promise(function(ok){if(!r||r.state==='inactive')return ok();r.onstop=function(){if(keep&&b.length)add(new Blob(b,{type:r.mimeType}),t);ok()};r.stop()});
+}
+async function finish(){
+  var was=saving,had=!!rec;await halt(true);cancelAnimationFrame(raf);hush();$('stage').hidden=true;$('main').inert=false;document.body.style.overflow='';
+  if(was&&had){$('th').focus();$('takes').scrollIntoView()}else from.focus();
+}
+function add(blob,t){
+  var n=++urls,u=URL.createObjectURL(blob),d=document.createElement('div'),h=document.createElement('h3'),a=document.createElement('audio'),s=document.createElement('a'),x=document.createElement('button'),r=document.createElement('div');
+  d.className='take';h.textContent='Take '+n+', '+mmss(t);h.style.cssText='margin:0;font-weight:500;font-size:1.1rem';a.controls=true;a.src=u;a.setAttribute('aria-label','Take '+n);
+  s.className='btn main';s.href=u;s.download='my-why-take-'+n+(/mp4/.test(blob.type)?'.m4a':'.webm');s.textContent='Save take '+n;s.onclick=function(){d.dataset.saved=1};
+  x.className='btn';x.type='button';x.textContent='Remove take '+n;x.onclick=function(){if(!d.dataset.saved&&!x.dataset.sure){x.dataset.sure=1;x.textContent='Not saved. Remove it anyway?';return}URL.revokeObjectURL(u);d.remove();if(!$('list').children.length)$('takes').hidden=true;$('go').focus()};
+  r.className='row';r.append(s,x);d.append(h,a,r);$('list').prepend(d);$('takes').hidden=false;
+}
+async function mics(){try{var l=(await navigator.mediaDevices.enumerateDevices()).filter(function(d){return d.kind==='audioinput'&&d.label&&d.deviceId!=='default'}),v=$('mic').value;while($('mic').options.length>1)$('mic').remove(1);l.forEach(function(d){$('mic').add(new Option(d.label,d.deviceId))});$('mic').value=v}catch(e){}}
+if(navigator.mediaDevices)mics();
+$('go').onclick=function(){open(true,this)};$('practice').onclick=function(){open(false,this)};
+$('pause').onclick=toggle;$('stop').onclick=finish;$('again').onclick=async function(){await halt(false);begin()};
+$('speed').oninput=function(){speed=+this.value;this.setAttribute('aria-valuetext',speed+' words a minute');long()};
+$('size').oninput=function(){$('lines').style.setProperty('--size',this.value+'rem')};
+if(innerWidth<641){$('size').value=1.8;$('lines').style.setProperty('--size','1.8rem')}
+document.addEventListener('keydown',function(e){
+  if($('stage').hidden)return;var tag=e.target.tagName;
+  if(e.key==='Escape'){e.preventDefault();finish()}
+  else if(e.key===' '&&tag!=='BUTTON'){e.preventDefault();toggle()}
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&tag!=='INPUT'){e.preventDefault();var i=P.findIndex(function(p){return p.e.className==='on'});at=P[Math.max(0,Math.min(P.length-1,i+(e.key==='ArrowDown'?1:-1)))].s;place()}
+});
+addEventListener('beforeunload',function(e){if([].some.call($('list').children,function(d){return !d.dataset.saved}))e.preventDefault()});
+})();
+</script>
+<script>
+(function () {
+  var FRAME_ID = 'record';
+  var last = 0;
+  function send() {
+    var h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight));
+    if (h === last) return;
+    last = h;
+    window.parent.postMessage({ type: 'iframe-height', id: FRAME_ID, height: h }, '*');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+})();
+</script>
+</body>
+</html>
