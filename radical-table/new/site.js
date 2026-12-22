@@ -17,6 +17,20 @@ const slideOf=t=>Math.round(t.scrollLeft/t.clientWidth),showSlide=(r,n)=>{const 
  $('.run',v).setAttribute('d',p);$('.tip',v).setAttribute('d',[-.5,.5].map(k=>`M${x1-13*Math.cos(h+k)} ${y1-13*Math.sin(h+k)}L${x1} ${y1}`).join(''))};
   if($('.thread')){point();window.addEventListener('resize',point);window.addEventListener('load',point);if(document.fonts)document.fonts.ready.then(point)}
   var R=window.RT_ROOT||document,menu=$('#menu'),nav=$('#nav');
+  /* On Standards and Our Story, each promise becomes a card that opens to show its explanation. */
+  if(/(standards|our-story)/.test(location.pathname))R.querySelectorAll('.prom').forEach(function(list,n){
+    list.classList.add('tap');
+    list.querySelectorAll('li').forEach(function(card,i){
+      var h=card.querySelector('h3'),p=card.querySelector('p'),b=document.createElement('button');
+      b.type='button';b.textContent=h.textContent.replace(/\.$/,'');p.id='promise-'+n+'-'+i;p.hidden=true;
+      b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',p.id);h.textContent='';h.append(b);
+      card.addEventListener('click',function(e){
+        if(p.contains(e.target)||String(window.getSelection())) return;
+        p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));card.classList.toggle('on',!p.hidden)})});
+    if(list.children.length%4===3){
+      var go=document.createElement('li');go.className='go';
+      go.innerHTML='<p>Sound like you?</p><a href="/join" target="_top">Join our table</a>';list.append(go)}
+  });
   menu.addEventListener('click',function(){menu.setAttribute('aria-expanded',nav.classList.toggle('open'))});
   /* inside Kajabi the outer page does the scrolling, so tell it where to go */
   R.addEventListener('click',function(e){
