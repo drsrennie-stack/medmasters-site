@@ -1,8 +1,8 @@
 var $=function(s,r){return (r||window.RT_ROOT||document).querySelector(s)};
 const slideOf=t=>Math.round(t.scrollLeft/t.clientWidth),showSlide=(r,n)=>{const all=r.querySelectorAll('.slide').length,b=r.querySelectorAll('[data-step]'),c=r.querySelector('.reelnum'),w=`${n+1} of ${all}`;if(c.textContent!==w)c.textContent=w;b[0].disabled=n<=0;b[1].disabled=n>=all-1};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const r=b.closest('.reel'),t=r.querySelector('.track'),all=r.querySelectorAll('.slide').length,n=Math.max(0,Math.min(all-1,slideOf(t)+ +b.dataset.step));t.scrollTo({left:n*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});showSlide(r,n);if(b.disabled)[...r.querySelectorAll('[data-step]')].find(x=>!x.disabled)?.focus({preventScroll:true})});
-document.addEventListener('scroll',e=>{const t=e.target;if(t.classList?.contains('track')){clearTimeout(t._w);t._w=setTimeout(()=>showSlide(t.closest('.reel'),slideOf(t)),140)}},true);
-document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!e.target.classList?.contains('track'))return;e.preventDefault();e.target.closest('.reel').querySelector(`[data-step="${d}"]`).click();e.target.focus({preventScroll:true})});
+(window.RT_ROOT||document).addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const r=b.closest('.reel'),t=r.querySelector('.track'),all=r.querySelectorAll('.slide').length,n=Math.max(0,Math.min(all-1,slideOf(t)+ +b.dataset.step));t.scrollTo({left:n*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});showSlide(r,n);if(b.disabled)[...r.querySelectorAll('[data-step]')].find(x=>!x.disabled)?.focus({preventScroll:true})});
+(window.RT_ROOT||document).addEventListener('scroll',e=>{const t=e.target;if(t.classList?.contains('track')){clearTimeout(t._w);t._w=setTimeout(()=>showSlide(t.closest('.reel'),slideOf(t)),140)}},true);
+(window.RT_ROOT||document).addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!e.target.classList?.contains('track'))return;e.preventDefault();e.target.closest('.reel').querySelector(`[data-step="${d}"]`).click();e.target.focus({preventScroll:true})});
 
 
 (function () {

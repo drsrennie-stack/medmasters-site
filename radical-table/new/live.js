@@ -61,7 +61,7 @@
       list.slice(-3).reverse().forEach(function(b){first.appendChild(card(b))});
       spots.slice(0,Math.max(0,3-list.length)).forEach(function(s){first.appendChild(s)});
       var full=0; /* the list of types appears once four of them have a business */
-      document.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n;a.parentNode.hidden=!n;if(n)full++});document.getElementById('types').hidden=full<4;
+      R.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n;a.parentNode.hidden=!n;if(n)full++});R.getElementById('types').hidden=full<4;
       if(offers.length){some.textContent='';offers.slice(0,3).forEach(function(o){some.appendChild(o)})}
     }
     if(all){all.textContent='';offers.forEach(function(o){all.appendChild(o)})}
