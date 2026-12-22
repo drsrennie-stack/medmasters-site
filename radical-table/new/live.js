@@ -3,6 +3,13 @@
 (function(){
   var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative"];
   var R=window.RT_ROOT||document,LIVE='',mark=R.querySelector('[data-biz]'),one=mark&&mark.dataset.biz,first=R.getElementById('first'),some=R.getElementById('some'),all=R.getElementById('all'),hits=R.getElementById('hits');
+  var stop=R.getElementById('stop');
+  if(stop)stop.addEventListener('submit',function(ev){
+    ev.preventDefault();var box=R.getElementById('mail'),said=R.getElementById('stopsaid'),b=stop.querySelector('button'),v=box.value.trim();
+    if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(v)){box.setAttribute('aria-invalid','true');said.textContent='Please type your whole email address, such as name@example.com.';box.focus();return}
+    box.removeAttribute('aria-invalid');b.disabled=true;said.textContent='Sending...';
+    fetch(DB+'/rest/v1/rpc/stop_emails',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({address:v,web:R.getElementById('web').value})}).then(function(r){if(!r.ok)throw 0;said.textContent='Done. We have your request, and marketing email to '+v+' will stop within 10 business days.';box.value=''}).catch(function(){said.textContent='That did not go through. Please try again, or write to srennie@medmasterscollaborative.com.'}).then(function(){b.disabled=false});
+  });
   if(!one&&!first&&!all&&!hits)return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
