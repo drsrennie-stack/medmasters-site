@@ -6,6 +6,16 @@ document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.ke
 
 
 (function () {
+  /* the arrow from the link to the open chair */
+  const point=()=>{const f=$('.film'),b=$('.take'),c=$('.scene'),v=$('.thread');if(!f||!b||!c||!v)return;
+ const F=f.getBoundingClientRect(),B=b.getBoundingClientRect(),z=c.offsetWidth,cs=getComputedStyle(c),tr=(cs.translate.match(/-?[\d.]+/g)||[0,0]).map(Number),turn=(parseFloat(cs.rotate)||0)*Math.PI/180;
+ const mx=c.offsetLeft+z/2+tr[0]/100*z,my=c.offsetTop+z/2+(tr[1]||0)/100*z,t=157.5*Math.PI/180+turn,cx=mx+.445*z*Math.cos(t),cy=my+.445*z*Math.sin(t),r=z*.118;
+ const x0=B.right-F.left+12,y0=B.top-F.top+B.height/2,side=cx-r>x0+30&&cy-y0<cx-r-x0;let x1,y1,p,h;
+ if(side){x1=cx-r*1.02;y1=cy+r*.2;const d=x1-x0;p=`M${x0} ${y0}C${x0+d*.45} ${y0+Math.min(46,d*.3)} ${x1-d*.4} ${y1+Math.min(60,d*.35)} ${x1} ${y1}`;h=Math.atan2(-Math.min(60,d*.35),d*.4)}
+ else if(cx>x0+40){x1=cx-r*.2;y1=cy-r*1.08;const d=y1-y0;p=`M${x0} ${y0}C${x0+(x1-x0)*.7} ${y0} ${x1} ${y0+d*.3} ${x1} ${y1}`;h=Math.PI/2}
+ else{x1=cx+r*.72;y1=cy-r*.86;p=`M${x0} ${y0}C${x0+46} ${y0+2} ${x0+34} ${y1-14} ${x1} ${y1}`;h=Math.atan2(14,x1-x0-34)}
+ $('.run',v).setAttribute('d',p);$('.tip',v).setAttribute('d',[-.5,.5].map(k=>`M${x1-13*Math.cos(h+k)} ${y1-13*Math.sin(h+k)}L${x1} ${y1}`).join(''))};
+  if($('.thread')){point();window.addEventListener('resize',point);window.addEventListener('load',point);if(document.fonts)document.fonts.ready.then(point)}
   var R=window.RT_ROOT||document,menu=$('#menu'),nav=$('#nav');
   menu.addEventListener('click',function(){menu.setAttribute('aria-expanded',nav.classList.toggle('open'))});
   /* inside Kajabi the outer page does the scrolling, so tell it where to go */
