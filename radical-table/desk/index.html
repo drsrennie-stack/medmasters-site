@@ -202,7 +202,7 @@ html{scroll-padding-bottom:140px}
     rows.forEach(function(o){
       var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),b=document.createElement('button');
       e.textContent=o.first_name+', '+o.business;d.append(e);
-      [['Email',o.email],['Where',[o.town,o.local_table].filter(Boolean).join(', ')],['What they do',o.does],['Needs',o.needs],['Can help with',o.helps],['Website',o.website]].forEach(function(q){if(q[1]){var p=document.createElement('p');p.className='soft';p.textContent=q[0]+': '+q[1];d.append(p)}});
+      [['Email',o.email],['Where',[o.town,o.local_table].filter(Boolean).join(', ')],['What they do',o.does],['Needs',o.needs],['Can help with',o.helps],['Website',o.website],['Page design',o.design],['Brand colors',o.colors]].forEach(function(q){if(q[1]){var p=document.createElement('p');p.className='soft';p.textContent=q[0]+': '+q[1];d.append(p)}});
       b.type='button';b.className='btn alt';b.textContent='Done';b.setAttribute('aria-label','Done: '+o.first_name+', '+o.business);
       b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_welcome_done',{which:o.id});if(x.error){b.disabled=false;return note('hellonote',plain(x.error),true)}await showHellos(o.first_name+' is marked as done.');$('hellos').querySelector('h2').focus()};
       li.append(d,b);ul.append(li);
