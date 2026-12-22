@@ -15,8 +15,8 @@ document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.ke
     e.preventDefault();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});
     window.parent.postMessage({type:'iframe-scroll',id:'radical-table',top:Math.max(0,Math.round(t.getBoundingClientRect().top+window.scrollY))},'*');
   });
-  var copy=$('#copy');
-  if(copy)copy.addEventListener('click',function(){
+    if(document.body.dataset.biz)document.addEventListener('click',function(e){
+    if(!e.target.closest('#copy'))return;
     var u=location.href.split('#')[0],say=function(m){$('#copied').textContent=m};
     if(!navigator.clipboard)return say(u);
     navigator.clipboard.writeText(u).then(function(){say('Link copied.')},function(){say(u)});
@@ -40,4 +40,5 @@ document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.ke
   form.addEventListener('submit',function(e){e.preventDefault();run(true)});
   form.addEventListener('input',function(){run(true)});
   run(false);
+  window.newBiz=function(list){biz=list;run(false)};
 })();

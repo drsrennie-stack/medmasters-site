@@ -1,0 +1,69 @@
+/* Reads published businesses from The Radical Table's database. The key below is the public one:
+   the database itself decides what a visitor may read. If it cannot be reached, the page keeps the copy it was built with. */
+(function(){
+  var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative"];
+  var one=document.body.dataset.biz,first=document.getElementById('first'),some=document.getElementById('some'),all=document.getElementById('all'),hits=document.getElementById('hits');
+  if(!one&&!first&&!all&&!hits)return;
+  var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+  function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
+  function link(u,text,cls){
+    var a=el('a',cls,text);if(!/^(https:|tel:|mailto:|sms:|[a-z0-9-]+[.]html)/i.test(u))return el('span',null,text);
+    a.href=u;
+    if(/^https:/i.test(u)){a.target='_blank';a.rel='noopener';a.appendChild(el('span','sr',' (opens in a new tab)'))}
+    else if(!/^(tel|mailto|sms):/i.test(u))a.target='_top';
+    return a;
+  }
+  function pageOf(s){return OWN.indexOf(s)>=0?s+'.html':'business.html?b='+encodeURIComponent(s)}
+  function photo(b,alt){
+    if(!b.photo_url)return null;
+    var i=el('img');i.src=b.photo_url;i.alt=alt;i.style.objectPosition=b.photo_position;return i;
+  }
+  function card(b){
+    var c=el('article'),v=link(pageOf(b.slug),'','cover');c.dataset.id=b.slug;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
+    add(v,photo(b,''));return add(c,v,add(el('h3'),link(pageOf(b.slug),b.name)),el('p',null,b.summary),el('p','small soft',b.area));
+  }
+  function offer(b,o){
+    var from=add(el('p','small soft','From '),link(pageOf(b.slug),b.name));
+    return add(el('li'),add(el('div'),el('span','tag',o.kind),el('h3',null,o.title),el('p',null,o.description),from),o.link_url?link(o.link_url,o.link_label||'Learn more','btn alt'):null);
+  }
+  function byPlace(x,y){return x.position-y.position}
+  function section(title,body){return add(el('section'),el('h2',null,title),body)}
+  function profile(b){
+    document.title=b.name+': The Radical Table';
+    var say=add(el('div'),el('h1',null,b.name),el('p','big',b.summary),el('p','soft',b.area)),acts=el('div','acts'),copy=el('button','btn alt','Copy page link'),said=el('p','small soft');
+    say.firstChild.tabIndex=-1;copy.type='button';copy.id='copy';said.id='copied';said.setAttribute('role','status');
+    add(say,add(acts,b.action_url?link(b.action_url,b.action_label||'Contact','btn'):null,copy),said);
+    var fig=null,pic=photo(b,b.photo_alt||'');
+    if(pic){fig=add(el('figure'),pic,b.person?el('figcaption',null,b.person):null);fig.style.margin=0}
+    var left=el('div'),about=el('div'),sv=el('ul'),of=el('ul','offers'),dl=el('dl'),right=el('aside');
+    b.about.split('\n').forEach(function(t){if(t.trim())about.appendChild(el('p',null,t))});
+    b.business_services.sort(byPlace).forEach(function(s){add(sv,add(el('li'),el('h3',null,s.title),s.description?el('p',null,s.description):null))});
+    b.listings.sort(byPlace).forEach(function(o){add(of,offer(b,o))});
+    b.business_contacts.sort(byPlace).forEach(function(c){add(dl,el('dt',null,c.kind),add(el('dd'),c.url?link(c.url,c.value):el('span',null,c.value)))});
+    add(left,about.children.length?section('About',about):null,sv.children.length?section('Services',sv):null,of.children.length?section('In the marketplace',of):null);
+    right.setAttribute('aria-label','Contact and details');
+    add(right,dl.children.length?section('Contact',dl):null,section('Recommendations',el('p',null,'None yet. They will come only from people who have used the business.')));
+    return add(el('div','wrap pg'),add(el('div','prof'),say,fig),add(el('div','info'),left,right));
+  }
+  function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}
+  function show(n){var m=document.getElementById('main');m.textContent='';m.appendChild(n)}
+  var ask=DB+'/rest/v1/businesses?select='+['slug','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
+  if(one)ask+='&slug=eq.'+encodeURIComponent(slug);
+  fetch(ask,{headers:{apikey:KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
+    if(one)return show(list[0]?profile(list[0]):gone('This page is not available','The business may have changed its page or left the table.'));
+    var offers=[];list.forEach(function(b){b.listings.sort(byPlace).forEach(function(o){offers.push(offer(b,o))})});
+    if(first&&list.length){
+      var spots=[].slice.call(first.querySelectorAll('.open'));first.textContent='';
+      list.slice(-3).reverse().forEach(function(b){first.appendChild(card(b))});
+      spots.slice(0,Math.max(0,3-list.length)).forEach(function(s){first.appendChild(s)});
+      document.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n||'Open'});
+      if(offers.length){some.textContent='';offers.slice(0,3).forEach(function(o){some.appendChild(o)})}
+    }
+    if(all){all.textContent='';offers.forEach(function(o){all.appendChild(o)})}
+    if(hits){
+      hits.textContent='';list.forEach(function(b){hits.appendChild(card(b))});
+      window.newBiz(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}));
+    }
+  }).catch(function(){if(one==='?')show(gone('We could not open this page','Please check your connection and try again.'))});
+})();

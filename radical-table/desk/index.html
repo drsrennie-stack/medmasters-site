@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your desk: The Radical Table</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Schibsted;src:url(../images/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#17130F;font:400 1rem/1.6 Schibsted,system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:#7A3E1D}
+h1,h2,h3{font-weight:500;line-height:1.2;margin:0}
+h1{font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.02em}
+h2{font-size:1.4rem}
+h3{font-size:1.15rem}
+p{margin:.5em 0}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #9A522A;outline-offset:3px}
+.top{background:#0A0807;color:#F5F1E8}
+.top div{max-width:900px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.top img{display:block;width:190px;height:auto}
+.top :focus-visible{outline-color:#E3B58C}
+main{max-width:900px;margin:auto;padding:36px 20px 90px}
+.soft{color:#5A4A3E}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 26px;border:1px solid #B87850;border-radius:99px;background:#1B1511;color:#F8EDE0;font:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#35281E}
+.btn.alt{background:#fff;color:#17130F;border:1.5px solid #6B4A33}
+.btn.alt:hover{background:#F5F1E8}
+.top .btn{background:transparent;color:#F5F1E8;border-color:#C99767;min-height:44px}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.head{justify-content:space-between;margin-bottom:22px}
+label,legend{font-weight:500}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #857468;border-radius:10px;background:#fff;color:inherit;font:inherit}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:#3A2A1E;margin:0}
+input[type=range]{padding:0;accent-color:#3A2A1E;border:0}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}
+.f{margin:0 0 20px}
+.f .hint{margin:2px 0 6px;font-size:.94rem;color:#5A4A3E}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+fieldset{border:0;border-top:1px solid #D9CFC2;margin:36px 0 0;padding:26px 0 0;min-width:0}
+legend{font-size:1.4rem;line-height:1.2;padding:0;float:left;width:100%;margin-bottom:8px}
+legend+*{clear:both}
+.item{border:1px solid #D9CFC2;border-radius:12px;padding:18px 18px 8px;margin:14px 0}
+.list{list-style:none;margin:0;padding:0;border-bottom:1px solid #D9CFC2}
+.list li{border-top:1px solid #D9CFC2;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.state{display:inline-block;border:1px solid #857468;border-radius:99px;padding:1px 12px;font-size:.92rem}
+.state.published{background:#2B2018;border-color:#2B2018;color:#fff}
+.note{min-height:1.6em;margin:16px 0 0}
+.note.bad{color:#8C1D18;font-weight:500}
+.pic{width:180px;height:194px;object-fit:cover;border-radius:12px;display:block;background:#F1ECE4}
+.save{position:sticky;bottom:0;background:#fff;border-top:1px solid #D9CFC2;padding:14px 0;margin-top:40px}
+form{scroll-padding-bottom:120px}
+html{scroll-padding-bottom:140px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.save{position:static}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div><img src="../images/name.webp" alt="The Radical Table" width="720" height="76"><button class="btn" id="out" type="button" hidden>Sign out</button></div></header>
+<main id="main" tabindex="-1">
+
+<section id="signin" hidden>
+<h1 tabindex="-1">Sign in to your desk</h1>
+<p class="soft">This page is only for the person who runs The Radical Table.</p>
+<form id="signform" style="max-width:420px;margin-top:24px">
+<div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="f"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required></div>
+<button class="btn" type="submit">Sign in</button>
+<p class="note" id="signnote" role="alert"></p>
+</form>
+</section>
+
+<section id="list" hidden>
+<div class="row head"><h1 tabindex="-1">Businesses</h1><button class="btn" id="add" type="button">Add a business</button></div>
+<p id="listnote" role="status"></p>
+<ul class="list" id="rows"></ul>
+</section>
+
+<section id="edit" hidden>
+<p><button class="btn alt" id="back" type="button">Back to all businesses</button></p>
+<h1 id="edittitle" tabindex="-1" style="margin:26px 0 6px">Add a business</h1>
+<p class="soft">Only add what the owner has agreed to show. Fields marked "required" must be filled in.</p>
+<form id="form" novalidate>
+<fieldset><legend>The basics</legend>
+<div class="two">
+<div class="f"><label for="name">Business name (required)</label><input id="name" maxlength="120" required></div>
+<div class="f"><label for="type">Type of business (required)</label><select id="type" required></select></div>
+</div>
+<div class="f"><label for="summary">What they do, in one sentence</label><p class="hint" id="h-summary">Shown on the search page. 240 characters at most.</p><input id="summary" maxlength="240" aria-describedby="h-summary"></div>
+<div class="f"><label for="about">About the business</label><p class="hint" id="h-about">Press Enter to start a new paragraph.</p><textarea id="about" rows="6" maxlength="4000" aria-describedby="h-about"></textarea></div>
+<div class="two">
+<div class="f"><label for="area">Where they are, as shown to visitors</label><p class="hint" id="h-area">For example: Plover, Central Wisconsin</p><input id="area" maxlength="120" aria-describedby="h-area"></div>
+<div class="f"><label for="places">Towns and ZIP codes to match in search</label><p class="hint" id="h-places">Separate them with spaces.</p><input id="places" maxlength="1000" aria-describedby="h-places"></div>
+</div>
+<label class="check"><input type="checkbox" id="works_online"> Works online, so show them for every town</label>
+<div class="f" style="margin-top:14px"><label for="search_words">Other words people might search for</label><p class="hint" id="h-words">Not shown on the page. For example: roof repair, gutters, leaks</p><input id="search_words" maxlength="1000" aria-describedby="h-words"></div>
+</fieldset>
+
+<fieldset><legend>The person and their photo</legend>
+<div class="f"><label for="person">Name to show with the photo</label><p class="hint" id="h-person">First name only.</p><input id="person" maxlength="80" aria-describedby="h-person"></div>
+<div class="row" style="align-items:flex-start;gap:24px">
+<img class="pic" id="pic" alt="" hidden>
+<div style="flex:1 1 280px;min-width:0">
+<div class="f"><label for="photo">Choose a photo</label><p class="hint" id="h-photo">JPG, PNG or WebP. Large photos are made smaller for you.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-photo"></div>
+<div class="f" id="posbox" hidden><label for="pos">Move the photo up or down in its frame</label><input id="pos" type="range" min="0" max="100" step="2"></div>
+<div class="f"><label for="photo_alt">Describe the photo for people who cannot see it</label><input id="photo_alt" maxlength="240"></div>
+</div></div>
+</fieldset>
+
+<fieldset><legend>Services</legend><p class="soft">What people can hire them for.</p><div id="services"></div><button class="btn alt" type="button" data-more="services">Add a service</button></fieldset>
+
+<fieldset><legend>Contact</legend><p class="soft">Untick "Show to visitors" to keep a contact detail private. Private details stay on this desk.</p><div id="contacts"></div><button class="btn alt" type="button" data-more="contacts">Add a contact detail</button>
+<div class="two" style="margin-top:28px">
+<div class="f"><label for="action_label">Words on the main button</label><p class="hint" id="h-al">For example: Book a visit</p><input id="action_label" maxlength="40" aria-describedby="h-al"></div>
+<div class="f"><label for="action_url">Where the main button goes</label><p class="hint" id="h-au">A web address, an email or a phone number.</p><input id="action_url" aria-describedby="h-au"></div>
+</div></fieldset>
+
+<fieldset><legend>Marketplace listings</legend><p class="soft">Optional. These appear on the Marketplace page and on the business page.</p><div id="listings"></div><button class="btn alt" type="button" data-more="listings">Add a listing</button></fieldset>
+
+<div class="save"><div class="row"><button class="btn" type="button" data-save="published" id="publish">Save and show on the website</button><button class="btn alt" type="button" data-save="draft" id="draft">Save as a draft</button></div>
+<p class="note" id="savenote" role="status"></p></div>
+</form>
+</section>
+</main>
+
+<script src="supabase.js"></script>
+<script>
+/* The key below is the public one. The database checks who is signed in before it saves or shows anything private. */
+(function () {
+  var TYPES=['Health and beauty','Websites and marketing','Home and garden','Food and hospitality','Photography and film','Finance and bookkeeping','Coaching and consulting','Printing and making'];
+  /* The sign-in lasts for this browser tab only, because other pages share this web address. */
+  var db=supabase.createClient('https://ehwhoefzgmepuxkyvgho.supabase.co','sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',{auth:{storage:sessionStorage,storageKey:'radical-table-desk',detectSessionInUrl:false}});
+  var $=function(id){return document.getElementById(id)},now=null,changed=false,count=0;
+  var PLAIN=['name','type','summary','about','area','places','search_words','person','photo_alt','action_label'];
+  TYPES.forEach(function(t){$('type').add(new Option(t,t))});$('type').add(new Option('Choose one',''),0);
+
+  function view(id){['signin','list','edit'].forEach(function(v){$(v).hidden=v!==id});$('out').hidden=id==='signin';window.scrollTo(0,0);var h=$(id).querySelector('h1');h.focus({preventScroll:true})}
+  function note(id,text,bad){var n=$(id);n.textContent=text;n.classList.toggle('bad',!!bad)}
+  function plain(err){
+    var m=(err&&err.message)||'';
+    if(/invalid login/i.test(m))return 'That email and password do not match. Please try again.';
+    if(/fetch|network/i.test(m))return 'We could not reach the database. Check your connection and try again.';
+    if(/duplicate|unique/i.test(m))return 'A business with that name is already here. Open it from the list, or change the name.';
+    if(/not allowed|row-level|permission|jwt/i.test(m))return 'You are signed out, or this sign-in cannot make changes. Please sign in again.';
+    return 'That did not work. '+m;
+  }
+  /* turns what was typed into a safe link, or returns null when it cannot */
+  function toLink(kind,v){
+    v=v.trim();if(!v)return '';
+    if(kind==='Address')return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v);
+    if(kind==='Email'||/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(v)){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'mailto:'+v:null}
+    if(/^(tel|mailto):/i.test(v))return v;
+    var d=v.replace(/\D/g,'');
+    if(kind==='Phone'||/^[\d\s().+-]+$/.test(v)){if(d.length===10)return 'tel:+1'+d;if(d.length===11&&d[0]==='1')return 'tel:+'+d;return null}
+    try{var u=new URL(/^https?:\/\//i.test(v)?v.replace(/^http:/i,'https:'):'https://'+v);return u.hostname.indexOf('.')>0&&u.protocol==='https:'?u.href:null}catch(e){return null}
+  }
+
+  async function start(){
+    var s=(await db.auth.getSession()).data.session;
+    if(!s)return view('signin');
+    var r=await db.rpc('is_desk_user');
+    if(r.error||!r.data){view('signin');note('signnote',r.error?plain(r.error):'You are signed in, but this account has not been given access to the desk yet.',true);$('out').hidden=false;return}
+    showList();
+  }
+  async function showList(said){
+    view('list');note('listnote',said||'Loading.');
+    var r=await db.from('businesses').select('*,business_services(*),business_contacts(*),listings(*)').order('name');
+    if(r.error)return note('listnote',plain(r.error),true);
+    var ul=$('rows');ul.textContent='';
+    r.data.forEach(function(b){
+      var li=document.createElement('li'),d=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p'),s=document.createElement('span'),acts=document.createElement('div'),ed=document.createElement('button');
+      h.textContent=b.name;h.style.fontSize='1.2rem';p.className='soft';p.textContent=b.type+(b.area?', '+b.area:'');
+      s.className='state '+b.status;s.textContent={draft:'Draft, not on the website',published:'On the website',archived:'Taken down'}[b.status];
+      d.append(h,p,s);acts.className='row';ed.type='button';ed.className='btn alt';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+b.name);ed.onclick=function(){open(b)};
+      if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='../new/business.html?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
+      acts.append(ed);li.append(d,acts);ul.append(li);
+    });
+    note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
+  }
+
+  function field(box,label,key,val,o){
+    o=o||{};var id='x'+(++count),d=document.createElement('div'),l=document.createElement('label'),i=document.createElement(o.options?'select':o.long?'textarea':'input');
+    d.className='f';l.htmlFor=id;l.textContent=label;i.id=id;i.dataset.k=key;if(o.max)i.maxLength=o.max;if(o.date)i.type='date';
+    if(o.options)o.options.forEach(function(t){i.add(new Option(t,t))});
+    i.value=val||(o.options?o.options[0]:'');d.append(l,i);box.append(d);return i;
+  }
+  var KINDS={
+    services:function(b,v){field(b,'Service','title',v.title,{max:120});field(b,'A short description','description',v.description,{max:600,long:1})},
+    contacts:function(b,v){
+      var t=document.createElement('div');t.className='two';b.append(t);field(t,'Kind','kind',v.kind,{options:['Phone','Email','Address','Website']});field(t,'Detail','value',v.value,{max:200});
+      var l=document.createElement('label'),c=document.createElement('input');l.className='check';c.type='checkbox';c.dataset.k='is_public';c.checked=v.is_public!==false;l.append(c,' Show to visitors');b.append(l)},
+    listings:function(b,v){
+      var t=document.createElement('div');t.className='two';field(b,'Title','title',v.title,{max:120});field(b,'A short description','description',v.description,{max:400,long:1});b.append(t);
+      field(t,'Kind','kind',v.kind,{options:['Service','Product','Promotion','Workshop','Free']});field(t,'Last day to show it (optional)','ends_on',v.ends_on,{date:1});
+      field(t,'Words on its button (optional)','link_label',v.link_label,{max:40});field(t,'Where the button goes (optional)','link_url',v.link_url)}
+  };
+  var ONE={services:'service',contacts:'contact detail',listings:'listing'};
+  function item(kind,v,focus){
+    var b=document.createElement('div');b.className='item';b.setAttribute('role','group');
+    KINDS[kind](b,v||{});
+    var x=document.createElement('button');x.type='button';x.className='btn alt';x.style.margin='6px 0 12px';x.textContent='Remove this '+ONE[kind];
+    x.onclick=function(){b.remove();changed=true;number(kind);document.querySelector('[data-more="'+kind+'"]').focus()};
+    b.append(x);$(kind).append(b);number(kind);if(focus)b.querySelector('input,select').focus();
+  }
+  function number(kind){[].forEach.call($(kind).children,function(b,i){b.setAttribute('aria-label',ONE[kind]+' '+(i+1))})}
+  function shown(url,pos){$('pic').hidden=$('posbox').hidden=!url;if(url)$('pic').src=url;$('pos').value=parseInt((pos||'50% 30%').split(' ')[1],10);$('pic').style.objectPosition='50% '+$('pos').value+'%'}
+  function open(b){
+    now=b||{};changed=false;$('form').reset();
+    PLAIN.forEach(function(k){$(k).value=now[k]||''});
+    if(now.type&&$('type').value!==now.type){$('type').add(new Option(now.type,now.type));$('type').value=now.type}
+    $('action_url').value=(now.action_url||'').replace(/^(tel|mailto):/,'');$('works_online').checked=!!now.works_online;
+    shown(now.photo_url,now.photo_position);
+    ['services','contacts','listings'].forEach(function(k){
+      $(k).textContent='';(now[k==='listings'?k:'business_'+k]||[]).slice().sort(function(x,y){return x.position-y.position}).forEach(function(v){item(k,v)});
+    });
+    if(!b){item('services');item('contacts')}
+    $('edittitle').textContent=b?'Edit '+b.name:'Add a business';
+    $('publish').textContent=now.status==='published'?'Save changes to the website':'Save and show on the website';
+    $('draft').textContent=now.status==='published'?'Take it off the website':'Save as a draft';
+    note('savenote','');view('edit');
+  }
+  function read(kind){return [].map.call($(kind).children,function(b){var o={_b:b};b.querySelectorAll('[data-k]').forEach(function(i){o[i.dataset.k]=i.type==='checkbox'?i.checked:i.value.trim()});return o})}
+  function stop(i,text){note('savenote',text,true);i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',((i.getAttribute('aria-describedby')||'').replace('savenote','')+' savenote').trim());i.focus();return null}
+  function gather(status){
+    document.querySelectorAll('[aria-invalid]').forEach(function(i){i.removeAttribute('aria-invalid')});
+    var p={id:now.id||'',status:status,works_online:$('works_online').checked,photo_url:now.photo_url||'',photo_position:'50% '+$('pos').value+'%'};
+    PLAIN.forEach(function(k){p[k]=$(k).value.trim()});
+    if(!p.name)return stop($('name'),'Please add the business name.');
+    if(!p.type)return stop($('type'),'Please choose a type of business.');
+    p.slug=p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'');
+    if(!p.slug)return stop($('name'),'Please use some letters or numbers in the business name.');
+    if(status==='published'&&!p.summary)return stop($('summary'),'Please say what they do before showing it on the website.');
+    if(status==='published'&&(p.photo_url||now.file)&&!p.photo_alt)return stop($('photo_alt'),'Please describe the photo before showing it on the website.');
+    p.action_url=toLink('',$('action_url').value);
+    if(p.action_url===null)return stop($('action_url'),'The main button needs a web address, an email or a 10-digit phone number.');
+    if(p.action_url&&!p.action_label)return stop($('action_label'),'Please add the words for the main button.');
+    var bad=null;
+    p.services=read('services').filter(function(s){if(!s.title&&s.description)bad=bad||[s,'title','Please name this service.'];return s.title});
+    p.contacts=read('contacts').filter(function(c){if(!c.value)return false;c.url=toLink(c.kind,c.value);if(c.url===null)bad=bad||[c,'value','Please check this '+c.kind.toLowerCase()+'.'];return true});
+    p.listings=read('listings').filter(function(l){
+      if(!l.title){if(l.description||l.link_url)bad=bad||[l,'title','Please give this listing a title.'];return false}
+      l.link_url=toLink('',l.link_url);if(l.link_url===null)bad=bad||[l,'link_url','Please check where this button goes.'];return true});
+    if(bad)return stop(bad[0]._b.querySelector('[data-k="'+bad[1]+'"]'),bad[2]);
+    [p.services,p.contacts,p.listings].forEach(function(a){a.forEach(function(o){delete o._b})});
+    return p;
+  }
+  async function smaller(file){
+    var img=await createImageBitmap(file),k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+    return new Promise(function(ok){c.toBlob(ok,'image/jpeg',.86)});
+  }
+  async function save(status){
+    var p=gather(status);if(!p)return;
+    var btns=document.querySelectorAll('[data-save]');btns.forEach(function(b){b.disabled=true});note('savenote','Saving.');
+    try{
+      if(now.file){
+        var path=p.slug+'/'+crypto.randomUUID()+'.jpg',up=await db.storage.from('business-photos').upload(path,await smaller(now.file),{contentType:'image/jpeg'});
+        if(up.error)throw up.error;
+        p.photo_url=now.photo_url=db.storage.from('business-photos').getPublicUrl(path).data.publicUrl;now.file=null;
+      }
+      var r=await db.rpc('save_business',{p:p});if(r.error)throw r.error;
+      changed=false;await showList(p.name+(status==='published'?' is saved and on the website.':' is saved as a draft. Visitors cannot see it.'));
+    }catch(err){note('savenote',plain(err),true)}
+    btns.forEach(function(b){b.disabled=false});
+  }
+
+  $('signform').addEventListener('submit',async function(e){
+    e.preventDefault();note('signnote','');
+    var r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});$('pass').value='';
+    if(r.error)return note('signnote',plain(r.error),true);
+    start();
+  });
+  $('out').addEventListener('click',async function(){if(leave()){await db.auth.signOut({scope:'local'});changed=false;note('signnote','');view('signin')}});
+  var asked=false;
+  function leave(){
+    if(!changed||asked||$('edit').hidden){asked=false;return true}
+    asked=true;note('savenote','You have changes that are not saved. Save them, or press the same button again to leave without saving.',true);$('savenote').scrollIntoView({block:'center'});return false;
+  }
+  $('back').addEventListener('click',function(){if(leave()){changed=false;showList()}});
+  $('add').addEventListener('click',function(){open(null)});
+  $('form').addEventListener('input',function(){changed=true;asked=false});
+  $('form').addEventListener('submit',function(e){e.preventDefault()});
+  document.querySelectorAll('[data-more]').forEach(function(b){b.addEventListener('click',function(){item(b.dataset.more,null,true);changed=true})});
+  document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){save(b.dataset.save)})});
+  $('photo').addEventListener('change',function(){var f=this.files[0];if(!f)return;now.file=f;shown(URL.createObjectURL(f),'50% '+$('pos').value+'%')});
+  $('pos').addEventListener('input',function(){$('pic').style.objectPosition='50% '+this.value+'%'});
+  window.addEventListener('beforeunload',function(e){if(changed)e.preventDefault()});
+  start();
+})();
+</script>
+</body>
+</html>
