@@ -53,8 +53,9 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 <p class="soft">Your words roll up the screen while you read. Record as many takes as you like. Nothing leaves this device until you save a take and share it yourself.</p>
 
 <div class="row" role="group" aria-label="Which script" style="margin:26px 0 12px">
-<button class="btn" type="button" data-s="spoken" aria-pressed="true">Spoken version</button>
-<button class="btn" type="button" data-s="original" aria-pressed="false">Your original</button>
+<button class="btn" type="button" data-s="light" aria-pressed="true">Your words, lightly edited</button>
+<button class="btn" type="button" data-s="draft" aria-pressed="false">Your words</button>
+<button class="btn" type="button" data-s="spoken" aria-pressed="false">Earlier version</button>
 </div>
 <label for="script">What you will read</label>
 <p class="soft" id="sh" style="margin:2px 0">Change anything that does not sound like you. A blank line makes a pause.</p>
@@ -125,9 +126,11 @@ If you believe that too, there's a place for you at our table.
 Welcome to The Radical Table.
 
 For radically genuine humans.`,
-original:`Throughout my life, from military service to medicine to education, I've learned something that has fundamentally shaped the way I see the world.
+draft:`I am Sharilyn and I started The Radical Table.
 
-Relationships are at the heart of our success.
+Throughout my life, from military service to medicine to education, I've learned something that has fundamentally shaped the way I see the world.
+
+Relationships are paramount to our success. And as an introvert, that's an important thing for me to say, because it doesn't come easily.
 
 I've seen it in healthcare, where better outcomes come from people working together. I see it in my classroom, where I teach my students that the knowledge, experiences and strengths of others can help us become more successful ourselves.
 
@@ -141,11 +144,11 @@ As an entrepreneur, I've often experienced something very different. I've poured
 
 And I know I'm not alone.
 
-In an age of extraordinary technology and innovation, being heard, being known and building genuine relationships can feel increasingly difficult.
+In an age of extraordinary technology and innovation, being seen, being known and building genuine relationships can feel increasingly difficult.
 
 I began to wonder what business might look like if we cared as much about the success of others as we did our own.
 
-What if we shared our expertise generously? Made introductions without expecting something in return? Celebrated someone else's success without comparing it to our own?
+I have been wondering, what if we shared our expertise generously? Made introductions without expecting something in return? Perhaps, celebrated someone else's success without comparing it to our own?
 
 What if we built relationships simply because people matter?
 
@@ -159,16 +162,51 @@ So I created The Radical Table.
 
 Not another social network. Not another networking obligation. But a community rooted in service, generosity, collaboration and genuine human connection.
 
-A place where ambition and kindness coexist. Where technology empowers us without diminishing our humanity. Where we can show up as ourselves and show up for one another.
+A place where ambition and kindness can coexist. Where amazing technology empowers us without diminishing our humanity. Where we can show up as ourselves and show up for one another.
 
 Because I believe the most radical way to succeed in business is to genuinely help others succeed.
 
 If you believe that too, there's a place for you at our table.
 
-Welcome to The Radical Table.
+Welcome to The Radical Table.`,
+light:`I'm Sharilyn, and I started The Radical Table.
 
-For radically genuine humans.`};
-var $=function(i){return document.getElementById(i)},now='spoken',mine={},K='radical-table-script';
+I served in the military, I've worked in medicine, and now I teach. One lesson has followed me through all of it.
+
+Relationships are at the heart of our success. And as an introvert, that's an important thing for me to say, because it doesn't come easily.
+
+I've seen it in healthcare, where patients do better when people work together. I see it in my classroom, where I tell my students that what somebody else knows, or how they think, can help you do better.
+
+But it's about more than success. It means something when people show up for you. Not because of what you can do for them, but simply because they care.
+
+And it means just as much to be that person for someone else.
+
+As an entrepreneur, I've often felt something very different. I've poured countless hours into things I genuinely believe in, and felt like I was shouting into an empty room.
+
+And I know I'm not alone.
+
+We have all this amazing technology, and it still feels harder to be seen, to be known, and to build real relationships.
+
+I began to wonder what business might look like if we cared as much about other people's success as we do our own.
+
+What if we shared what we know? What if we introduced people without expecting something in return? What if we celebrated someone else's success without comparing it to our own?
+
+What if we built relationships simply because people matter?
+
+I wanted to bring real people back to the table.
+
+I had to ask myself if creating a community like this was really something I wanted. And I realized it was exactly what I needed.
+
+So I created The Radical Table.
+
+It's a place where you can be ambitious and kind. Where we use amazing technology and stay human. You don't have to be social to belong here. I just hope you'll want to be. Come as yourself, and we'll show up for each other.
+
+I believe the most radical way to succeed in business is to genuinely help others succeed.
+
+If you believe that too, there's a place for you at our table.
+
+Welcome to The Radical Table.`};
+var $=function(i){return document.getElementById(i)},now='light',mine={},K='radical-table-script';
 try{mine=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 function words(t){return (t.match(/\S+/g)||[]).length}
 function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -179,7 +217,7 @@ function paras(){return $('script').value.split(/\n\s*\n/).map(function(x){retur
 function pick(k){now=k;$('script').value=mine[k]||S[k];document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===k)});long()}
 document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){pick(b.dataset.s)}});
 $('script').addEventListener('input',function(){mine[now]=this.value;if(this.value.trim()===''||this.value===S[now])delete mine[now];try{localStorage.setItem(K,JSON.stringify(mine))}catch(e){}long()});
-pick('spoken');
+pick('light');
 
 var stream,rec,bits,ctx,meter,raf,at,done,last,run=false,saving=false,P=[],began=0,taken=0,from,session=0,urls=0;
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
