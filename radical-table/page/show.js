@@ -13,6 +13,16 @@
     window.parent.postMessage({ type: 'studio-ready' }, location.origin);
     return;
   }
+  /* sample pages with made-up businesses, clearly labeled, so people can compare designs */
+  if (q.has('sample')) {
+    var j = document.createElement('script'); j.src = 'samples/samples.js';
+    j.onload = function () {
+      var p = RTSamples[q.get('sample')]; if (!p) return gone('This page is not available.');
+      RTPage.render(box, Object.assign({}, p, { plus: q.has('plus') })); document.title = 'Sample page: ' + p.name;
+      var n = document.createElement('aside'); n.className = 'sample'; n.textContent = 'This is a sample. The business is made up.'; box.before(n);
+    };
+    document.body.append(j); return;
+  }
   var DB = 'https://ehwhoefzgmepuxkyvgho.supabase.co/rest/v1/', KEY = 'sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6';
   function gone(t) {
     box.textContent = '';

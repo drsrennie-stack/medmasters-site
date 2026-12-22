@@ -5,11 +5,12 @@
   var db = supabase.createClient(REST, KEY, { auth: { storage: sessionStorage, storageKey: 'radical-table-desk', detectSessionInUrl: false } });
   var $ = function (id) { return document.getElementById(id); }, d = null, rec = null, staff = false, looks = [], step = 0, n = 0, dirty = false, ready = false, wide = 1280, timer;
   var COLORS = [['#4F6457', 'Sage green'], ['#23405C', 'Deep blue'], ['#7A2E22', 'Brick red'], ['#6A3D5C', 'Plum'], ['#1F5F66', 'Teal'], ['#8A5A2B', 'Copper']];
-  var EXAMPLE = { calm: 'example-coaching', steady: 'gardener', clear: 'example-coaching', shelf: 'example-furniture', kitchen: 'caterer', lesson: 'photographer' };
+  /* the three designs offered; the others stay in the database */
+  var OFFER = ['calm', 'steady', 'shelf'], EXAMPLE = { calm: 'page/samples/calm-1', steady: 'page/samples/steady-1', shelf: 'page/samples/shelf-1' };
 
   function el(t, a) { var x = document.createElement(t); for (var k in a || {}) { if (k === 'text') x.textContent = a[k]; else if (k === 'on') x.addEventListener('click', a[k]); else if (a[k] != null) x.setAttribute(k, a[k]); } for (var i = 2; i < arguments.length; i++) if (arguments[i] != null) x.append(arguments[i]); return x; }
   function btn(text, on, c) { return el('button', { type: 'button', 'class': 'btn ' + (c || 'alt'), text: text, on: on }); }
-  function blank() { return { template: 'calm', brand: '', font: '', logo: null, name: '', person: '', area: '', headline: '', intro: '', story: '', hero: null, gallery: [], hours: [], links: [], quotes: [], services: [], contacts: [], action: { label: '', url: '' } }; }
+  function blank() { return { template: 'calm', brand: '', font: '', logo: null, name: '', person: '', area: '', headline: '', intro: '', story: '', hero: null, gallery: [], hours: [], links: [], quotes: [], services: [], contacts: [], action: { label: '', url: '' }, plus: false, facts: [], steps: [], faqs: [], portrait: null, closing: '' }; }
   /* turns what was typed into a safe link, or returns null when it cannot */
   function toLink(kind, v) {
     v = String(v || '').trim(); if (!v) return '';
@@ -24,17 +25,21 @@
 
   /* ---- preview ---- */
   function page(examples) {
-    var t = look(), x = examples, f = function (v, e) { return v || (x ? e : ''); }, ex = function (p) { return { url: '../images/' + p + '.webp', alt: 'Example photo' }; };
+    var t = look(), x = examples, f = function (v, e) { return v || (x ? e : ''); }, ex = function (p) { return { url: '../' + p + '.webp', alt: 'Example photo' }; }, L = OFFER.indexOf(d.template) < 0 ? 'calm' : d.template, sam = function (k) { return ex('page/samples/' + L + '-' + k); };
     var named = function (a, k) { return a.filter(function (i) { return i[k]; }); };
     var s = named(d.services, 'title'), c = named(d.contacts, 'value').filter(function (i) { return i.is_public !== false; }).map(function (i) { return { kind: i.kind, value: i.value, url: toLink(i.kind, i.value) || '' }; });
     var u = toLink('', d.action.url);
     return {
       template: d.template, settings: t.settings, brand: d.brand, font: d.font, logo: d.logo, name: f(d.name, 'Your business name'), person: f(d.person, d.story ? '' : 'Your first name'), area: f(d.area, 'Your town'),
       headline: f(d.headline, 'Say what you do in one clear line.'), intro: f(d.intro, 'Then say who you do it for, and what makes working with you different.'),
-      story: f(d.story, 'This is where you tell people why you started. Write it the way you would say it.'), hero: d.hero || (x ? ex(EXAMPLE[d.template] || 'workshop') : null),
-      gallery: d.gallery.length || !x ? d.gallery : [ex('example-furniture'), ex('caterer'), ex('photographer')], hours: d.hours, links: d.links.map(function (l) { return { label: l.label, url: toLink('', l.url) || '' }; }), quotes: d.quotes,
-      services: s.length || !x ? s : ['Your first service', 'Your second service', 'Your third service', 'Your fourth service'].map(function (t) { return { title: t, description: 'One or two sentences about what people get.' }; }),
+      story: f(d.story, 'This is where you tell people why you started. Write it the way you would say it.'), hero: d.hero || (x ? ex(EXAMPLE[L]) : null),
+      gallery: d.gallery.length || !x ? d.gallery : [sam(2), sam(3), sam(4)], hours: d.hours, links: d.links.map(function (l) { return { label: l.label, url: toLink('', l.url) || '' }; }), quotes: d.quotes,
+      services: s.length || !x ? s : ['Your first service', 'Your second service', 'Your third service', 'Your fourth service'].slice(0, d.plus ? 3 : 4).map(function (t, i) { return { title: t, description: 'One or two sentences about what people get.', photo: sam(i + 2) }; }),
       contacts: c.length || !x ? c : [{ kind: 'Phone', value: 'Your phone number', url: '' }, { kind: 'Email', value: 'Your email', url: '' }],
+      plus: d.plus, portrait: d.portrait || (x ? sam(3) : null), closing: f(d.closing, 'Ready when you are.'),
+      facts: named(d.facts, 'text').length || !x ? d.facts : [{ text: 'A quick fact' }, { text: 'Another one' }, { text: 'And one more' }],
+      steps: named(d.steps, 'title').length || !x ? d.steps : [{ title: 'First', text: 'What someone does to get started.' }, { title: 'Next', text: 'What you do together.' }, { title: 'Then', text: 'What they walk away with.' }],
+      faqs: named(d.faqs, 'q').length || !x ? d.faqs : [{ q: 'A question people always ask you', a: 'Your answer, in a sentence or two.' }, { q: 'Another one', a: 'Your answer.' }],
       offers: rec ? rec.listings : [], action: u ? { label: d.action.label || 'Get in touch', url: u } : x ? { label: d.action.label || 'Your main button', url: 'https://example.com/' } : null
     };
   }
@@ -119,6 +124,11 @@
   var STEPS = [
     ['Design', 'Pick a design', 'You can change this at any time. Your words and photos stay the same.', function (f) {
       f.append(choose('looks', 'Designs', 'template', looks.map(function (t) { return [t.id, t.name, t.fits]; }), function (o) { return el('span', { style: 'padding:0' }, el('img', { src: 'looks/' + o[0] + '.webp', alt: '', width: 420, height: 295 }), el('span', {}, el('b', { text: o[1] }), el('small', { text: o[2] }))); }));
+      var fs = el('fieldset', { 'class': 'kinds' }, el('legend', { text: 'Which version?' }));
+      [[false, 'Included', 'Comes with your membership. Everything people need to find you and call.'], [true, 'Upgraded', 'A larger opening, a photo for each service, how it works, questions and answers, and photos that open larger.']].forEach(function (o) {
+        var i = el('input', { type: 'radio', name: 'plus' }); i.checked = d.plus === o[0]; i.addEventListener('change', function () { d.plus = o[0]; touched(); }); fs.append(el('label', {}, i, el('span', {}, el('b', { text: o[1] }), el('small', { text: o[2] }))));
+      });
+      f.append(fs, el('p', { 'class': 'soft', text: 'You can try both. Switching never changes your words or photos.' }));
     }],
     ['Brand', 'Your name and colors', '', function (f) {
       field(f, d, 'name', 'Business name', { max: 120 });
@@ -150,7 +160,7 @@
       field(f, d, 'story', 'Your story', { long: 10, max: 4000, hint: 'Press Enter to start a new paragraph.' });
       f.append(el('details', {}, el('summary', { text: 'Not sure what to say?' }), el('p', { text: 'Answer any of these, the way you would tell a friend:' }), el('ul', {}, el('li', { text: 'What made you start?' }), el('li', { text: 'What do you care about getting right?' }), el('li', { text: 'What do people thank you for?' }), el('li', { text: 'What do you do differently, and why?' }))));
     }],
-    ['Services', 'What you offer', 'Services, products, classes or dishes.', function (f) { many(f, d.services, ['a service', 'service'], 24, function (b, o) { field(b, o, 'title', 'Name', { max: 120 }); field(b, o, 'description', 'A short description, with the price if you like', { long: 2, max: 600 }); }); }],
+    ['Services', 'What you offer', 'Services, products, classes or dishes.', function (f) { many(f, d.services, ['a service', 'service'], 24, function (b, o) { field(b, o, 'title', 'Name', { max: 120 }); field(b, o, 'description', 'A short description, with the price if you like', { long: 2, max: 600 }); if (d.plus) photo(b, 'Photo for this service (upgraded version)', function () { return o.photo; }, function (p) { o.photo = p; }, {}); }); }],
     ['Photos', 'Photos of your work', 'Up to 9. Use photos you took or have permission to use.', function (f) { many(f, d.gallery, ['a photo', 'photo'], 9, function (b, o) { photo(b, 'Photo', function () { return o.url ? o : null; }, function (p) { Object.assign(o, p); }, { gallery: 1 }); }); }],
     ['Contact', 'How people reach you', '', function (f) {
       field(f, d, 'area', 'Where you are, or the towns you serve', { max: 120 });
@@ -166,12 +176,22 @@
     ['Kind words', 'What customers say', 'Only real words from real customers, used with their permission.', function (f) {
       many(f, d.quotes, ['a quote', 'quote'], 8, function (b, o) { field(b, o, 'text', 'What they said, word for word', { long: 3, max: 600 }); field(b, o, 'name', 'Name to show', { max: 80 }); var c = el('input', { type: 'checkbox' }); c.checked = !!o.ok; c.addEventListener('change', function () { o.ok = c.checked; touched(); }); b.append(el('label', { 'class': 'check' }, c, 'They said I can use their words and name. (The quote shows once this is ticked.)')); });
     }],
+    ['Extras', 'Extras for the upgraded version', '', function (f) {
+      if (!d.plus) return f.append(el('p', { text: 'You are using the included version, so you can skip this step.' }), el('p', {}, btn('Try the upgraded version', function () { d.plus = true; touched(); go(step); }, 'alt')));
+      f.append(el('p', { 'class': 'soft', text: 'All of these are optional. Anything you leave out is not shown.' }));
+      f.append(el('h2', { text: 'Quick facts' }), el('p', { 'class': 'soft', text: 'Short, true things people want to know, like "Open evenings" or "Free quotes".' })); many(f, d.facts, ['a fact', 'fact'], 4, function (b, o) { field(b, o, 'text', 'Fact', { max: 40 }); });
+      f.append(el('h2', { text: 'How it works' })); many(f, d.steps, ['a step', 'step'], 4, function (b, o) { field(b, o, 'title', 'Step', { max: 60, hint: 'For example: Pick a time' }); field(b, o, 'text', 'What happens', { long: 2, max: 200 }); });
+      f.append(el('h2', { text: 'Questions people ask' })); many(f, d.faqs, ['a question', 'question'], 10, function (b, o) { field(b, o, 'q', 'Question', { max: 140 }); field(b, o, 'a', 'Your answer', { long: 3, max: 800 }); });
+      f.append(el('h2', { text: 'A photo beside your story' })); photo(f, 'Photo of you, or of where you work', function () { return d.portrait; }, function (p) { d.portrait = p; }, { move: 1 });
+      f.append(el('h2', { text: 'The last line' })); field(f, d, 'closing', 'A few words above the last button', { max: 80, hint: 'For example: Tell us about your project.' });
+    }],
     ['Finish', 'Look it over', '', finish]
   ];
   function missing() {
     var m = [], a = function (c, t, s) { if (c) m.push([t, s]); };
     a(!d.name.trim(), 'Add your business name', 1); a(!d.headline.trim(), 'Say what you do in one line', 2); a(d.hero && !d.hero.alt, 'Describe your main photo', 2); a(!d.services.some(function (s) { return s.title; }), 'Add at least one service', 4);
-    a(d.gallery.some(function (p) { return p.url && !p.alt; }), 'Describe each photo of your work', 5); a(toLink('', d.action.url) === null, 'Check where the main button goes', 2);
+    a(d.gallery.some(function (p) { return p.url && !p.alt; }), 'Describe each photo of your work', 5); a(d.plus && d.services.some(function (s) { return s.photo && !s.photo.alt; }), 'Describe the photo for each service', 4); a(d.plus && d.portrait && !d.portrait.alt, 'Describe the photo beside your story', 8);
+    a(toLink('', d.action.url) === null, 'Check where the main button goes', 2);
     a(!d.contacts.some(function (c) { return c.value && c.is_public !== false; }) && !d.action.url, 'Add a way to reach you', 6); a(d.contacts.some(function (c) { return toLink(c.kind, c.value) === null; }) || d.links.some(function (l) { return toLink('', l.url) === null; }), 'Check your contact details and links', 6);
     return m;
   }
@@ -188,7 +208,7 @@
     f.append(out, el('h2', { text: 'Keep a copy' }), el('p', { 'class': 'soft', text: 'Your words are yours. Download them as a plain text file at any time.' }), btn('Download my words', copy));
   }
   function copy() {
-    var L = [d.name, d.headline, d.intro, d.area, '', d.person, d.story, '']; d.services.forEach(function (s) { L.push(s.title, s.description || '', ''); }); d.contacts.forEach(function (c) { L.push(c.kind + ': ' + c.value); }); d.hours.forEach(function (h) { L.push(h.day + ': ' + h.time); }); d.links.forEach(function (l) { L.push(l.label + ': ' + l.url); }); d.quotes.forEach(function (q) { L.push('', '"' + q.text + '"', q.name); });
+    var L = [d.name, d.headline, d.intro, d.area, '', d.person, d.story, '']; d.services.forEach(function (s) { L.push(s.title, s.description || '', ''); }); d.contacts.forEach(function (c) { L.push(c.kind + ': ' + c.value); }); d.hours.forEach(function (h) { L.push(h.day + ': ' + h.time); }); d.facts.forEach(function (x) { L.push(x.text); }); d.steps.forEach(function (x) { L.push('', x.title, x.text || ''); }); d.faqs.forEach(function (x) { L.push('', x.q, x.a || ''); }); d.links.forEach(function (l) { L.push(l.label + ': ' + l.url); }); d.quotes.forEach(function (q) { L.push('', '"' + q.text + '"', q.name); });
     var a = el('a', { download: 'my-page.txt', href: URL.createObjectURL(new Blob([L.filter(function (x) { return x != null; }).join('\n')], { type: 'text/plain' })) }); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
   function go(k, still) {
@@ -212,10 +232,11 @@
     if (missing().some(function (m) { return /^Check/.test(m[0]); })) return say('Please fix the details marked "Check" above first.', true);
     var was = [].map.call(all, function (b) { return b.disabled; }); all.forEach(function (b) { b.disabled = true; }); say('Saving.');
     try {
-      await store(d.logo); await store(d.hero); for (var i = 0; i < d.gallery.length; i++) await store(d.gallery[i]);
-      var c = { brand: d.brand, font: d.font, logo: d.logo, headline: d.headline, intro: d.intro, story: d.story === rec.about ? '' : d.story, hero: d.hero, gallery: d.gallery.filter(function (p) { return p.url; }), hours: d.hours, links: d.links.map(function (l) { return { label: l.label, url: toLink('', l.url) }; }), quotes: d.quotes };
+      await store(d.logo); await store(d.hero); await store(d.portrait); for (var j = 0; j < d.services.length; j++) await store(d.services[j].photo); for (var i = 0; i < d.gallery.length; i++) await store(d.gallery[i]);
+      var c = { brand: d.brand, font: d.font, logo: d.logo, headline: d.headline, intro: d.intro, story: d.story === rec.about ? '' : d.story, hero: d.hero, gallery: d.gallery.filter(function (p) { return p.url; }), hours: d.hours, links: d.links.map(function (l) { return { label: l.label, url: toLink('', l.url) }; }), quotes: d.quotes,
+        plus: d.plus, facts: d.facts, steps: d.steps, faqs: d.faqs, portrait: d.portrait, closing: d.closing, service_photos: d.services.filter(function (s) { return s.title && s.photo; }).map(function (s) { return Object.assign({ title: s.title }, s.photo); }) };
       var b = {}; ['id', 'slug', 'type', 'summary', 'about', 'places', 'search_words', 'works_online', 'photo_url', 'photo_alt', 'photo_position', 'status', 'listings'].forEach(function (k) { b[k] = rec[k]; });
-      Object.assign(b, { name: d.name.trim(), person: d.person, area: d.area, action_label: d.action.url ? d.action.label || 'Get in touch' : '', action_url: toLink('', d.action.url), services: d.services.filter(function (s) { return s.title; }), contacts: d.contacts.filter(function (x) { return x.value; }).map(function (x) { return { kind: x.kind, value: x.value, url: toLink(x.kind, x.value), is_public: x.is_public !== false }; }) });
+      Object.assign(b, { name: d.name.trim(), person: d.person, area: d.area, action_label: d.action.url ? d.action.label || 'Get in touch' : '', action_url: toLink('', d.action.url), services: d.services.filter(function (s) { return s.title; }).map(function (s) { return { title: s.title, description: s.description }; }), contacts: d.contacts.filter(function (x) { return x.value; }).map(function (x) { return { kind: x.kind, value: x.value, url: toLink(x.kind, x.value), is_public: x.is_public !== false }; }) });
       var r = await db.rpc('save_business', { p: b }); if (r.error) throw r.error;
       r = await db.from('business_pages').upsert({ business_id: rec.id, template_id: d.template, content: c, status: status }); if (r.error) throw r.error;
       rec.page = { status: status }; dirty = false; note('saved', ''); go(step, true); $('done').textContent = status === 'published' ? 'Saved. The page is up.' : 'Saved as a draft. Visitors cannot see it.';
@@ -225,10 +246,10 @@
   /* ---- opening ---- */
   function take(b) {
     var p = Array.isArray(b.business_pages) ? b.business_pages[0] : b.business_pages, c = p && p.content || {}, by = function (a) { return (a || []).slice().sort(function (x, y) { return x.position - y.position; }); };
-    var GUESS = { 'Health and beauty': 'calm', 'Home and garden': 'steady', 'Food and hospitality': 'kitchen', 'Printing and making': 'shelf', 'Photography and film': 'shelf', 'Coaching and consulting': 'lesson' };
+    var GUESS = { 'Health and beauty': 'calm', 'Home and garden': 'steady', 'Food and hospitality': 'shelf', 'Printing and making': 'shelf', 'Photography and film': 'shelf', 'Coaching and consulting': 'calm' };
     rec = Object.assign({}, b, { page: p, listings: by(b.listings) });
-    d = Object.assign(blank(), { template: p ? p.template_id : GUESS[b.type] || 'clear', brand: c.brand || '', font: c.font || '', logo: c.logo || null, name: b.name, person: b.person || '', area: b.area || '', headline: c.headline || b.summary || '', intro: c.intro || '', story: c.story || b.about || '',
-      hero: c.hero || (b.photo_url ? { url: b.photo_url, alt: b.photo_alt || '', pos: b.photo_position } : null), gallery: c.gallery || [], hours: c.hours || [], links: c.links || [], quotes: c.quotes || [], services: by(b.business_services).map(function (s) { return { title: s.title, description: s.description }; }),
+    d = Object.assign(blank(), { template: p && OFFER.indexOf(p.template_id) > -1 ? p.template_id : GUESS[b.type] || 'calm', plus: c.plus === true, facts: c.facts || [], steps: c.steps || [], faqs: c.faqs || [], portrait: c.portrait || null, closing: c.closing || '', brand: c.brand || '', font: c.font || '', logo: c.logo || null, name: b.name, person: b.person || '', area: b.area || '', headline: c.headline || b.summary || '', intro: c.intro || '', story: c.story || b.about || '',
+      hero: c.hero || (b.photo_url ? { url: b.photo_url, alt: b.photo_alt || '', pos: b.photo_position } : null), gallery: c.gallery || [], hours: c.hours || [], links: c.links || [], quotes: c.quotes || [], services: by(b.business_services).map(function (s) { return { title: s.title, description: s.description, photo: (c.service_photos || []).filter(function (x) { return x.title === s.title; })[0] || null }; }),
       contacts: by(b.business_contacts).map(function (x) { return { kind: x.kind, value: x.value, is_public: x.is_public !== false }; }), action: { label: b.action_label || '', url: (b.action_url || '').replace(/^(tel|mailto):/, '') } });
   }
   function open() { $('start').hidden = true; $('work').hidden = false; size(); go(0); show(); }
@@ -238,12 +259,12 @@
     $('mode').textContent = staff ? 'You are signed in. Pages for businesses in the directory are saved to your database.' : 'This is an early version to try. What you make is saved in this browser only, and nobody else can see it.';
     var q = await Promise.all([db.from('page_templates').select('*').eq('active', true).order('position'), db.from('businesses').select('*,business_services(*),business_contacts(*),listings(*),business_pages(*)').order('name')]);
     if (q[0].error || !q[0].data.length) return note('startnote', 'We could not load the designs. Please check your connection and reload the page.', true);
-    looks = q[0].data; list = q[1].data || []; list.forEach(function (b) { $('from').add(new Option(b.name, b.id)); });
+    looks = q[0].data.filter(function (t) { return OFFER.indexOf(t.id) > -1; }); list = q[1].data || []; list.forEach(function (b) { $('from').add(new Option(b.name, b.id)); });
     try { $('resume').hidden = !localStorage.getItem(SPOT); } catch (e) {}
     var id = new URLSearchParams(location.search).get('id'), b = list.filter(function (x) { return x.id === id; })[0]; if (b && staff) { take(b); open(); }
   }
   $('startform').addEventListener('submit', function (e) { e.preventDefault(); if (!looks.length) return; var b = list.filter(function (x) { return x.id === $('from').value; })[0]; if (b) take(b); else { rec = null; d = blank(); } open(); });
-  $('resume').addEventListener('click', function () { if (!looks.length) return; rec = null; try { d = Object.assign(blank(), JSON.parse(localStorage.getItem(SPOT))); } catch (e) { d = blank(); } open(); });
+  $('resume').addEventListener('click', function () { if (!looks.length) return; rec = null; try { d = Object.assign(blank(), JSON.parse(localStorage.getItem(SPOT))); if (OFFER.indexOf(d.template) < 0) d.template = 'calm'; } catch (e) { d = blank(); } open(); });
   window.addEventListener('beforeunload', function (e) { if (dirty && staff && rec) e.preventDefault(); });
   begin();
 })();
