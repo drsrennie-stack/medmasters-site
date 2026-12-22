@@ -43,7 +43,7 @@
     b.business_contacts.sort(byPlace).forEach(function(c){add(dl,el('dt',null,c.kind),add(el('dd'),c.url?link(c.url,c.value):el('span',null,c.value)))});
     add(left,about.children.length?section('About',about):null,sv.children.length?section('Services',sv):null,of.children.length?section('In the marketplace',of):null);
     right.setAttribute('aria-label','Contact and details');
-    add(right,dl.children.length?section('Contact',dl):null,section('Recommendations',el('p',null,'None yet. They will come only from people who have used the business.')));
+    add(right,dl.children.length?section('Contact',dl):null,section('Recommendations',el('p',null,'None yet. They will come only from people who have used the business.')),section('At this table',add(el('p',null,'We ask every member to help other owners and to deal honestly. That is a commitment they make, and not a guarantee from us. '),link('standards.html','Read our standards'))));
     return add(el('div','wrap pg'),add(el('div','prof'),say,fig),add(el('div','info'),left,right));
   }
   function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}
