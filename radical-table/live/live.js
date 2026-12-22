@@ -10,6 +10,16 @@
     box.removeAttribute('aria-invalid');b.disabled=true;said.textContent='Sending...';
     fetch(DB+'/rest/v1/rpc/stop_emails',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({address:v,web:R.getElementById('web').value})}).then(function(r){if(!r.ok)throw 0;said.textContent='Done. We have your request, and marketing email to '+v+' will stop within 10 business days.';box.value=''}).catch(function(){said.textContent='That did not go through. Please try again, or write to srennie@medmasterscollaborative.com.'}).then(function(){b.disabled=false});
   });
+  var hi=R.getElementById('hello');
+  if(hi)hi.addEventListener('submit',function(ev){
+    ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('hellosaid'),b=hi.querySelector('button'),d={},bad='';
+    hi.querySelectorAll('input,textarea,select').forEach(function(x){d[x.name]=x.value.trim();x.removeAttribute('aria-invalid')});
+    [['first_name','Please type your first name.'],['email','Please type your whole email address, such as name@example.com.'],['business','Please type the name of your business.']].forEach(function(q){
+      if(!d[q[0]]||q[0]=='email'&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(d.email)){g(q[0]).setAttribute('aria-invalid','true');if(!bad){bad=q[1];g(q[0]).focus()}}});
+    if(bad){said.textContent=bad;return}
+    b.disabled=true;said.textContent='Sending...';
+    fetch(DB+'/rest/v1/rpc/send_welcome',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;hi.reset();said.textContent='Thank you, '+d.first_name+'. We have your answers. Next, say hello to everyone.'}).catch(function(){said.textContent='That did not go through. Your answers are still here, so please try again.'}).then(function(){b.disabled=false});
+  });
   if(!one&&!first&&!all&&!hits)return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}

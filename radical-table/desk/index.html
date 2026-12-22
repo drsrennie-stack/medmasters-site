@@ -83,6 +83,8 @@ html{scroll-padding-bottom:140px}
 <div class="row head"><h1 tabindex="-1">Businesses</h1><button class="btn" id="add" type="button">Add a business</button></div>
 <p id="listnote" role="status"></p>
 <ul class="list" id="rows"></ul>
+<div id="hellos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">New members</h2>
+<p class="soft">Their answers from the welcome page. Start their business page, send it to them to check, then press Done.</p><p id="hellonote" role="status"></p><ul class="list" id="hellorows"></ul></div>
 <div id="stops" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Unsubscribe requests</h2>
 <p class="soft">In Kajabi, find each person under Contacts and unsubscribe them from marketing email. Then press Done here. The law gives you 10 business days.</p>
 <p id="stopnote" role="status"></p>
@@ -188,8 +190,24 @@ html{scroll-padding-bottom:140px}
       if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
     });
-    showStops();
+    showHellos();showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
+  }
+
+  async function showHellos(said){
+    var r=await db.rpc('desk_welcomes');
+    if(r.error){$('hellos').hidden=false;return note('hellonote',plain(r.error),true)}
+    var ul=$('hellorows'),rows=r.data||[];ul.textContent='';
+    $('hellos').hidden=!rows.length&&!said;
+    rows.forEach(function(o){
+      var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),b=document.createElement('button');
+      e.textContent=o.first_name+', '+o.business;d.append(e);
+      [['Email',o.email],['Where',[o.town,o.local_table].filter(Boolean).join(', ')],['What they do',o.does],['Needs',o.needs],['Can help with',o.helps],['Website',o.website]].forEach(function(q){if(q[1]){var p=document.createElement('p');p.className='soft';p.textContent=q[0]+': '+q[1];d.append(p)}});
+      b.type='button';b.className='btn alt';b.textContent='Done';b.setAttribute('aria-label','Done: '+o.first_name+', '+o.business);
+      b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_welcome_done',{which:o.id});if(x.error){b.disabled=false;return note('hellonote',plain(x.error),true)}await showHellos(o.first_name+' is marked as done.');$('hellos').querySelector('h2').focus()};
+      li.append(d,b);ul.append(li);
+    });
+    note('hellonote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' new member.':' new members.'):'Nobody is waiting.'));
   }
 
   async function showStops(said){
