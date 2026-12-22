@@ -1,0 +1,9 @@
+<style>#radical-table{display:block;width:100%;border:0;height:3000px}</style>
+<iframe id="radical-table" src="https://drsrennie-stack.github.io/medmasters-site/radical-table/live/standards.html" title="Community Standards: The Radical Table" scrolling="no"></iframe>
+<script>
+(function(){var f=document.getElementById('radical-table'),o=new URL(f.src).origin;
+window.addEventListener('message',function(e){var d=e.data;if(e.origin!==o||e.source!==f.contentWindow||!d||d.id!=='radical-table')return;
+if(d.type==='iframe-height')f.style.height=d.height+'px';
+if(d.type==='iframe-scroll')window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY+d.top-20,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+if(location.search)f.src=f.src+location.search;})();
+</script>

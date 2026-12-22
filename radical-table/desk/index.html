@@ -180,7 +180,7 @@ html{scroll-padding-bottom:140px}
       h.textContent=b.name;h.style.fontSize='1.2rem';p.className='soft';p.textContent=b.type+(b.area?', '+b.area:'');
       s.className='state '+b.status;s.textContent={draft:'Draft, not on the website',published:'On the website',archived:'Taken down'}[b.status];
       d.append(h,p,s);acts.className='row';ed.type='button';ed.className='btn alt';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+b.name);ed.onclick=function(){open(b)};
-      if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='../new/business.html?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
+      if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       acts.append(ed);li.append(d,acts);ul.append(li);
     });
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));

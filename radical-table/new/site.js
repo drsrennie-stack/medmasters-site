@@ -1,4 +1,4 @@
-var $=function(s,r){return (r||document).querySelector(s)};
+var $=function(s,r){return (r||window.RT_ROOT||document).querySelector(s)};
 const slideOf=t=>Math.round(t.scrollLeft/t.clientWidth),showSlide=(r,n)=>{const all=r.querySelectorAll('.slide').length,b=r.querySelectorAll('[data-step]'),c=r.querySelector('.reelnum'),w=`${n+1} of ${all}`;if(c.textContent!==w)c.textContent=w;b[0].disabled=n<=0;b[1].disabled=n>=all-1};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const r=b.closest('.reel'),t=r.querySelector('.track'),all=r.querySelectorAll('.slide').length,n=Math.max(0,Math.min(all-1,slideOf(t)+ +b.dataset.step));t.scrollTo({left:n*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});showSlide(r,n);if(b.disabled)[...r.querySelectorAll('[data-step]')].find(x=>!x.disabled)?.focus({preventScroll:true})});
 document.addEventListener('scroll',e=>{const t=e.target;if(t.classList?.contains('track')){clearTimeout(t._w);t._w=setTimeout(()=>showSlide(t.closest('.reel'),slideOf(t)),140)}},true);
@@ -6,16 +6,17 @@ document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.ke
 
 
 (function () {
-  var menu=$('#menu'),nav=$('#nav');
+  var R=window.RT_ROOT||document,menu=$('#menu'),nav=$('#nav');
   menu.addEventListener('click',function(){menu.setAttribute('aria-expanded',nav.classList.toggle('open'))});
   /* inside Kajabi the outer page does the scrolling, so tell it where to go */
-  document.addEventListener('click',function(e){
+  R.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#"]');if(!a)return;
-    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t||window.parent===window)return;
+    var t=R.getElementById(a.getAttribute('href').slice(1));if(!t||(window.parent===window&&R===document))return;
     e.preventDefault();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});
+    if(window.parent===window)return t.scrollIntoView();
     window.parent.postMessage({type:'iframe-scroll',id:'radical-table',top:Math.max(0,Math.round(t.getBoundingClientRect().top+window.scrollY))},'*');
   });
-    if(document.body.dataset.biz)document.addEventListener('click',function(e){
+    if(R.querySelector('[data-biz]'))R.addEventListener('click',function(e){
     if(!e.target.closest('#copy'))return;
     var u=location.href.split('#')[0],say=function(m){$('#copied').textContent=m};
     if(!navigator.clipboard)return say(u);

@@ -2,15 +2,17 @@
    the database itself decides what a visitor may read. If it cannot be reached, the page keeps the copy it was built with. */
 (function(){
   var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative"];
-  var one=document.body.dataset.biz,first=document.getElementById('first'),some=document.getElementById('some'),all=document.getElementById('all'),hits=document.getElementById('hits');
+  var R=window.RT_ROOT||document,LIVE='',mark=R.querySelector('[data-biz]'),one=mark&&mark.dataset.biz,first=R.getElementById('first'),some=R.getElementById('some'),all=R.getElementById('all'),hits=R.getElementById('hits');
   if(!one&&!first&&!all&&!hits)return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
   function link(u,text,cls){
+    if(LIVE&&/^[a-z0-9-]+[.]html/.test(u))u=LIVE+u.replace('.html','');
     var a=el('a',cls,text);if(!/^(https:|tel:|mailto:|sms:|[a-z0-9-]+[.]html)/i.test(u))return el('span',null,text);
     a.href=u;
-    if(/^https:/i.test(u)){a.target='_blank';a.rel='noopener';a.appendChild(el('span','sr',' (opens in a new tab)'))}
+    if(LIVE&&u.indexOf(LIVE)===0)a.target='_top';
+    else if(/^https:/i.test(u)){a.target='_blank';a.rel='noopener';a.appendChild(el('span','sr',' (opens in a new tab)'))}
     else if(!/^(tel|mailto|sms):/i.test(u))a.target='_top';
     return a;
   }
@@ -31,6 +33,7 @@
   function section(title,body){return add(el('section'),el('h2',null,title),body)}
   function profile(b){
     document.title=b.name+': The Radical Table';
+    var c=document.querySelector('link[rel=canonical]');if(c&&LIVE)c.href=LIVE+pageOf(b.slug).replace('.html','');
     var say=add(el('div'),el('h1',null,b.name),el('p','big',b.summary),el('p','soft',b.area)),acts=el('div','acts'),copy=el('button','btn alt','Copy page link'),said=el('p','small soft');
     say.firstChild.tabIndex=-1;copy.type='button';copy.id='copy';said.id='copied';said.setAttribute('role','status');
     add(say,add(acts,b.action_url?link(b.action_url,b.action_label||'Contact','btn'):null,copy),said);
@@ -47,7 +50,7 @@
     return add(el('div','wrap pg'),add(el('div','prof'),say,fig),add(el('div','info'),left,right));
   }
   function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}
-  function show(n){var m=document.getElementById('main');m.textContent='';m.appendChild(n)}
+  function show(n){var m=R.getElementById('main');m.textContent='';m.appendChild(n)}
   var ask=DB+'/rest/v1/businesses?select='+['slug','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
   if(one)ask+='&slug=eq.'+encodeURIComponent(slug);
   fetch(ask,{headers:{apikey:KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
