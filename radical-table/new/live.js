@@ -29,6 +29,9 @@
     var from=add(el('p','small soft'),link(pageOf(b.slug),b.name));
     return add(el('li'),add(el('div'),o.kind==='Service'?null:el('span','tag',o.kind),el('h3',null,o.title),el('p',null,o.description),from),o.link_url?link(o.link_url,o.link_label||'Learn more','btn alt'):null);
   }
+  /* a new three every day, in joining order, so everyone gets the same number of turns. The day changes at midnight Pacific. */
+  var day=Math.floor(Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()))/864e5);
+  function turn(a,ahead){return [0,1,2].map(function(i){return a[((day+ahead)*3+i)%a.length]})}
   function byPlace(x,y){return x.position-y.position}
   function section(title,body){return add(el('section'),el('h2',null,title),body)}
   function profile(b){
@@ -58,11 +61,14 @@
     var offers=[];list.forEach(function(b){b.listings.sort(byPlace).forEach(function(o){offers.push(offer(b,o))})});
     if(first&&list.length){
       var spots=[].slice.call(first.querySelectorAll('.open'));first.textContent='';
-      list.slice(-3).reverse().forEach(function(b){first.appendChild(card(b))});
+      (list.length>3?turn(list,list.length>5?1:0):list.slice().reverse()).forEach(function(b){first.appendChild(card(b))});
       spots.slice(0,Math.max(0,3-list.length)).forEach(function(s){first.appendChild(s)});
       var full=0; /* the list of types appears once four of them have a business */
       R.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n;a.parentNode.hidden=!n;if(n)full++});R.getElementById('types').hidden=full<4;
-      if(offers.length){some.textContent='';offers.slice(0,3).forEach(function(o){some.appendChild(o)})}
+      if(offers.length){
+        var sell=list.filter(function(b){return b.listings.length}),show3=sell.length>3?turn(sell,0).map(function(b){return offer(b,b.listings[Math.floor(day*3/sell.length)%b.listings.length])}):offers.slice(0,3);
+        some.textContent='';show3.forEach(function(o){some.appendChild(o)});
+      }
     }
     if(all){all.textContent='';offers.forEach(function(o){all.appendChild(o)})}
     if(hits){
