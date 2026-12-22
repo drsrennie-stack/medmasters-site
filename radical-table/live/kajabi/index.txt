@@ -1,2 +1,2 @@
-<iframe id="radical-table" src="https://drsrennie-stack.github.io/medmasters-site/radical-table/live/index.html" title="The Radical Table: real people doing good business" scrolling="no" style="display:block;width:100%;border:0;height:3000px"></iframe>
+<iframe id="radical-table" src="https://drsrennie-stack.github.io/medmasters-site/radical-table/live/index.html" title="The Radical Table: real people doing good business" scrolling="no" allow="fullscreen; picture-in-picture" allowfullscreen style="display:block;width:100%;border:0;height:3000px"></iframe>
 <script src="https://drsrennie-stack.github.io/medmasters-site/radical-table/live/embed.js"></script>
