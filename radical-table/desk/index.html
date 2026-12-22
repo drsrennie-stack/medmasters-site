@@ -20,7 +20,8 @@ p{margin:.5em 0}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:9}
 .skip:focus{left:12px;top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-:focus-visible{outline:3px solid #9A522A;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible:not([tabindex="-1"]){outline:3px solid #9A522A;outline-offset:3px}
 .top{background:#0A0807;color:#F5F1E8}
 .top div{max-width:900px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
 .top img{display:block;width:190px;height:auto}
