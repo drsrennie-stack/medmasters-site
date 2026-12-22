@@ -83,6 +83,10 @@ html{scroll-padding-bottom:140px}
 <div class="row head"><h1 tabindex="-1">Businesses</h1><button class="btn" id="add" type="button">Add a business</button></div>
 <p id="listnote" role="status"></p>
 <ul class="list" id="rows"></ul>
+<div id="stops" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Unsubscribe requests</h2>
+<p class="soft">In Kajabi, find each person under Contacts and unsubscribe them from marketing email. Then press Done here. The law gives you 10 business days.</p>
+<p id="stopnote" role="status"></p>
+<ul class="list" id="stoprows"></ul></div>
 </section>
 
 <section id="edit" hidden>
@@ -184,7 +188,23 @@ html{scroll-padding-bottom:140px}
       if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
     });
+    showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
+  }
+
+  async function showStops(said){
+    var r=await db.rpc('desk_opt_outs');
+    if(r.error){$('stops').hidden=false;return note('stopnote',plain(r.error),true)}
+    var ul=$('stoprows'),rows=r.data||[];ul.textContent='';
+    $('stops').hidden=!rows.length&&!said;
+    rows.forEach(function(o){
+      var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');
+      e.textContent=o.email;p.className='soft';p.textContent='Asked on '+new Date(o.asked_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      b.type='button';b.className='btn alt';b.textContent='Done';b.setAttribute('aria-label','Done: '+o.email+' is unsubscribed in Kajabi');
+      b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_opt_out_done',{which:o.id});if(x.error){b.disabled=false;return note('stopnote',plain(x.error),true)}await showStops(o.email+' is marked as done.');$('stops').querySelector('h2').focus()};
+      d.append(e,p);li.append(d,b);ul.append(li);
+    });
+    note('stopnote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' request is waiting.':' requests are waiting.'):'Nobody is waiting.'));
   }
 
   function field(box,label,key,val,o){
