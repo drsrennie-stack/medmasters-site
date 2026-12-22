@@ -35,6 +35,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 #lines{position:absolute;left:0;right:0;top:0;max-width:1000px;margin:auto;padding:0 28px;will-change:transform}
 #lines p{margin:0 0 .85em;font-size:var(--size,2.5rem);line-height:1.32;font-weight:500;color:#A8968A}
 #lines p.on{color:#fff}
+/* the reader scrolls: ordinary page scrolling, every line easy to read */
+#stage.own #roll{overflow-y:auto;overscroll-behavior:contain}#stage.own #roll:focus-visible{outline-offset:-4px}#stage.own #lines{position:static;transform:none!important;padding-top:6vh;padding-bottom:45vh}#stage.own #lines p{color:#F8EFE3}#stage.own .auto{display:none}
 #count{position:absolute;inset:0;display:grid;place-items:center;background:#120D0A;font-size:7rem;font-weight:500;z-index:2}
 .bar{border-top:1px solid #4A3A2E;padding:12px 22px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center}
 .bar .level{width:130px;margin:0}
@@ -50,7 +52,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main" tabindex="-1">
 <h1>Record your story</h1>
-<p class="soft">Your words roll up the screen while you read. Record as many takes as you like. Nothing leaves this device until you save a take and share it yourself.</p>
+<p class="soft">Your words fill the screen, and you scroll at your own pace while it records. Record as many takes as you like. Nothing leaves this device until you save a take and share it yourself.</p>
 
 <div class="row" role="group" aria-label="Which script" style="margin:26px 0 12px">
 <button class="btn" type="button" data-s="part" aria-pressed="true">Your new story</button>
@@ -65,7 +67,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 
 <div class="grid">
 <div><label for="mic">Microphone</label><select id="mic"><option value="">The one this device uses now</option></select></div>
-<div><label class="check" style="margin-top:22px"><input type="checkbox" id="clean" checked> Soften the background noise in the room</label></div>
+<div><label class="check" style="margin-top:22px"><input type="checkbox" id="clean" checked> Soften the background noise in the room</label>
+<label class="check"><input type="checkbox" id="auto"> Roll the words for me</label></div>
 </div>
 <div class="row"><button class="btn main" type="button" id="go">Start recording</button><button class="btn" type="button" id="practice">Practice without recording</button></div>
 <p class="note" id="note" role="alert"></p>
@@ -74,11 +77,11 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#E3B58C;flex:none;margi
 </main>
 
 <div id="stage" role="dialog" aria-modal="true" aria-label="Recording" hidden>
-<div id="roll"><div id="lines"></div><div id="count" aria-live="assertive"></div></div>
+<div id="roll" tabindex="0" role="region" aria-label="Your words"><div id="lines"></div><div id="count" aria-live="assertive"></div></div>
 <div class="bar">
 <span id="clock"></span>
 <span class="level" id="lv"><i></i></span>
-<label class="slide">Speed<input type="range" id="speed" min="80" max="190" step="5" value="135"></label>
+<label class="slide auto">Speed<input type="range" id="speed" min="80" max="190" step="5" value="135"></label>
 <label class="slide">Text size<input type="range" id="size" min="1.5" max="4.2" step="0.1" value="2.5"></label>
 <button class="btn" type="button" id="pause">Pause</button>
 <button class="btn main" type="button" id="stop">Finish</button>
@@ -252,13 +255,14 @@ document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){p
 $('script').addEventListener('input',function(){mine[now]=this.value;if(this.value.trim()===''||this.value===S[now])delete mine[now];try{localStorage.setItem(K,JSON.stringify(mine))}catch(e){}long()});
 pick('part');
 
-var stream,rec,bits,ctx,meter,raf,at,done,last,run=false,saving=false,P=[],began=0,taken=0,from,session=0,urls=0;
+var own=true,stream,rec,bits,ctx,meter,raf,at,done,last,run=false,saving=false,P=[],began=0,taken=0,from,session=0,urls=0;
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function build(){
   $('lines').textContent='';P=[];var c=0;
   paras().forEach(function(t){var e=document.createElement('p');e.textContent=t;$('lines').append(e);P.push({e:e,s:c,n:words(t)+GAP});c+=words(t)+GAP});done=c;
 }
 function place(){
+  if(own)return;
   var i=0;while(i<P.length-1&&at>=P[i].s+P[i].n)i++;
   P.forEach(function(p,k){p.e.className=k===i?'on':''});
   var p=P[i],into=calm?0:Math.min(1,(at-p.s)/p.n),y=p.e.offsetTop+into*(p.e.offsetHeight);
@@ -281,11 +285,11 @@ async function open(record,btn){
     }catch(e){$('note').textContent=e.name==='NotAllowedError'?'The microphone is blocked for this page. Click the icon beside the web address, allow the microphone, and try again.':'We could not find a microphone. Plug one in or choose another, and try again.';return}
     ctx=new (window.AudioContext||window.webkitAudioContext)();meter=ctx.createAnalyser();ctx.createMediaStreamSource(stream).connect(meter);mics();
   }
-  $('lv').hidden=!record;$('main').inert=true;$('stage').hidden=false;document.body.style.overflow='hidden';build();begin();
+  own=!$('auto').checked;$('stage').classList.toggle('own',own);$('lv').hidden=!record;$('main').inert=true;$('stage').hidden=false;document.body.style.overflow='hidden';build();begin();
 }
 async function begin(){
   var me=++session;run=false;at=0;taken=0;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-  $('pause').textContent='Pause';$('pause').disabled=true;$('clock').className='';$('clock').textContent='Get ready';$('count').hidden=false;$('stop').focus();
+  $('pause').textContent='Pause';$('pause').disabled=true;$('clock').className='';$('clock').textContent='Get ready';$('count').hidden=false;$('roll').scrollTop=0;$(own?'roll':'stop').focus();
   for(var i=3;i;i--){$('count').textContent=i;await new Promise(function(r){setTimeout(r,900)});if(me!==session)return}
   $('count').hidden=true;$('count').textContent='';
   if(saving){
@@ -323,6 +327,7 @@ if(innerWidth<641){$('size').value=1.8;$('lines').style.setProperty('--size','1.
 document.addEventListener('keydown',function(e){
   if($('stage').hidden)return;var tag=e.target.tagName;
   if(e.key==='Escape'){e.preventDefault();finish()}
+  else if(own)return;
   else if(e.key===' '&&tag!=='BUTTON'){e.preventDefault();toggle()}
   else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&tag!=='INPUT'){e.preventDefault();var i=P.findIndex(function(p){return p.e.className==='on'});at=P[Math.max(0,Math.min(P.length-1,i+(e.key==='ArrowDown'?1:-1)))].s;place()}
 });
