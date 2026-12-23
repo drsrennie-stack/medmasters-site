@@ -133,6 +133,24 @@
     window.addEventListener('beforeunload',function(e){if(!inf.hidden&&allFiles().length)e.preventDefault()});
     var old={};try{old=JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){}fill(old);go(1,true);if(old.first_name||old.business)say('We kept what you typed last time.');
   })();
+  var ny=R.getElementById('notyet');
+  if(ny)ny.addEventListener('submit',function(ev){
+    ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('notyetsaid'),b=ny.querySelector('button'),n=g('ny_name'),m=g('ny_email'),bad='';
+    [n,m].forEach(function(x){x.value=x.value.trim();x.removeAttribute('aria-invalid')});
+    if(!n.value){n.setAttribute('aria-invalid','true');bad='Please type your first name.';n.focus()}
+    if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(m.value)){m.setAttribute('aria-invalid','true');if(!bad){bad='Please type your whole email address, such as name@example.com.';m.focus()}}
+    if(bad){said.textContent=bad;return}
+    if(g('web').value)return;
+    b.disabled=true;said.textContent='Sending...';
+    // Kajabi hands each visitor its own copy of the form; we fill in that copy and send it
+    fetch('/forms/2149821385/embed.js',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+      var k=/name=[\\]*["']authenticity_token[\\]*["'][^>]*?value=[\\]*["']([^"'\\]+)/.exec(t)||/value=[\\]*["']([^"'\\]+)[\\]*["'][^>]*?name=[\\]*["']authenticity_token/.exec(t),d=new URLSearchParams();
+      if(k){var x=document.createElement('textarea');x.innerHTML=k[1];d.set('authenticity_token',x.value)}
+      d.set('form_submission[name]',n.value);d.set('form_submission[email]',m.value);
+      try{d.set('kjb_visitor_time_zone',Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+      return fetch('/forms/2149821385/form_submissions',{method:'POST',credentials:'same-origin',body:d})
+    }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. We have your email. The first note comes from Sharilyn.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
+  });
   if(!one&&!first&&!all&&!hits)return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
