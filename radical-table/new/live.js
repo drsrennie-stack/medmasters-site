@@ -151,7 +151,7 @@
       d.set('form_submission[name]',n.value);d.set('form_submission[email]',m.value);
       try{d.set('kjb_visitor_time_zone',Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
       return fetch('/forms/2149821385/form_submissions',{method:'POST',credentials:'same-origin',body:d})
-    }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. We have your email. The first note comes from Sharilyn.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
+    }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. One more step: look in your email for a message from The Radical Table and confirm that it was you. The notes start after that. If you do not see it, check your spam folder.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
   });
   if(!one&&!first&&!all&&!hits)return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
