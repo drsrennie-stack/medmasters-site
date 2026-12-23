@@ -85,6 +85,8 @@ html{scroll-padding-bottom:140px}
 <ul class="list" id="rows"></ul>
 <div id="asks" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Requests from members</h2>
 <p class="soft">Changes, upgrades and questions sent from the Request a change page. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
+<div id="infos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Information for new pages</h2>
+<p class="soft">Sent from the Tell us about your page form. "Put it into the template" makes a draft from their answers and photos. Nobody sees it until you publish it.</p><p id="infonote" role="status"></p><ul class="list" id="inforows"></ul></div>
 <div id="hellos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">New members</h2>
 <p class="soft">Their answers from the welcome page. Start their business page, send it to them to check, then press Done.</p><p id="hellonote" role="status"></p><ul class="list" id="hellorows"></ul></div>
 <div id="stops" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Unsubscribe requests</h2>
@@ -192,7 +194,7 @@ html{scroll-padding-bottom:140px}
       if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
     });
-    showAsks();showHellos();showStops();
+    showAsks();showInfos();showHellos();showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
   }
 
@@ -212,6 +214,68 @@ html{scroll-padding-bottom:140px}
       li.append(d,acts);ul.append(li);
     });
     note('asknote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' open request.':' open requests.'):'Nothing is waiting.'));
+  }
+
+  /* ---- what members send for their pages ---- */
+  var FONT={'Soft serif':'quiet','Classic serif':'classic','Warm serif':'warm','Clean and simple':'plain','Strong and plain':'strong','Lively':'lively'};
+  var LOOK={'Calm':'calm','Steady':'steady','Shelf':'shelf'},USUAL={'Health and beauty':'calm','Home and garden':'steady','Food and hospitality':'shelf','Printing and making':'shelf','Photography and film':'shelf'};
+  var ASKED=[['type','Type of business'],['town','Where'],['covers','Towns they serve'],['online','Works online too'],['summary','What they do'],['story','Their story'],['services','Services'],['want','What to make'],['goal','What visitors should do'],['design','Sample they chose'],['feel','How it should feel'],['font','Lettering'],['colors','Colors'],['color_words','Colors in words'],['likes','Websites they like'],['avoid','Does not want'],['logo_plan','Logo'],['logo_words','Words for the logo'],['logo_ideas','Ideas for the logo'],['video_links','Video and album links'],['phone','Phone'],['public_email','Business email'],['address','Address'],['hours','Hours'],['links','Links'],['book','Booking'],['book_link','Booking page'],['book_times','Times people can book'],['book_notice','Notice needed'],['book_where','Where they meet people'],['book_ask','Ask when booking'],['book_rules','Deposit or cancellation'],['website','Website now'],['website_plan','What to do with it'],['facts','Proud of'],['faqs','Questions and answers'],['quotes','Kind words'],['deadline','Needed by'],['more','Anything else']];
+  var SHOWN={phone:'show_phone',public_email:'show_email',address:'show_address'};
+  function words(k,v,a){
+    if(k==='services')return v.map(function(s){return [s.title,s.description,s.price,s.length].filter(Boolean).join(', ')}).join('\n');
+    if(k==='likes')return v.map(function(s){return s.url+(s.why?' ('+s.why+')':'')}).join('\n');
+    if(k==='quotes')return v.map(function(s){return '"'+s.text+'" '+s.name+(s.ok?' (said yes)':' (no permission yet, so it is left out)')}).join('\n');
+    if(Array.isArray(v))return v.join(', ');if(v===true)return 'Yes';
+    return String(v)+(SHOWN[k]?a[SHOWN[k]]?' (show it)':' (keep private)':'');
+  }
+  function lines(t){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+  function list(x){return Array.isArray(x)?x:[]}
+  async function build(o,tell){
+    var a=o.answers||{},slug=String(o.business).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'');
+    if(!slug)throw new Error('The business name needs some letters or numbers.');
+    var have=await db.from('businesses').select('id').eq('slug',slug);if(have.error)throw have.error;if(have.data.length)throw new Error('duplicate');
+    var pics=[],logo=null,left=0,use=o.files.filter(function(f){return /\/(photos|logo)\/.*[.](jpg|png|webp)$/.test(f.path)});
+    for(var n=0;n<use.length;n++){
+      var f=use[n],isLogo=f.path.indexOf('/logo/')>0;if(isLogo&&logo)continue;tell('Copying picture '+(n+1)+' of '+use.length+'.');
+      var got=await db.storage.from('member-files').download(f.path);if(got.error)throw got.error;
+      var keep=isLogo&&got.data.size<5e6,body=keep?got.data:await smaller(got.data),type=keep?got.data.type:'image/jpeg',path=slug+'/'+crypto.randomUUID()+'.'+({'image/png':'png','image/webp':'webp'}[type]||'jpg');
+      var up=await db.storage.from('business-photos').upload(path,body,{contentType:type});if(up.error)throw up.error;
+      var url=db.storage.from('business-photos').getPublicUrl(path).data.publicUrl;if(isLogo)logo={url:url};else pics.push({url:url,alt:(f.about||'').slice(0,240)});
+    }
+    tell('Making the draft.');
+    var contacts=[['Phone',a.phone,a.show_phone],['Email',a.public_email,a.show_email],['Address',a.address,a.show_address]].filter(function(c){return c[1]}).map(function(c){var u=toLink(c[0],c[1]);return{kind:c[0],value:String(c[1]).slice(0,200),url:u||'',is_public:!!c[2]&&!!u}});
+    var act=/^I already/.test(a.book)?['Book now',toLink('',a.book_link||'')]:/^Call/.test(a.book)&&a.phone?['Call or text',toLink('Phone',a.phone)]:/^Send/.test(a.book)&&a.public_email?['Send a request',toLink('Email',a.public_email)]:['',''];if(!act[1])act=['',''];
+    var type=(a.type||'Something else').slice(0,60);
+    var r=await db.rpc('save_business',{p:{id:'',slug:slug,status:'draft',name:o.business.slice(0,120),type:type,person:o.first_name,summary:(a.summary||'').slice(0,240),about:(a.story||'').slice(0,4000),area:(a.town||'').slice(0,120),places:[a.town,a.covers].filter(Boolean).join(' ').slice(0,1000),search_words:'',works_online:!!a.online,photo_url:pics[0]?pics[0].url:'',photo_alt:pics[0]?pics[0].alt:'',photo_position:'50% 30%',action_label:act[0],action_url:act[1],
+      services:list(a.services).map(function(s){return{title:String(s.title).slice(0,120),description:[s.description,s.length?'Takes '+s.length+'.':'',s.price].filter(Boolean).join(' ').slice(0,600)}}),contacts:contacts,listings:[]}});if(r.error)throw r.error;
+    var b=await db.from('businesses').select('id').eq('slug',r.data).single();if(b.error)throw b.error;
+    var c={plus:false,gallery:pics.slice(1),logo:logo,hours:lines(a.hours).map(function(l){var m=l.match(/^(.+?)\s*[,:]\s*(.+)$/);return m?{day:m[1],time:m[2]}:{day:'Hours',time:l}}),links:lines(a.links).map(function(l){var u=toLink('',l);return u?{label:new URL(u).hostname.replace(/^www\./,''),url:u}:null}).filter(Boolean),quotes:list(a.quotes).filter(function(q){return q.ok&&q.text&&q.name}),facts:lines(a.facts).map(function(t){return{text:t}})};
+    var col=list(a.colors)[0];if(/^#[0-9a-f]{6}$/i.test(col||''))c.brand=col;if(FONT[a.font])c.font=FONT[a.font];
+    r=await db.from('business_pages').upsert({business_id:b.data.id,template_id:LOOK[a.design]||USUAL[type]||'calm',content:c,status:'draft'});if(r.error)throw r.error;
+    r=await db.rpc('desk_page_info_set',{which:o.id,to_status:'working',business:b.data.id});if(r.error)throw r.error;
+  }
+  async function showInfos(said){
+    var r=await db.rpc('desk_page_infos');
+    if(r.error){$('infos').hidden=false;return note('infonote',plain(r.error),true)}
+    var ul=$('inforows'),rows=r.data||[];ul.textContent='';$('infos').hidden=!rows.length&&!said;
+    rows.forEach(function(o){
+      var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),s=document.createElement('span'),acts=document.createElement('div'),a=o.answers||{},det=document.createElement('details'),sum=document.createElement('summary'),dl=document.createElement('dl'),who=' for '+o.business;
+      d.style.cssText='flex:1 1 100%;min-width:0';e.textContent=o.business;s.className='state '+(o.status==='working'?'published':'draft');s.textContent={sending:'Files did not finish sending',new:'New',working:'Draft made'}[o.status];
+      function line(t){var p=document.createElement('p');p.className='soft';p.style.overflowWrap='anywhere';p.textContent=t;d.append(p)}
+      d.append(e,' ',s);line(o.first_name+', '+o.email+(o.known?' (we have this email for a member)':' (not an email we have, so check that they are a member)'));line('Sent '+new Date(o.sent_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}));
+      ASKED.forEach(function(q){var v=a[q[0]];if(!v||Array.isArray(v)&&!v.length)return;var x=document.createElement('dt'),y=document.createElement('dd');x.textContent=q[1];y.textContent=words(q[0],v,a);y.style.cssText='margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere';x.style.fontWeight=500;dl.append(x,y)});
+      sum.textContent='Read all of their answers';sum.style.cssText='min-height:44px;padding:10px 0;cursor:pointer';det.append(sum,dl);d.append(det);
+      if(o.files.length){var fd=document.createElement('details'),fs=document.createElement('summary'),fl=document.createElement('ul');fs.textContent='See their files ('+o.files.length+')';fs.style.cssText=sum.style.cssText;fl.style.paddingLeft='1.2em';
+        o.files.forEach(function(f){var i=document.createElement('li'),b=document.createElement('button');i.style.cssText='display:list-item;border:0;padding:4px 0';b.type='button';b.className='btn alt';b.textContent='Download '+f.name;b.onclick=async function(){var u=await db.storage.from('member-files').createSignedUrl(f.path,300,{download:f.name});if(u.error)return note('infonote',plain(u.error),true);var w=document.createElement('a');w.href=u.data.signedUrl;w.rel='noopener';document.body.append(w);w.click();w.remove()};i.append(b);if(f.about)i.append(' '+f.about);fl.append(i)});fd.append(fs,fl);d.append(fd)}
+      acts.className='row';
+      function btn(t,fn){var b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent=t;b.setAttribute('aria-label',t+who);b.onclick=function(){fn(b)};acts.append(b);return b}
+      if(o.business_id){var st=document.createElement('a');st.className='btn';st.href='../studio/?id='+encodeURIComponent(o.business_id);st.target='_top';st.textContent='Open their page';st.setAttribute('aria-label','Open their page'+who);acts.append(st)}
+      else btn('Put it into the template',async function(b){b.disabled=true;try{await build(o,function(t){note('infonote',t)});await showList('A draft is ready for '+o.business+'. Press "Open their page" to see it.')}catch(x){b.disabled=false;note('infonote',plain(x),true);$('infonote').scrollIntoView({block:'center'})}}).className='btn';
+      var m=document.createElement('a');m.className='btn alt';m.textContent='Write back';m.setAttribute('aria-label','Write back about the page'+who);m.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('Your page at The Radical Table');acts.append(m);
+      btn('Done',async function(b){b.disabled=true;var x=await db.rpc('desk_page_info_set',{which:o.id,to_status:'done'});if(x.error){b.disabled=false;return note('infonote',plain(x.error),true)}await showInfos(o.business+' is marked as done.');$('infos').querySelector('h2').focus()});
+      li.append(d,acts);ul.append(li);
+    });
+    note('infonote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' business is':' businesses are')+' waiting.':'Nobody is waiting.'));
   }
 
   async function showHellos(said){
