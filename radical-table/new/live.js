@@ -134,6 +134,8 @@
     var old={};try{old=JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){}fill(old);go(1,true);if(old.first_name||old.business)say('We kept what you typed last time.');
   })();
   var ny=R.getElementById('notyet');
+  // The button stays off until this code is here, so a name and email can never end up in the web address
+  if(ny)ny.querySelector('button').disabled=false;
   if(ny)ny.addEventListener('submit',function(ev){
     ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('notyetsaid'),b=ny.querySelector('button'),n=g('ny_name'),m=g('ny_email'),bad='';
     [n,m].forEach(function(x){x.value=x.value.trim();x.removeAttribute('aria-invalid')});
