@@ -156,3 +156,13 @@ body{margin:0;background:#fff}
 .t-shelf.plus .hero.three{gap:12px}.t-shelf.plus .three .pic,.t-shelf.plus .side{height:320px}.t-shelf.plus .side img{height:154px}.t-shelf.plus .facts{align-items:flex-start}
 .t-shelf.plus .s-story{margin:0 -18px;overflow:hidden;padding:36px 0 0 18px!important}.t-shelf.plus .prose{padding-right:18px}.t-shelf.plus .face{min-height:0;height:320px}.t-shelf.plus .pics img{height:260px}
 }
+
+/* Lighter lettering and a white top bar, for businesses whose logo is fine and dark. Works with every design. */
+.gentle h1,.gentle h2,.gentle .rows h3{font-weight:500}.gentle h1{letter-spacing:-.015em}.gentle .logo{max-height:104px;max-width:220px}.gentle .top{background:#fff;color:var(--ink)}
+.gentle:not(.plus) .withface{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:0 64px}.gentle:not(.plus) .face{aspect-ratio:4/5;object-position:72% 40%}
+.t-calm.gentle .face{border-radius:999px 999px 0 0}
+@media(max-width:760px){.gentle .logo{max-height:78px;max-width:150px}.gentle:not(.plus) .withface{display:block}.gentle:not(.plus) .withface .face{max-width:280px}}
+.gentle:not(.plus) .rows{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}.gentle .rows h3{font-size:1.25rem;margin-bottom:6px}.gentle.t-calm:not(.plus) .rows li{border-top-color:var(--brand)}
+.gentle:not(.plus) .s-quotes{background:var(--tint);padding:38px clamp(20px,4vw,48px);margin:20px 0}.gentle:not(.plus) .s-quotes h2{font-size:1.1rem;margin-bottom:12px}.gentle:not(.plus) blockquote p{font:400 clamp(1.25rem,2.3vw,1.6rem)/1.4 var(--head);max-width:36em}
+.t-steady.gentle:not(.plus) .say{background:var(--tint);color:var(--ink)}.t-steady.gentle:not(.plus) .hero .go{background:var(--brand);color:#fff}.t-steady.gentle:not(.plus) .hero .go:hover{background:var(--deep)}
+@media(max-width:760px){.gentle:not(.plus) .rows{grid-template-columns:minmax(0,1fr)}.gentle:not(.plus) .pics.n3 li:first-child,.gentle:not(.plus) .pics.n5 li:first-child{grid-column:1/-1}.gentle:not(.plus) .pics.n3 li:first-child img{aspect-ratio:3/2}.t-shelf.gentle:not(.plus) .pics.n5 li:first-child img{height:62vw}.gentle:not(.plus) .withface .face{max-width:none}}

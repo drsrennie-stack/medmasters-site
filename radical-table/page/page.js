@@ -42,7 +42,7 @@ window.RTPage = (function () {
   function merge(b, c, id, set) {
     c = c || {};
     return {
-      template: id, settings: set || {}, brand: c.brand, font: c.font, logo: c.logo, name: b.name, person: b.person, area: b.area, headline: c.headline || b.summary, intro: c.intro || '',
+      template: id, settings: set || {}, brand: c.brand, soft: c.soft, ink: c.ink, gentle: c.gentle === true, face: c.face === true, font: c.font, logo: c.logo, name: b.name, person: b.person, area: b.area, headline: c.headline || b.summary, intro: c.intro || '',
       story: c.story || b.about, hero: c.hero || (b.photo_url ? { url: b.photo_url, alt: b.photo_alt, pos: b.photo_position } : null), gallery: c.gallery, hours: c.hours, links: c.links, quotes: c.quotes,
       services: up(b.business_services).map(function (s) { var p = list(c.service_photos).filter(function (x) { return x.title === s.title; })[0]; return { title: s.title, description: s.description, photo: p }; }),
       plus: c.plus === true, facts: c.facts, steps: c.steps, faqs: c.faqs, portrait: c.portrait, closing: c.closing, contacts: up(b.business_contacts).filter(function (x) { return x.is_public !== false; }), offers: up(b.listings), action: b.action_url ? { label: b.action_label, url: b.action_url } : null
@@ -54,8 +54,11 @@ window.RTPage = (function () {
     web = web || {};
     var s = d.settings || {}, id = /^[a-z]{3,20}$/.test(d.template || '') ? d.template : 'clear', words = Object.assign({}, WORDS, s.words), f = FONTS[d.font] || FONTS[s.font] || FONTS.plain;
     var brand = good(d.brand) ? d.brand : good(s.brand) ? s.brand : '#3A2A1E';
-    root.textContent = ''; var plus = d.plus === true; root.className = 'biz t-' + id + (plus ? ' plus' : '');
+    root.textContent = ''; var plus = d.plus === true; root.className = 'biz t-' + id + (plus ? ' plus' : '') + (d.gentle ? ' gentle' : '');
     var solid = dark(brand, '#FFFFFF', 4.6), v = { '--brand': solid, '--ink': dark(mix(brand, '#000000', .72), '#FFFFFF', 12), '--deep': dark(mix(brand, '#000000', .45), '#FFFFFF', 9), '--tint': mix(brand, '#FFFFFF', .91), '--line': mix(brand, '#FFFFFF', .72), '--text': dark(brand, mix(brand, '#FFFFFF', .91), 4.6), '--head': '"' + f[0] + '",Georgia,serif', '--body': '"' + f[1] + '",system-ui,sans-serif' };
+    /* a business can bring a soft second color for backgrounds and its own dark lettering color */
+    if (good(d.soft)) { v['--tint'] = mix(d.soft, '#FFFFFF', 0); v['--text'] = dark(brand, v['--tint'], 4.6); }
+    if (good(d.ink)) { v['--ink'] = dark(d.ink, v['--tint'], 7); v['--deep'] = v['--ink']; }
     for (var k in v) root.style.setProperty(k, v[k]);
 
     function act(c) { return d.action && safe(d.action.url) ? link(d.action.url, d.action.label || 'Get in touch', c || 'go') : null; }
@@ -82,7 +85,7 @@ window.RTPage = (function () {
       services: function (x) { var a = list(d.services).filter(function (i) { return i.title; }); if (!a.length) return; var u = el('ul', 'rows'); if (plus && a.some(function (i) { return photo(i.photo); })) { u.className = 'cards c' + Math.min(a.length, 4); } a.forEach(function (i) { u.append(add(el('li', plus && u.className !== 'rows' && !photo(i.photo) ? 'plain' : null), plus ? photo(i.photo) : null, el('h3', null, i.title), i.description ? el('p', null, i.description) : null)); }); return add(x, u); },
       steps: function (x) { var a = plus ? list(d.steps).filter(function (i) { return i.title; }) : []; if (!a.length) return; var u = el('ol', 'steps'); a.forEach(function (i) { u.append(add(el('li'), el('h3', null, i.title), i.text ? el('p', null, i.text) : null)); }); return add(x, u); },
       faq: function (x) { var a = plus ? list(d.faqs).filter(function (i) { return i.q && i.a; }) : []; if (!a.length) return; var w = el('div', 'asks'); a.forEach(function (i) { w.append(add(el('details'), el('summary', null, i.q), add(el('div'), paras(i.a)))); }); return add(x, w); },
-      story: function (x) { if (!String(d.story || '').trim()) return; var f = plus && photo(d.portrait, 'face'); if (f) x.classList.add('withface'); return add(x, add(el('div', 'prose'), paras(d.story), d.person ? el('p', 'sign', d.person) : null), f || null); },
+      story: function (x) { if (!String(d.story || '').trim()) return; var f = (plus || d.face) && photo(d.portrait, 'face'); if (f) x.classList.add('withface'); return add(x, add(el('div', 'prose'), paras(d.story), d.person ? el('p', 'sign', d.person) : null), f || null); },
       gallery: function (x) { var a = list(d.gallery).map(function (p) { return photo(p); }).filter(Boolean); if (!a.length) return; var u = el('ul', 'pics n' + Math.min(a.length, 6)); a.forEach(function (i, n) { var b = i; if (plus) { b = el('button', 'zoom'); b.type = 'button'; b.setAttribute('aria-label', 'See larger: ' + (i.alt || 'photo ' + (n + 1))); b.append(i); b.addEventListener('click', function () { big({ url: i.getAttribute('src'), alt: i.alt }); }); } u.append(add(el('li'), b)); }); return add(x, u); },
       quotes: function (x) { var a = list(d.quotes).filter(function (q) { return q.text && q.name && q.ok; }); if (!a.length) return; var u = el('div', 'quotes'); a.forEach(function (q) { u.append(add(el('blockquote'), el('p', null, q.text), el('footer', null, q.name))); }); return add(x, u); },
       offers: function (x) { var a = list(d.offers).filter(function (o) { return o.title; }); if (!a.length) return; var u = el('ul', 'rows deals'); a.forEach(function (o) { u.append(add(el('li'), el('h3', null, o.title), o.description ? el('p', null, o.description) : null, o.link_url ? add(el('p'), link(o.link_url, o.link_label || 'Learn more')) : null)); }); return add(x, u); },
