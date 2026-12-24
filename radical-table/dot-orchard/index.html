@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Orchard Photography</title>
+<meta name="description" content="People, senior, wedding, family, event, community, pet and nature photography by Dot Orchard Photography in Plover, Wisconsin.">
+<link rel="icon" href="images/aperture-small.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site home">
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <a class="logo" href="#home"><img src="images/aperture-small.png" width="160" height="160" alt=""><span>DOT ORCHARD <small>PHOTOGRAPHY</small></span></a>
+  <nav aria-label="Main">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="v-home" tabindex="-1">
+  <h1 class="sr">Dot Orchard Photography</h1>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Photos by Dot Orchard">
+    <div class="stage">
+    <div class="slide on"><picture><source media="(max-width:600px)" srcset="images/banner-phone.webp" width="1100" height="1590"><img src="images/banner.webp" width="2456" height="876" alt="A camera lens holds a photo of a man in a plaid shirt smiling down at a baby." fetchpriority="high"></picture></div>
+    <div class="slide" data-photo="woman-in-sunflowers"><img src="images/woman-in-sunflowers-hero.jpg" srcset="images/woman-in-sunflowers-hero-small.jpg 900w, images/woman-in-sunflowers-hero.jpg 1200w" sizes="(max-width:600px) 215vw, 100vw" width="1200" height="799" style="--wide:50% 34%;--phone:46% 50%" alt="Smiling woman holding up an empty picture frame in a field of sunflowers"><p class="say"><b>You pick the place.</b> I’ll meet you there.</p></div>
+    <div class="slide" data-photo="white-horse-in-pasture"><img src="images/white-horse-in-pasture-hero.jpg" srcset="images/white-horse-in-pasture-hero-small.jpg 900w, images/white-horse-in-pasture-hero.jpg 1200w" sizes="(max-width:600px) 215vw, 100vw" width="1200" height="800" style="--wide:50% 52%;--phone:60% 50%" alt="White horse standing in a golden pasture with rows of fences behind it"><p class="say"><b>Horses are welcome.</b> </p></div>
+    <div class="slide" data-photo="owl-in-grass"><img src="images/owl-in-grass-hero.jpg" srcset="images/owl-in-grass-hero-small.jpg 900w, images/owl-in-grass-hero.jpg 1200w" sizes="(max-width:600px) 215vw, 100vw" width="1200" height="801" style="--wide:50% 60%;--phone:38% 50%" alt="Owl with bright yellow eyes sitting in tall dry grass"><p class="say r"><b>Real photos. No AI.</b> The only editing is light, shadow and blemish removal.</p></div>
+    </div>
+    <div class="foot">
+    <div class="ticker"><ul><li>People</li><li>Seniors</li><li>Weddings</li><li>Families</li><li>Events</li><li>Community groups</li><li>Pets</li></ul><ul aria-hidden="true"><li>People</li><li>Seniors</li><li>Weddings</li><li>Families</li><li>Events</li><li>Community groups</li><li>Pets</li></ul></div>
+    <div class="steer"><button type="button" id="h-back" aria-label="Previous photo">&#8592;</button><button type="button" id="h-stop">Pause</button><button type="button" id="h-next" aria-label="Next photo">&#8594;</button></div>
+    </div>
+    <p class="sr" id="h-say" role="status"></p>
+  </section>
+  <section class="shelf" aria-labelledby="promise">
+    <div class="line"><h2 id="promise">The people, pets and moments you love.</h2><a href="#contact">Get in touch</a></div>
+    <a class="enter" href="#portfolio"><img src="images/aperture.png" width="620" height="620" alt=""><span>View portfolio</span></a>
+    <div class="row"><ul class="books" id="books" data-page="#portfolio" aria-label="Portfolio chapters"></ul>
+    <div class="steer"><button type="button" id="b-back" aria-label="Earlier chapters">&#8592;</button><button type="button" id="b-next" aria-label="More chapters">&#8594;</button></div></div>
+  </section>
+
+  <section class="meet" id="about" aria-labelledby="meet">
+    <img src="images/dot-portrait.jpg" width="900" height="900" alt="Dot smiling beside a sunlit river, wearing glasses, a navy cap and a camera backpack" loading="lazy">
+    <div>
+      <p class="eyebrow">Meet Dot</p>
+      <h2 id="meet">The world is my studio.</h2>
+      <p>I bought my first digital camera when our oldest was born, to capture our life’s moments together. One of my favorite photos is of my little boy meeting his baby brother. He was so gentle and sweet, and I knew he would do whatever it took to protect him.</p>
+      <p>I’m based in Plover, Wisconsin. You pick the place, like your backyard, the family farm or a favorite trail, and I’ll meet you there. Past 15 miles, there may be an extra fee for gas.</p>
+      <div id="more" tabindex="-1">
+      <p>I spent most of my free time on nature photography. Probably the stupidest thing I’ve ever done for a photo was at Isle Royale. I went out alone before dawn and ended up 10 feet from a huge bull moose. I saw my life flash before my eyes. I backed off slowly, woke up the family, and we all found it again from a safe distance.</p>
+      <p>Along the way, I began taking photos for family and friends. Now I hope to do the same for others. If you don’t like having your photo taken, I feel the same way. I’ll show you the photos as I go and pick the best ones to edit. Some people are very surprised at how well they turned out.</p>
+      </div>
+      <button type="button" id="moreB" aria-controls="more" aria-expanded="true" hidden>Read more</button>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="hello">
+    <div class="lens-art"><img class="in" src="images/sunflower-opening-lens.jpg" width="420" height="280" style="object-position:45% 50%" alt="" loading="lazy"><img class="over" src="images/lens-banner.webp" width="1006" height="876" alt="" loading="lazy"></div>
+    <div>
+      <h2 id="hello">Book a session</h2>
+      <address><a class="call" href="tel:+14105704029"><span class="sr">Call 410-570-4029</span><span aria-hidden="true">410<i></i>570<i></i>4029</span></a><a class="mail" href="mailto:dorothymorchard@gmail.com">dorothymorchard<wbr>@gmail.com</a></address>
+    </div>
+  </section>
+</main>
+<main id="v-portfolio" hidden tabindex="-1">
+  <div class="intro dark"><h1 id="ptitle" tabindex="-1">Portfolio</h1></div>
+  <div class="wall" id="wall" data-contact="#contact"></div>
+  <noscript>Please turn on JavaScript to see the photos.</noscript>
+</main>
+<dialog id="viewer" aria-label="Large photo">
+  <div class="bar"><span id="count" aria-live="polite"></span><button type="button" id="close">Close</button></div>
+  <img id="big" alt="">
+  <div class="bar"><span></span><div><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></div>
+</dialog>
+<footer><span>© 2026 Dot Orchard Photography</span><p class="credits"><a href="https://www.theradicaltable.com/" target="_blank" rel="noopener">Member of The Radical Table<span class="sr"> (opens in a new tab)</span></a><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_blank" rel="noopener">Designed by MedMasters Launch Studio<span class="sr"> (opens in a new tab)</span></a></p></footer>
+<script src="photos.js"></script>
+<script src="gallery.js"></script>
+<script>
+{
+  const views = { home: document.getElementById("v-home"), portfolio: document.getElementById("v-portfolio") };
+  const go = () => {
+    const h = location.hash.slice(1), spot = h && document.getElementById(h), v = h === "portfolio" || CHAPTERS.some(c => c.id === h) ? "portfolio" : "home";
+    for (const k in views) views[k].hidden = k !== v;
+    document.body.classList.toggle("home", v === "home");
+    for (const a of document.querySelectorAll("header nav a")) a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    if (spot) spot.scrollIntoView(); else scrollTo(0, 0);
+  };
+  addEventListener("hashchange", go);
+  document.querySelector(".skip").onclick = e => { e.preventDefault(); document.querySelector("main:not([hidden])").focus(); };
+  go();
+}
+</script>
+<script src="hero.js"></script>
+<script>
+(function () {
+  var FRAME_ID = 'dot-orchard', last = 0;
+  function send() {
+    var h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight));
+    if (h === last) return;
+    last = h;
+    window.parent.postMessage({ type: 'iframe-height', id: FRAME_ID, height: h }, '*');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+})();
+</script>
+</body>
+</html>
