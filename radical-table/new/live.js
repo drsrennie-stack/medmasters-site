@@ -156,6 +156,27 @@
   var nt=R.getElementById('newtable');
   if(nt&&!R.getElementById('nt_state'))nt=null;
   if(nt)nt.querySelector('button').disabled=false;
+  /* the map: wood where a table is forming, light where someone has asked. The database sends states only, and a number from five people up. */
+  var lit=function(){};
+  if(nt)(function(){
+    var IMG='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/',FORM=['California','Wisconsin'],asked={},shapes={},NS='http://www.w3.org/2000/svg',
+    mk=function(t,x,c){var n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n},sv=function(t,a){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);return n},
+    join=function(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]},
+    choose=function(s){R.getElementById('nt_state').value=s||'';nt.scrollIntoView({block:'center'});nt.querySelector('[name=nt_want]').focus({preventScroll:true})};
+    Promise.all([fetch(IMG+'states.json').then(function(r){if(!r.ok)throw 0;return r.json()}),fetch(DB+'/rest/v1/rpc/table_interest',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(got){
+      var box=mk('section','','wants'),left=mk('div'),right=mk('div'),svg=sv('svg',{viewBox:'0 0 975 610','aria-hidden':'true',focusable:'false'}),h=mk('h2','Where people want a table'),list=mk('p'),go=mk('button','Add my state','btn'),hf=mk('h3'),ha=mk('h3');
+      h.id='wantsh';box.setAttribute('aria-labelledby','wantsh');
+      var df=sv('defs',{}),pt=sv('pattern',{id:'rtwood',patternUnits:'userSpaceOnUse',width:210,height:210});pt.appendChild(sv('image',{href:IMG+'wood.webp',width:210,height:210}));df.appendChild(pt);svg.appendChild(df);
+      Object.keys(got[0]).forEach(function(s){var p=sv('path',{d:got[0][s]}),t=sv('title',{});t.textContent=s;p.appendChild(t);if(FORM.indexOf(s)>=0)p.setAttribute('class','forming');p.addEventListener('click',function(){choose(s)});shapes[s]=p;svg.appendChild(p)});
+      hf.append(mk('i','','w'),'Tables forming now');ha.append(mk('i'),'People have asked');go.type='button';go.onclick=function(){choose('')};
+      left.appendChild(svg);right.append(h,mk('p','When someone sends a request, their state lights up here.'),hf,mk('p','Northern California and Central Wisconsin'),ha,list,go);box.append(left,right);
+      function draw(){var a=Object.keys(asked).sort();list.textContent=a.length?join(a.map(function(s){return s+(asked[s]?' ('+asked[s]+' people)':'')}))+'.':'No other state has asked yet. Yours can be the first.';a.forEach(function(s){if(shapes[s]&&FORM.indexOf(s)<0)shapes[s].setAttribute('class','asked')})}
+      got[1].forEach(function(o){asked[o.state]=o.people});draw();
+      lit=function(s){if(!(s in asked))asked[s]=null;draw();var p=shapes[s];if(p&&FORM.indexOf(s)<0)p.setAttribute('class','asked new')};
+      nt.closest('.newtable').before(box);
+      var sm=nt.querySelector('.small');sm.insertBefore(document.createTextNode('Your state shows on our map. Your name, city and email do not. '),sm.firstChild);
+    }).catch(function(){});
+  })();
   if(nt)nt.addEventListener('submit',function(ev){
     ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('newtablesaid'),b=nt.querySelector('button'),bad='',v={},pick=nt.querySelector('[name=nt_want]:checked');
     if(!pick){bad='Please choose what you would like.';nt.querySelector('[name=nt_want]').focus()}
@@ -164,7 +185,7 @@
       if(!v[q[0]]||q[0]=='email'&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(v.email)){x.setAttribute('aria-invalid','true');if(!bad){bad=q[1];x.focus()}}});
     if(bad){said.textContent=bad;return}
     b.disabled=true;said.textContent='Sending...';v.wants_start=pick.value==='start';v.business=g('nt_business').value.trim();v.web=g('nt_web').value;
-    fetch(DB+'/rest/v1/rpc/send_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({kind:'Start a table',name:v.name,email:v.email,business:v.business,web:v.web,details:(v.wants_start?'Wants to start a table in ':'Wants a table in ')+v.city.replace(/[ ]+/g,' ')+', '+v.state})}).then(function(r){if(!r.ok)throw 0}).then(function(){nt.reset();said.textContent='Thank you, '+v.name+'. '+(v.wants_start?'We will write to you at '+v.email+' about starting a table in '+v.city+', '+v.state+'.':'You are on the list for '+v.city+', '+v.state+'. We will write to you at '+v.email+' when a table is starting near you.');said.focus()}).catch(function(){said.textContent='That did not go through. Your words are still here, so please try again.'}).then(function(){b.disabled=false});
+    fetch(DB+'/rest/v1/rpc/send_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({kind:'Start a table',name:v.name,email:v.email,business:v.business,web:v.web,details:(v.wants_start?'Wants to start a table in ':'Wants a table in ')+v.city.replace(/[ ]+/g,' ')+', '+v.state})}).then(function(r){if(!r.ok)throw 0}).then(function(){nt.reset();lit(v.state);said.textContent='Thank you, '+v.name+'. '+(v.wants_start?'We will write to you at '+v.email+' about starting a table in '+v.city+', '+v.state+'.':'You are on the list for '+v.city+', '+v.state+'. We will write to you at '+v.email+' when a table is starting near you.');said.focus()}).catch(function(){said.textContent='That did not go through. Your words are still here, so please try again.'}).then(function(){b.disabled=false});
   });
 /* the carved scenes on the table cards, for a page copy that doesn't have them yet */
   R.querySelectorAll('.tables p').forEach(function(t){if(t.textContent==='Fairfield, Vacaville and nearby.')t.textContent='Fairfield, Vacaville, Napa and surrounding areas.'});
