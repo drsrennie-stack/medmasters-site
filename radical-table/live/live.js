@@ -2,7 +2,7 @@
    the database itself decides what a visitor may read. If it cannot be reached, the page keeps the copy it was built with. */
 (function(){
   var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative", "dot-orchard-photography"];
-  var R=window.RT_ROOT||document,LIVE='https://www.theradicaltable.com/',mark=R.querySelector('[data-biz]'),one=mark&&mark.dataset.biz,first=R.getElementById('first'),some=R.getElementById('some'),all=R.getElementById('all'),hits=R.getElementById('hits');
+  var R=window.RT_ROOT||document,LIVE='https://www.theradicaltable.com/',mark=R.querySelector('[data-biz]'),one=mark&&mark.dataset.biz,first=R.getElementById('first'),some=R.getElementById('some'),all=R.getElementById('all'),hits=R.getElementById('hits'),seat=R.getElementById('seated');
   var stop=R.getElementById('stop');
   if(stop)stop.addEventListener('submit',function(ev){
     ev.preventDefault();var box=R.getElementById('mail'),said=R.getElementById('stopsaid'),b=stop.querySelector('button'),v=box.value.trim();
@@ -190,7 +190,7 @@
 /* the carved scenes on the table cards, for a page copy that doesn't have them yet */
   R.querySelectorAll('.tables p').forEach(function(t){if(t.textContent==='Fairfield, Vacaville and nearby.')t.textContent='Fairfield, Vacaville, Napa and surrounding areas.'});
   R.querySelectorAll('.tables li').forEach(function(l,k){if(l.querySelector('.art')||k>2)return;var i=document.createElement('img');i.className='art';i.alt='';i.width=960;i.height=400;i.src='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/'+['golden-gate','central-wisconsin','united-states'][k]+'.webp';l.insertBefore(i,l.firstChild)});
-  if(!one&&!first&&!all&&!hits&&!R.getElementById('notyet'))return;
+  if(!one&&!first&&!all&&!hits&&!seat&&!R.getElementById('notyet'))return;
   /* the mission on the main page plays like an ad, one thought at a time. The full words stay in the page for screen readers, and for people who turn motion off. */
   (function(){
     var creed=first&&R.querySelector('.mission .creed'),aim=creed&&creed.parentNode.querySelector('.aim');
@@ -341,6 +341,8 @@
         [''].concat(types).forEach(function(t){var b=el('button',null,t||'All');b.type='button';b.dataset.t=t;b.onclick=function(){pick(t)};btns.push(b);bar.appendChild(b)});
         all.before(bar,told);pick('');
       }}
+    /* the page for one Table: the businesses that belong to it */
+    if(seat){var near=list.filter(function(b){return (b.area+' '+b.places).toLowerCase().indexOf(seat.dataset.area)>=0});if(near.length){var sr=el('ul','shops');near.forEach(function(b){sr.appendChild(shop(b))});seat.textContent='';seat.appendChild(sr)}}
     if(show)banners(turned(list));
     if(hits){
       hits.className='shops';hits.textContent='';list.forEach(function(b){hits.appendChild(shop(b,false,'article'))});
