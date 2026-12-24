@@ -155,7 +155,10 @@
   });
   if(!one&&!first&&!all&&!hits&&!R.getElementById('notyet'))return;
   /* someone who already searched goes straight to the results */
-  var show=R.getElementById('show');if(show&&/[?&](q|near|type)=[^&]/.test(location.search)){show.remove();show=null}
+  var show=R.getElementById('show'),fm=R.getElementById('find');
+  /* Kajabi can serve an older copy of the page for a while: give it the banner space and heading too */
+  if(!show&&fm&&hits){show=document.createElement('section');show.id='show';show.className='show';show.setAttribute('aria-roledescription','carousel');show.setAttribute('aria-label','Businesses at our table');var wr=fm.closest('.wrap');wr.parentNode.insertBefore(show,wr);R.querySelector('h1').textContent="I'm looking for a business"}
+  if(show&&/[?&](q|near|type)=[^&]/.test(location.search)){show.remove();show=null}
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
