@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Connect Facebook to your website</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#202023;font:400 17px/1.6 Montserrat,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:44px 20px 70px}
+h1{margin:0 0 8px;font-size:clamp(30px,6vw,42px);font-weight:300;line-height:1.12}
+p{margin:0 0 14px;color:#55555b}
+ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;position:relative;padding:20px 0 20px 54px;border-top:1px solid #dcdcdf}
+li::before{content:counter(s);position:absolute;left:0;top:14px;font-size:30px;font-weight:300;color:#85602a}
+h2{margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.4}
+li p:last-child{margin:0}b{color:#202023;font-weight:600}
+button,a.b{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border:1.5px solid #202023;border-radius:8px;background:#202023;color:#fff;font:500 16px Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a.b{background:#fff;color:#202023}:focus-visible{outline:3px solid #85602a;outline-offset:3px}
+button:disabled{opacity:.6}#s{margin:10px 0 0;font-weight:500;color:#202023;min-height:1.6em}
+.w{display:block;margin:12px 0 8px;padding:14px 16px;border:1px solid #dcdcdf;border-radius:8px;color:#202023;white-space:pre-line}.r{display:inline-block;margin-left:12px;font-weight:500;color:#202023}ul{margin:0;padding-left:20px;color:#55555b}ul li{counter-increment:none;padding:3px 0;border:0}ul li::before{content:none}textarea{display:block;width:100%;height:130px;margin-top:10px;font:13px monospace}[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lab{margin:18px 0 0;color:#202023;font-weight:600}.w{overflow-wrap:anywhere;margin-top:6px}</style></head><body><main>
+<h1>Connect Facebook to your website</h1>
+<p>People who like your photos can book you or sign up for your prints. It’s free and takes about 10 minutes. Facebook moves its buttons around, so if a name is a little different, pick the closest one.</p>
+<ol><li><h2>Open your business Page</h2><p>Use the Page for your photography, not your personal profile. If you don’t have one yet, making one is free.</p><p><a class="b" href="https://www.facebook.com/pages/create" target="_blank" rel="noopener">Make a Facebook Page<span class="sr"> (opens in a new tab)</span></a></p><p>If you already have a Page, open Facebook, click your picture, choose <b>See all profiles</b>, and pick your Page.</p></li>
+<li><h2>Add a “Book now” button</h2><p>On your Page, look under the cover photo for <b>Add action button</b>. If there’s already a button, click it and choose <b>Edit action button</b>. Pick <b>Book now</b>, choose the option to use a website link, and paste this one:</p><p class="lab">Link for the button</p><p class="w">https://www.theradicaltable.com/dot-orchard-photography#contact</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p style="margin-top:16px">If it doesn’t offer a website link, pick <b>Learn more</b> or <b>Contact us</b> and try the link there.</p></li>
+<li><h2>Add your website to your Page details</h2><p>Click <b>Edit</b> or <b>About</b> on your Page and find <b>Website</b> or <b>Links</b>. Add your site there.</p><p class="lab">Your website</p><p class="w">https://www.theradicaltable.com/dot-orchard-photography</p><button type="button" class="c">Copy</button><span class="r" role="status"></span></li>
+<li><h2>Make one post and pin it</h2><p>Post your favorite nature or farm photo with these words. Then click the <b>three dots</b> on the post and choose <b>Pin to top</b> or <b>Pin to Page</b>, so it’s the first thing people see.</p><p class="lab">Words for the post</p><p class="w">I’m getting prints of my nature and farm photos ready to sell. Sign up here and I’ll email you when they’re posted: https://www.theradicaltable.com/dot-orchard-photography#prints</p><button type="button" class="c">Copy</button><span class="r" role="status"></span></li>
+<li><h2>Add a line to your other posts</h2><p>Facebook lets some Pages share only two posts with links each month. So keep links for the posts that matter most, and use these lines on the rest. They don’t need a link.</p><p class="lab">For nature and farm photos</p><p class="w">Prints are coming soon. The sign-up is in the post at the top of my Page.</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p class="lab">For people, seniors, families and pets</p><p class="w">Want photos like these? Tap the button at the top of my Page to get in touch.</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p style="margin-top:16px">Photos of people and pets are never for sale, so use the second line for those.</p></li>
+<li><h2>Send your Page’s address to Sharilyn</h2><p>It goes at the bottom of your website, so visitors can find you on Facebook too.</p></li>
+</ol></main>
+<script>document.querySelectorAll('.c').forEach(b=>{const w=b.previousElementSibling,r=b.nextElementSibling;b.setAttribute('aria-label','Copy: '+w.textContent);b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(w.textContent);ok=true}catch{const s=getSelection();s.selectAllChildren(w);try{ok=document.execCommand('copy')}catch{}}r.textContent=ok?'Copied':'The words are selected. Copy them from there.'}})</script></body></html>
