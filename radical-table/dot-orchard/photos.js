@@ -11,6 +11,7 @@ const CHAPTERS = [
 const SHOW_EMPTY = false;
 const PHOTOS = [
   { file: "woman-in-sunflowers", w: 1200, h: 799, in: "people", alt: "Smiling woman holding up an empty picture frame in a field of sunflowers" },
+  { file: "toddler-pointing", w: 1200, h: 800, in: "people", alt: "Smiling toddler with curly hair pointing at the camera in golden woods" },
   { file: "boy-with-horses", w: 1200, h: 800, in: "people", alt: "Laughing boy leaning on a fence with two horses behind him" },
   { file: "graduate-in-cap", w: 799, h: 1200, in: "seniors", focus: "62% 32%", alt: "Smiling graduate in a maroon cap and gown beside a painted wall" },
   { file: "graduate-in-scrubs", w: 799, h: 1200, in: "seniors", alt: "Nursing graduate in navy scrubs sitting on a metal staircase" },
@@ -27,4 +28,7 @@ const PHOTOS = [
   { file: "blue-jay-in-autumn", w: 1200, h: 800, in: "nature", alt: "Blue jay on a branch with orange and yellow leaves behind it" },
   { file: "owl-in-grass", w: 1200, h: 801, in: "nature", alt: "Owl with bright yellow eyes sitting in tall dry grass" },
   { file: "sunflower-opening", w: 1200, h: 799, in: "nature", alt: "Sunflower just starting to open in a field of blooms" },
+  { file: "two-women-in-woods", w: 1035, h: 1200, in: "weddings", alt: "Two smiling women holding hands in the autumn woods" },
+  { file: "woman-with-flowers", w: 1200, h: 799, in: "people", alt: "Smiling woman in a black shirt behind an arrangement of dried and silk flowers" },
+  { file: "boy-leaning-on-rail", w: 800, h: 1200, in: "people", alt: "Black and white portrait of a young boy resting his head on his hand" },
 ];
