@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Connect Instagram to your website</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#202023;font:400 17px/1.6 Montserrat,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:44px 20px 70px}
+h1{margin:0 0 8px;font-size:clamp(30px,6vw,42px);font-weight:300;line-height:1.12}
+p{margin:0 0 14px;color:#55555b}
+ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;position:relative;padding:20px 0 20px 54px;border-top:1px solid #dcdcdf}
+li::before{content:counter(s);position:absolute;left:0;top:14px;font-size:30px;font-weight:300;color:#85602a}
+h2{margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.4}
+li p:last-child{margin:0}b{color:#202023;font-weight:600}
+button,a.b{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border:1.5px solid #202023;border-radius:8px;background:#202023;color:#fff;font:500 16px Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a.b{background:#fff;color:#202023}:focus-visible{outline:3px solid #85602a;outline-offset:3px}
+button:disabled{opacity:.6}#s{margin:10px 0 0;font-weight:500;color:#202023;min-height:1.6em}
+.w{display:block;margin:12px 0 8px;padding:14px 16px;border:1px solid #dcdcdf;border-radius:8px;color:#202023;white-space:pre-line}.r{display:inline-block;margin-left:12px;font-weight:500;color:#202023}ul{margin:0;padding-left:20px;color:#55555b}ul li{counter-increment:none;padding:3px 0;border:0}ul li::before{content:none}textarea{display:block;width:100%;height:130px;margin-top:10px;font:13px monospace}[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lab{margin:18px 0 0;color:#202023;font-weight:600}.w{overflow-wrap:anywhere;margin-top:6px}</style></head><body><main>
+<h1>Connect Instagram to your website</h1>
+<p>People who like your photos can book you or find your prints. It’s free and takes about 10 minutes. It’s easiest if you open this page on your phone.</p>
+<ol><li><h2>Add two links to your profile</h2><p>Open Instagram and go to your profile. Tap <b>Edit profile</b>, then <b>Links</b>, then <b>Add external link</b>. Do this once for each link.</p><p class="lab">First link</p><p class="w">https://www.theradicaltable.com/dot-orchard-photography#contact</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p class="lab">Title for the first link</p><p class="w">Book a session</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p class="lab">Second link</p><p class="w">https://www.theradicaltable.com/dot-orchard-photography#prints</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p class="lab">Title for the second link</p><p class="w">Prints</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p style="margin-top:16px">The prints link opens a “coming soon” page for now. People can sign up there to get an email when your prints are ready.</p></li>
+<li><h2>Add a line to your posts</h2><p>Links inside a caption can’t be tapped, so point people to your profile. Open a post, tap the <b>three dots</b>, then <b>Edit</b>, and paste a line at the end. Start with your favorite nature and farm photos.</p><p class="lab">For nature and farm photos</p><p class="w">Prints are coming soon. Tap the link in my bio to get an email when they’re ready.</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p class="lab">For people, seniors, families and pets</p><p class="w">Want photos like these? The link in my bio takes you to my website, where you can get in touch.</p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p style="margin-top:16px">Photos of people and pets are never for sale, so use the second line for those.</p></li>
+<li><h2>Put a link in a story</h2><ul><li>Open one of your posts and tap the <b>paper airplane</b>, then <b>Add to story</b>.</li><li>Tap the <b>sticker</b> button at the top, then <b>Link</b>.</li><li>Paste one of the links from step 1, and type “Prints” or “Book a session” as the sticker text.</li><li>Share it to your story.</li></ul></li>
+<li><h2>Keep it on your profile</h2><p>Stories disappear after a day, but highlights stay. Open your story, tap <b>Highlight</b>, and name it <b>Prints</b> or <b>Book me</b>. The link keeps working there.</p></li>
+<li><h2>Send your Instagram address to Sharilyn</h2><p>It goes at the bottom of your website, so visitors can find you on Instagram too.</p></li>
+</ol></main>
+<script>document.querySelectorAll('.c').forEach(b=>{const w=b.previousElementSibling,r=b.nextElementSibling;b.setAttribute('aria-label','Copy: '+w.textContent);b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(w.textContent);ok=true}catch{const s=getSelection();s.selectAllChildren(w);try{ok=document.execCommand('copy')}catch{}}r.textContent=ok?'Copied':'The words are selected. Copy them from there.'}})</script></body></html>
