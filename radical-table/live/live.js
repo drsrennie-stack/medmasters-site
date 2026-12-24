@@ -153,6 +153,72 @@
       return fetch('/forms/2149821385/form_submissions',{method:'POST',credentials:'same-origin',body:d})
     }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. One more step: look in your email for a message from The Radical Table and confirm that it was you. The notes start after that. If you do not see it, check your spam folder.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
   });
+  var fl=R.getElementById('freeform');
+  // The button stays off until this code is here, so nothing typed can end up in the web address
+  if(fl)fl.querySelector('button').disabled=false;
+  if(fl)fl.addEventListener('submit',function(ev){
+    ev.preventDefault();var g=function(i){return R.getElementById('fl_'+i)},said=R.getElementById('freesaid'),b=fl.querySelector('button'),v={},bad='',mail=/^[^@ ]+@[^@ ]+[.][^@ ]+$/;
+    [['business','Please type your business name.'],['type','Please choose the kind of business.'],['what','Please tell us what services you offer.'],['city','Please type your town.'],['state','Please choose your state.'],['public','Please type a business phone or email that customers can use.'],['web',''],['name','Please type your name.'],['email','Please type your whole email address, such as name@example.com.']].forEach(function(q){
+      var x=g(q[0]);v[q[0]]=x.value.trim();x.removeAttribute('aria-invalid');
+      var wrong=q[0]==='web'?v.web&&!/^(https?:[/][/])?[^ "<>@]+[.][^ "<>@]+$/i.test(v.web):!v[q[0]]||q[0]==='email'&&!mail.test(v.email)||q[0]==='public'&&!mail.test(v.public)&&v.public.replace(/[^0-9]/g,'').length<10;
+      if(wrong){x.setAttribute('aria-invalid','true');if(!bad){bad=q[1]||'Please check the website address, or leave it empty.';x.focus()}}});
+    if(!bad&&!g('ok').checked){bad='Please check the box that says this is your business and you agree to the policies.';g('ok').focus()}
+    if(bad){said.textContent=bad;return}
+    var notes=g('notes').checked;b.disabled=true;said.textContent='Sending...';
+    fetch(DB+'/rest/v1/rpc/add_listing',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({business:v.business,type:v.type,services:v.what,city:v.city,state:v.state,contact:v.public,website:v.web,owner_name:v.name,owner_email:v.email,agreed:true,wants_notes:notes,web:g('hp').value})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(put){
+      // Kajabi hands each visitor its own copy of the form; we fill in that copy and send it. If it fails, the listing is still saved.
+      var kajabi=function(id){return fetch('/forms/'+id+'/embed.js',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+        var k=/name=[\\]*["']authenticity_token[\\]*["'][^>]*?value=[\\]*["']([^"'\\]+)/.exec(t)||/value=[\\]*["']([^"'\\]+)[\\]*["'][^>]*?name=[\\]*["']authenticity_token/.exec(t),d=new URLSearchParams();
+        if(k){var x=document.createElement('textarea');x.innerHTML=k[1];d.set('authenticity_token',x.value)}
+        d.set('form_submission[name]',v.name);d.set('form_submission[email]',v.email);
+        return fetch('/forms/'+id+'/form_submissions',{method:'POST',credentials:'same-origin',body:d})}).then(function(r){return r.ok},function(){return false})};
+      return (put==='published'?kajabi('2149822245'):Promise.resolve(false)).then(function(mail){return (notes?kajabi('2149822242'):Promise.resolve(false)).then(function(ok){return '/listed?up='+(put==='published'?mail?2:1:0)+(ok?'&notes=1':'')})})
+    }).then(function(to){window.top.location.href=to}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
+  });
+  var lp=R.getElementById('listedp'),up=/[?&]up=([12])/.exec(location.search);
+  if(lp&&up){R.getElementById('listedh').textContent='Your business is on our website.';lp.textContent='Thank you. You can see your card in the business listings now, under the kind of business you picked.'+(up[1]==='2'?' We sent you an email that tells you how to change it or take it down.':'')}
+  var ln=R.getElementById('listednotes');if(ln&&/[?&]notes=1/.test(location.search))ln.hidden=false;
+  /* the listings page: members and free listings together, in A to Z order */
+  var lc=R.getElementById('lcards');
+  if(lc)(function(){
+    var mine=lc.querySelector('.mine'),kinds=R.getElementById('lkinds'),said=R.getElementById('lsaid'),q=R.getElementById('lq'),near=R.getElementById('lt'),kind='',rows=[],
+    mk=function(t,x,c){var n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n},
+    to=function(u,t,who,out){var n=mk('a',t);n.href=u;if(out){n.target='_blank';n.rel='noopener nofollow ugc'}else if(u.charAt(0)==='/')n.target='_top';var s=mk('span',': '+who+(out?' (opens in a new tab)':''),'sr');n.append(s);return n},
+    get=function(u,o){return fetch(DB+'/rest/v1/'+u,o||{headers:{apikey:KEY}}).then(function(r){if(!r.ok)throw 0;return r.json()})};
+    function run(){
+      var a=q.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),z=near.value.trim().toLowerCase(),n=0;
+      rows.forEach(function(o){var w=o.words,ok=(!kind||o.type===kind)&&a.every(function(x){return w.indexOf(x.length>3?x.replace(/s$/,''):x)>=0})&&(!z||o.online||o.town.toLowerCase().indexOf(z)>=0);o.li.hidden=!ok;if(ok)n++});
+      [].forEach.call(lc.querySelectorAll('section'),function(g){g.hidden=!g.querySelector('li:not([hidden])')});
+      said.textContent=n?n+(n===1?' business':' businesses'):'We do not have that business yet. Try another word, or leave the town empty.';
+    }
+    /* thumbs: a random number kept in this browser lets one person give one and take it back */
+    var mineUp={},me='';
+    try{me=localStorage.getItem('rt-thumb')||'';mineUp=JSON.parse(localStorage.getItem('rt-thumbs')||'{}')}catch(e){}
+    function thumb(o){
+      var b=mk('button','','up'),t=mk('span');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5v10H3.5v-10zM7 10.5l4.2-7.6c1.6 0 2.6 1.2 2.4 2.8l-.6 3.8h5.6c1.3 0 2.2 1.2 1.9 2.4l-1.7 6.9c-.2 1-1.1 1.7-2.1 1.7H7"/></svg>';b.append(t);
+      function show(){var on=!!mineUp[o.id];t.textContent=o.n||'';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label','Thumbs up for '+o.name+(o.n?', '+o.n+' so far':''))}
+      b.onclick=function(){
+        var on=!mineUp[o.id];b.disabled=true;
+        if(!me){me=crypto.randomUUID();try{localStorage.setItem('rt-thumb',me)}catch(e){}}
+        get('rpc/give_thumb',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({which:o.id,visitor:me,up:on})}).then(function(n){o.n=n;if(on)mineUp[o.id]=1;else delete mineUp[o.id];try{localStorage.setItem('rt-thumbs',JSON.stringify(mineUp))}catch(e){}said.textContent=on?'Your thumbs up for '+o.name+' was added.':'Your thumbs up for '+o.name+' was taken back.'},function(){said.textContent='The thumbs up did not go through. Please try again.'}).then(function(){b.disabled=false;show();b.focus()})};
+      show();return b;
+    }
+    var post={method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'};
+    Promise.all([get('businesses?select=slug,name,type,area,places,search_words,works_online,summary,logo_url,card_photo_url,card_photo_alt,card_color,business_contacts(kind,value,url),business_services(title,position)&status=eq.published'),get('rpc/listings_public',post),get('rpc/thumbs_public',post).catch(function(){return[]})]).then(function(got){
+      rows=got[0].map(function(b){return{id:b.slug,name:b.name,type:b.type,sv:b.business_services.sort(function(x,y){return x.position-y.position}).map(function(s){return s.title}).join(', '),town:b.area,mem:b,more:b.places+' '+b.search_words,online:b.works_online,links:b.business_contacts.filter(function(c){return /^(Phone|Email|Website)$/.test(c.kind)&&c.url&&c.url.indexOf('/'+b.slug)<0}).map(function(c){return[c.url,c.kind==='Phone'?c.value:c.kind,c.kind==='Website']}).concat([['/'+b.slug,'See their page',false]])}})
+      .concat(got[1].map(function(o){var m=o.contact.indexOf('@')>0,d=o.contact.replace(/[^0-9]/g,'');return{id:'f'+o.id,name:o.business,type:o.type,sv:o.services,town:o.city+', '+o.state,more:'',links:[m?['mailto:'+o.contact,'Email',false]:['tel:'+(d.length===10?'+1':'+')+d,o.contact,false]].concat(/^https?:[/][/]/.test(o.website)?[[o.website,'Website',true]]:[])}}))
+      .sort(function(x,y){return x.name.toLowerCase()<y.name.toLowerCase()?-1:1});
+      var names=rows.map(function(o){return o.type}).filter(function(t,i,a){return a.indexOf(t)===i}).sort(function(x,y){return x==='Something else'?1:y==='Something else'?-1:x<y?-1:1});
+      [].slice.call(lc.children).forEach(function(n){if(n!==mine)n.remove()});
+      names.forEach(function(k){
+        var g=mk('section','','grp'),ul=mk('ul');g.append(mk('h2',k),ul);lc.insertBefore(g,mine);
+        rows.forEach(function(o){if(o.type!==k)return;var li=mk('li'),ls=mk('p','','ln');o.words=[o.name,o.type,o.sv,o.more].join(' ').toLowerCase();o.town=o.town||'';got[2].forEach(function(t){if(t.which===o.id)o.n=t.n});o.links.forEach(function(x){ls.append(to(x[0],x[1],o.name,x[2]))});if(o.mem){li.className='mem';[[o.mem.card_photo_url,o.mem.card_photo_alt,'shot'],[o.mem.logo_url,'','lg']].forEach(function(x){if(!x[0])return;var i=mk('img','',x[2]);i.src=x[0];i.alt=x[1]||'';i.loading='lazy';if(x[2]==='lg'){var w=mk('span','','lgw');w.style.background=/^#[0-9a-f]{6}$/i.test(o.mem.card_color)?o.mem.card_color:'#1a1817';w.append(i);i=w}li.append(i)})}
+        li.append(mk('h3',o.name),mk('p',o.mem?o.mem.summary:o.sv),mk('p',o.town+(o.mem?'. Member of The Radical Table.':''),'soft'),ls,thumb(o));o.li=li;ul.append(li)})});
+      ['All'].concat(names).forEach(function(t){var b=mk('button',t);b.type='button';b.setAttribute('aria-pressed',String(t==='All'));b.onclick=function(){kind=t==='All'?'':t;[].forEach.call(kinds.children,function(x){x.setAttribute('aria-pressed',String(x===b))});run()};kinds.append(b)});
+      kinds.hidden=false;run();
+    }).catch(function(){});
+    R.getElementById('lform').addEventListener('submit',function(ev){ev.preventDefault();run()});
+  })();
   var nt=R.getElementById('newtable');
   if(nt&&!R.getElementById('nt_state'))nt=null;
   if(nt)nt.querySelector('button').disabled=false;

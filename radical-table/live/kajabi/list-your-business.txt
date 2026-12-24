@@ -1,0 +1,3 @@
+<script>document.documentElement.className+=" rt-wait";setTimeout(function(){document.documentElement.classList.remove("rt-wait")},3000)</script><style>.rt-wait #rt{visibility:hidden}</style>
+<div id="rt" data-class="white" style="min-height:100vh"><main id="main"><h1>List your business for free</h1><p>Customers near you can find your name, what you do and how to reach you. You don't need a payment card, and it never turns into a bill.</p></main></div>
+<script src="https://drsrennie-stack.github.io/medmasters-site/radical-table/live/list-your-business.js"></script>

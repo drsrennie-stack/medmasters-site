@@ -91,6 +91,8 @@ html{scroll-padding-bottom:140px}
 <ul class="list" id="rows"></ul>
 <div id="areas" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Table requests by area</h2>
 <p class="soft">People who asked for a table on the Communities page. The area with the most people is first, and each person counts once.</p><p id="areanote" role="status"></p><ul class="list" id="arearows"></ul></div>
+<div id="frees" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Free listings</h2>
+<p class="soft">Sent from the List your business for free page. Most go on the website by themselves. The ones marked "Waiting for you" stay off until you say yes.</p><p id="freenote" role="status"></p><ul class="list" id="freerows"></ul></div>
 <div id="asks" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Requests from members</h2>
 <p class="soft">Changes, upgrades and questions sent from the Request a change page. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
 <div id="infos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Information for new pages</h2>
@@ -188,7 +190,7 @@ html{scroll-padding-bottom:140px}
   }
 
   /* ---- things to check: see flags.js. "It's fine" hides a flag in this browser until the words change ---- */
-  var found={},sections={rows:'Business',askrows:'Request',inforows:'New page',hellorows:'New member'};
+  var found={},sections={rows:'Business',freerows:'Free listing',askrows:'Request',inforows:'New page',hellorows:'New member'};
   function mark(text){for(var h=5381,i=0;i<text.length;i++)h=(h*33^text.charCodeAt(i))>>>0;return h.toString(36)}
   function okayed(){try{return JSON.parse(localStorage.getItem('radical-table-fine')||'[]')}catch(e){return []}}
   function flagStart(sec){Object.keys(found).forEach(function(k){if(k.indexOf(sec+':')===0)delete found[k]});flagList()}
@@ -235,7 +237,7 @@ html{scroll-padding-bottom:140px}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
       flag(li,'rows',b.id,b.name,allWords([b.name,b.type,b.person,b.summary,b.about,b.search_words,b.banner_line,b.action_label,b.business_services.map(function(x){return [x.title,x.description]}),b.listings.map(function(x){return [x.title,x.description]})]));
     });
-    showAsks();showInfos();showHellos();showPhotos();showStops();
+    showAsks();showFrees();showInfos();showHellos();showPhotos();showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
   }
 
@@ -282,6 +284,27 @@ html{scroll-padding-bottom:140px}
       li.append(d,acts);ul.append(li);flag(li,'askrows',o.id,'number '+o.id+' from '+o.name,allWords([o.name,o.business,o.details]));
     });
     note('asknote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' open request.':' open requests.'):'Nothing is waiting.'));
+  }
+
+  /* ---- free listings: a small public card with contact details ---- */
+  async function showFrees(said){
+    var r=await db.rpc('desk_free_listings');
+    if(r.error){$('frees').hidden=false;return note('freenote',plain(r.error),true)}
+    var ul=$('freerows'),rows=r.data||[],fresh=rows.filter(function(o){return o.status==='new'}).length;ul.textContent='';flagStart('freerows');$('frees').hidden=!rows.length&&!said;
+    rows.forEach(function(o){
+      var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),s=document.createElement('span'),acts=document.createElement('div'),m=document.createElement('a'),live=o.status==='published';
+      e.textContent=o.business;s.className='state '+(live?'published':'draft');s.textContent=live?'On the website':'Waiting for you';d.append(e);
+      [['Kind',o.type],['Services',o.services],['Town',o.city+', '+o.state],['Customers see',[o.contact,o.website].filter(Boolean).join(', ')],['Sent by',o.owner_name+', '+o.owner_email+' (private)'],['Notes by email',o.wants_notes?'Yes, they asked for them':'No. Write to them only about this listing']].forEach(function(q){var p=document.createElement('p');p.className='soft';p.style.overflowWrap='anywhere';p.textContent=q[0]+': '+q[1];d.append(p)});
+      if(o.held_for){var h=document.createElement('p');h.style.fontWeight='600';h.textContent=(live?'You said yes to this one. It was held for: ':'Why it is waiting: ')+o.held_for+'.'+(/already in the listings/.test(o.held_for)&&!live?' If this is the owner changing their card, putting it up takes the old one down.':'');d.append(h)}
+      d.append(s);acts.className='row';
+      function set(t,to,msg,twice){var b=document.createElement('button'),sure=!twice;b.type='button';b.className='btn alt';b.textContent=t;b.setAttribute('aria-label',t+': '+o.business);b.onclick=async function(){if(!sure){sure=true;b.textContent='Press again to confirm';b.setAttribute('aria-label','Press again to confirm: '+t+', '+o.business);return}b.disabled=true;var x=await db.rpc('desk_listing_set',{which:o.id,to_status:to});if(x.error){b.disabled=false;return note('freenote',plain(x.error),true)}await showFrees(o.business+msg);$('frees').querySelector('h2').focus()};acts.append(b)}
+      if(!live)set('Put it on the website','published',' is on the website. Write and tell them.');
+      m.className='btn alt';m.textContent=live?'Tell them it\u2019s up':'Write to them';m.setAttribute('aria-label',m.textContent+': '+o.business);
+      m.href='mailto:'+encodeURIComponent(o.owner_email)+'?subject='+encodeURIComponent(live?'Your free listing is on the website':'Your free listing at The Radical Table')+(live?'&body='+encodeURIComponent('Hi '+o.owner_name.split(' ')[0]+',\n\nYour free listing for '+o.business+' is on our website now: https://www.theradicaltable.com/business-listings\n\nIf anything needs to change, reply and tell me.\n\nSharilyn\nThe Radical Table'):'');acts.append(m);
+      set('Take it off the list','removed',' is off the list.',true);
+      li.append(d,acts);ul.append(li);flag(li,'freerows',o.id,o.business,allWords([o.business,o.services,o.contact,o.website]));
+    });
+    note('freenote',(said?said+' ':'')+(rows.length?fresh+' waiting for you, '+(rows.length-fresh)+' on the website.':'No free listings yet.'));
   }
 
   /* ---- what members send for their pages ---- */
