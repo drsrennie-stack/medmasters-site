@@ -15,6 +15,7 @@
   <nav aria-label="Main">
     <a href="#home" aria-current="page">Home</a>
     <a href="#portfolio">Portfolio</a>
+    <a href="#prints">Prints</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -73,14 +74,22 @@
   <img id="big" alt="">
   <div class="bar"><span></span><div><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></div>
 </dialog>
+<main id="v-prints" tabindex="-1" hidden>
+  <div class="intro dark"><h1>Prints coming soon</h1></div>
+  <section class="soon">
+    <p>I’m getting my nature and farm photos ready to sell as prints. If you’d like one, email me and I’ll let you know when they’re ready.</p>
+    <a class="tell" href="mailto:dorothymorchard@gmail.com?subject=Tell%20me%20when%20prints%20are%20ready">Email me about prints</a>
+    <ul><li><img src="images/red-fox-resting-small.jpg" width="900" height="600" alt="Young red fox lying on pine needles and looking to the side" loading="lazy"></li><li><img src="images/hummingbird-on-canna-small.jpg" width="900" height="601" alt="Green hummingbird with its beak open in front of a bright red flower" loading="lazy"></li><li><img src="images/buck-in-autumn-light-small.jpg" width="900" height="600" alt="White-tailed buck with tall antlers looking at the camera in warm autumn light" loading="lazy"></li><li><img src="images/owl-in-grass-small.jpg" width="900" height="601" alt="Owl with bright yellow eyes sitting in tall dry grass" loading="lazy"></li><li><img src="images/blue-jay-in-autumn-small.jpg" width="900" height="600" alt="Blue jay on a branch with orange and yellow leaves behind it" loading="lazy"></li><li><img src="images/white-horse-in-pasture-small.jpg" width="900" height="600" alt="White horse standing in a golden pasture with rows of fences behind it" loading="lazy"></li></ul>
+  </section>
+</main>
 <footer><span>© 2026 Dot Orchard Photography</span><p class="credits"><a href="https://www.theradicaltable.com/" target="_blank" rel="noopener">Member of The Radical Table<span class="sr"> (opens in a new tab)</span></a><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_blank" rel="noopener">Designed by MedMasters Launch Studio<span class="sr"> (opens in a new tab)</span></a></p></footer>
 <script src="photos.js"></script>
 <script src="gallery.js"></script>
 <script>
 {
-  const views = { home: document.getElementById("v-home"), portfolio: document.getElementById("v-portfolio") };
+  const views = { home: document.getElementById("v-home"), portfolio: document.getElementById("v-portfolio"), prints: document.getElementById("v-prints") };
   const go = () => {
-    const h = location.hash.slice(1), spot = h && document.getElementById(h), v = h === "portfolio" || CHAPTERS.some(c => c.id === h) ? "portfolio" : "home";
+    const h = location.hash.slice(1), spot = h && document.getElementById(h), v = h === "portfolio" || CHAPTERS.some(c => c.id === h) ? "portfolio" : h === "prints" ? h : "home";
     for (const k in views) views[k].hidden = k !== v;
     document.body.classList.toggle("home", v === "home");
     for (const a of document.querySelectorAll("header nav a")) a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");

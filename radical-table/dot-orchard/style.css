@@ -372,3 +372,13 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:0 var(--gut)}
 #more:focus{outline:none}
 #moreB{min-height:44px;margin-top:14px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 #moreB:hover{background:var(--ink);color:#fff}
+.soon{padding:0 var(--gut) clamp(32px,4vw,56px)}
+.soon p{max-width:38em;color:var(--soft)}
+.soon .tell{display:inline-flex;align-items:center;min-height:48px;margin:20px 0 clamp(28px,3vw,44px);padding:0 24px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none}
+.soon .tell:hover{background:#000}
+.soon ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin:0;padding:0;list-style:none}
+.soon li img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;box-shadow:0 6px 12px -2px #0000001f,0 22px 34px -10px #00000047}
+@media(max-width:700px){.soon ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Room for four menu items on phones */
+@media(max-width:600px){.site header nav{gap:10px}.site header nav a{letter-spacing:.03em}}
+@media(max-width:350px){.logo img{width:36px}.site header{padding-inline:14px;gap:0 8px}.site header nav{gap:9px}.site header nav a{font-size:11.5px;letter-spacing:0}}
