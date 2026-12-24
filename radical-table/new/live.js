@@ -153,6 +153,8 @@
       return fetch('/forms/2149821385/form_submissions',{method:'POST',credentials:'same-origin',body:d})
     }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. One more step: look in your email for a message from The Radical Table and confirm that it was you. The notes start after that. If you do not see it, check your spam folder.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
   });
+/* the carved scenes on the table cards, for a page copy that doesn't have them yet */
+  R.querySelectorAll('.tables li').forEach(function(l,k){if(l.querySelector('.art')||k>2)return;var i=document.createElement('img');i.className='art';i.alt='';i.width=960;i.height=400;i.src='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/'+['northern-california','central-wisconsin','national'][k]+'.webp';l.insertBefore(i,l.firstChild)});
   if(!one&&!first&&!all&&!hits&&!R.getElementById('notyet'))return;
   /* the mission on the main page plays like an ad, one thought at a time. The full words stay in the page for screen readers, and for people who turn motion off. */
   (function(){
@@ -170,8 +172,6 @@
     creed.parentNode.insertBefore(box,creed);creed.parentNode.insertBefore(stop,creed);creed.classList.add('after');go(0);
     new IntersectionObserver(function(e){seen=e[0].isIntersecting;wait()},{threshold:.3}).observe(box);
   })();
-  /* the carved scenes on the table cards, for a page copy that doesn't have them yet */
-  R.querySelectorAll('.tables li').forEach(function(l,k){if(l.querySelector('.art')||k>2)return;var i=document.createElement('img');i.className='art';i.alt='';i.width=960;i.height=400;i.src='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/'+['northern-california','central-wisconsin','national'][k]+'.webp';l.insertBefore(i,l.firstChild)});
   /* someone who already searched goes straight to the results */
   var show=R.getElementById('show'),fm=R.getElementById('find');
   /* Kajabi can serve an older copy of the page for a while: give it the banner space and heading too */
