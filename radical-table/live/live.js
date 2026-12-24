@@ -170,6 +170,8 @@
     creed.parentNode.insertBefore(box,creed);creed.parentNode.insertBefore(stop,creed);creed.classList.add('after');go(0);
     new IntersectionObserver(function(e){seen=e[0].isIntersecting;wait()},{threshold:.3}).observe(box);
   })();
+  /* the carved scenes on the table cards, for a page copy that doesn't have them yet */
+  R.querySelectorAll('.tables li').forEach(function(l,k){if(l.querySelector('.art')||k>2)return;var i=document.createElement('img');i.className='art';i.alt='';i.width=960;i.height=400;i.src='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/'+['northern-california','central-wisconsin','national'][k]+'.webp';l.insertBefore(i,l.firstChild)});
   /* someone who already searched goes straight to the results */
   var show=R.getElementById('show'),fm=R.getElementById('find');
   /* Kajabi can serve an older copy of the page for a while: give it the banner space and heading too */
