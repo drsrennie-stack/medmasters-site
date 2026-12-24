@@ -92,7 +92,7 @@ html{scroll-padding-bottom:140px}
 <div id="areas" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Table requests by area</h2>
 <p class="soft">People who asked for a table on the Communities page. The area with the most people is first, and each person counts once.</p><p id="areanote" role="status"></p><ul class="list" id="arearows"></ul></div>
 <div id="frees" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Free listings</h2>
-<p class="soft">Sent from the List your business for free page. Most go on the website by themselves. The ones marked "Waiting for you" stay off until you say yes.</p><p id="freenote" role="status"></p><ul class="list" id="freerows"></ul></div>
+<p class="soft">Sent from the List your business for free page. Most go on the website by themselves. The ones marked "Waiting for you" stay off until you say yes.</p><p id="freenote" role="status"></p><p id="freestates" class="soft" hidden></p><ul class="list" id="freerows"></ul></div>
 <div id="asks" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Requests from members</h2>
 <p class="soft">Changes, upgrades and questions sent from the Request a change page. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
 <div id="infos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Information for new pages</h2>
@@ -304,6 +304,8 @@ html{scroll-padding-bottom:140px}
       set('Take it off the list','removed',' is off the list.',true);
       li.append(d,acts);ul.append(li);flag(li,'freerows',o.id,o.business,allWords([o.business,o.services,o.contact,o.website]));
     });
+    var st={},fs=$('freestates');rows.forEach(function(o){st[o.state]=(st[o.state]||0)+1});
+    fs.hidden=!rows.length;fs.textContent='By state: '+Object.keys(st).sort(function(a,b){return st[b]-st[a]||a.localeCompare(b)}).map(function(k){return k+' '+st[k]}).join(', ')+'.';
     note('freenote',(said?said+' ':'')+(rows.length?fresh+' waiting for you, '+(rows.length-fresh)+' on the website.':'No free listings yet.'));
   }
 
