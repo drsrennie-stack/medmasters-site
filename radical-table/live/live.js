@@ -257,7 +257,12 @@
       jp.parentNode.insertBefore(add(el('section','newest'),nc),jp.nextSibling);
     }
     var offers=[];list.forEach(function(b){b.listings.sort(byPlace).forEach(function(o){offers.push(offer(b,o))})});
-    if(first&&list.length){
+    if(first&&!some&&list.length){
+      /* the main page: the same picture cards as the marketplace, three at a time */
+      var row=el('ul','shops');(list.length>3?turn(list,1):list.slice().reverse()).forEach(function(b){var c=shop(b);if(b===fresh)c.querySelector('h3').after(el('p','joined','Just joined'));row.appendChild(c)});
+      first.className='';first.textContent='';first.appendChild(row);
+    }
+    if(first&&some&&list.length){
       var spots=[].slice.call(first.querySelectorAll('.open'));first.textContent='';
       (list.length>3?turn(list,list.length>5?1:0):list.slice().reverse()).forEach(function(b){first.appendChild(card(b))});
       if(fresh){var fc=first.querySelector('[data-id="'+fresh.slug+'"]');if(fc)fc.querySelector('h3').after(el('p','joined','Just joined'))}
@@ -269,7 +274,15 @@
         some.textContent='';show3.forEach(function(o){some.appendChild(o)});
       }
     }
-    if(all){all.className='shops';all.textContent='';list.forEach(function(b){all.appendChild(shop(b))})}
+    if(all){all.className='shops';all.textContent='';list.forEach(function(b){all.appendChild(shop(b))});
+      /* a button for each type that has a business */
+      var types=[];list.forEach(function(b){if(types.indexOf(b.type)<0)types.push(b.type)});types.sort();
+      if(types.length>1&&!R.querySelector('.sorts')){
+        var bar=el('div','sorts'),told=el('p','small soft'),btns=[];bar.setAttribute('role','group');bar.setAttribute('aria-label','Show one type of business');told.setAttribute('role','status');
+        var pick=function(t){var n=0;list.forEach(function(b,k){var on=!t||b.type===t;all.children[k].hidden=!on;if(on)n++});btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});told.textContent=n+(n===1?' business':' businesses')};
+        [''].concat(types).forEach(function(t){var b=el('button',null,t||'All');b.type='button';b.dataset.t=t;b.onclick=function(){pick(t)};btns.push(b);bar.appendChild(b)});
+        all.before(bar,told);pick('');
+      }}
     if(show)banners(turned(list));
     if(hits){
       hits.textContent='';list.forEach(function(b){hits.appendChild(card(b))});
