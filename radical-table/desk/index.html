@@ -64,6 +64,8 @@ html{scroll-padding-bottom:140px}
 .tally{font-size:1.5rem;font-weight:500;margin:0}
 .list details{flex:1 1 100%}.list summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
 .people{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #DAD8D6}.people li{padding:14px 0}.people li:first-child{border-top:0}.people p{margin:.15em 0;overflow-wrap:anywhere}
+#flags{background:#1A1817;color:#F7F2EA;border-radius:12px;padding:22px 24px 16px;margin:0 0 26px}#flags h2{margin:0 0 6px;font-size:1.3rem}#flags p{margin:0 0 6px;max-width:44em}#flags ul{list-style:none;margin:0;padding:0}#flags li{border-top:1px solid #4A4542}#flags a{color:#fff;display:flex;align-items:center;min-height:46px;overflow-wrap:anywhere}#flags :focus-visible{outline-color:#fff}
+.flag{flex:1 1 100%;order:-1;border:2px solid #1C1816;border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.flag p{margin:0;overflow-wrap:anywhere;flex:1 1 260px}.flag.lic{border:1px solid #77736F}
 </style>
 </head>
 <body>
@@ -84,6 +86,7 @@ html{scroll-padding-bottom:140px}
 
 <section id="list" hidden>
 <div class="row head"><h1 tabindex="-1">Businesses</h1><button class="btn" id="add" type="button">Add a business</button></div>
+<div id="flags" hidden><h2 tabindex="-1">Look at these first</h2><p>These use words that could mean something illegal or unsafe. Read each one before you publish it or write back. This looks for words, so it can miss things and it can flag honest people.</p><ul id="flagrows"></ul></div>
 <p id="listnote" role="status"></p>
 <ul class="list" id="rows"></ul>
 <div id="areas" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Table requests by area</h2>
@@ -152,6 +155,7 @@ html{scroll-padding-bottom:140px}
 </main>
 
 <script src="supabase.js"></script>
+<script src="flags.js"></script>
 <script>
 /* The key below is the public one. The database checks who is signed in before it saves or shows anything private. */
 (function () {
@@ -183,6 +187,33 @@ html{scroll-padding-bottom:140px}
     try{var u=new URL(/^https?:\/\//i.test(v)?v.replace(/^http:/i,'https:'):'https://'+v);return u.hostname.indexOf('.')>0&&u.protocol==='https:'?u.href:null}catch(e){return null}
   }
 
+  /* ---- things to check: see flags.js. "It's fine" hides a flag in this browser until the words change ---- */
+  var found={},sections={rows:'Business',askrows:'Request',inforows:'New page',hellorows:'New member'};
+  function mark(text){for(var h=5381,i=0;i<text.length;i++)h=(h*33^text.charCodeAt(i))>>>0;return h.toString(36)}
+  function okayed(){try{return JSON.parse(localStorage.getItem('radical-table-fine')||'[]')}catch(e){return []}}
+  function flagStart(sec){Object.keys(found).forEach(function(k){if(k.indexOf(sec+':')===0)delete found[k]});flagList()}
+  function flagList(){
+    var ul=$('flagrows'),keys=Object.keys(found);ul.textContent='';$('flags').hidden=!keys.length;
+    keys.forEach(function(k){var f=found[k],li=document.createElement('li'),a=document.createElement('a');a.href='#'+f.id;a.textContent=sections[k.split(':')[0]]+', '+f.title+': '+f.what;a.onclick=function(e){e.preventDefault();var n=$(f.id);n.scrollIntoView({block:'center'});n.focus({preventScroll:true})};li.append(a);ul.append(li)})
+  }
+  function flag(li,sec,id,title,text){
+    var g=lookFor(text),fine=okayed();
+    [['law',g.law],['license',g.license]].forEach(function(q){
+      if(!q[1].length)return;
+      var key=sec+':'+id+':'+q[0],stamp=key+':'+mark(q[1].map(function(x){return x.what+x.word}).join('|')+(q[0]==='law'?text:''));if(fine.indexOf(stamp)>=0)return;
+      var box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('strong'),ok=document.createElement('button'),said=q[1].map(function(x){return '"'+x.word+'"'}).join(', ');
+      box.className='flag'+(q[0]==='license'?' lic':'');box.id='flag-'+key.replace(/[^a-z0-9]+/gi,'-');box.tabIndex=-1;
+      b.textContent=q[0]==='law'?'Check this first. ':'May need a license. ';
+      p.append(b,q[0]==='law'?q[1].map(function(x){return x.what}).join('. ')+'. The words: '+said+'.':'This looks like '+q[1].map(function(x){return x.what}).join('; ')+'. Ask to see the license if their state requires one. The words: '+said+'.');
+      ok.type='button';ok.className='btn alt';ok.textContent=q[0]==='law'?'I read it, it\u2019s fine':'I checked';ok.setAttribute('aria-label',ok.textContent+': '+title);
+      ok.onclick=function(){try{localStorage.setItem('radical-table-fine',JSON.stringify(okayed().concat(stamp).slice(-400)))}catch(e){}delete found[key];flagList();box.remove();var h=$(sec).parentNode.querySelector('h2,h1');h.tabIndex=-1;h.focus({preventScroll:true})};
+      box.append(p,ok);li.prepend(box);if(q[0]==='law')found[key]={id:box.id,title:title,what:q[1].map(function(x){return x.what}).join(', ')};
+    });
+    flagList();
+  }
+  /* every word inside an answer, however it is stored */
+  function allWords(v){return v==null||typeof v==='boolean'?'':typeof v==='object'?Object.keys(v).map(function(k){return allWords(v[k])}).join(' . '):String(v)}
+
   async function start(){
     var s=(await db.auth.getSession()).data.session;
     if(!s)return view('signin');
@@ -194,7 +225,7 @@ html{scroll-padding-bottom:140px}
     view('list');note('listnote',said||'Loading.');
     var r=await db.from('businesses').select('*,business_services(*),business_contacts(*),listings(*)').order('name');
     if(r.error)return note('listnote',plain(r.error),true);
-    var ul=$('rows');ul.textContent='';
+    var ul=$('rows');ul.textContent='';flagStart('rows');
     r.data.forEach(function(b){
       var li=document.createElement('li'),d=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p'),s=document.createElement('span'),acts=document.createElement('div'),ed=document.createElement('button');
       h.textContent=b.name;h.style.fontSize='1.2rem';p.className='soft';p.textContent=b.type+(b.area?', '+b.area:'');
@@ -202,6 +233,7 @@ html{scroll-padding-bottom:140px}
       d.append(h,p,s);acts.className='row';ed.type='button';ed.className='btn alt';ed.textContent='Edit';ed.setAttribute('aria-label','Edit '+b.name);ed.onclick=function(){open(b)};
       if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
+      flag(li,'rows',b.id,b.name,allWords([b.name,b.type,b.person,b.summary,b.about,b.search_words,b.banner_line,b.action_label,b.business_services.map(function(x){return [x.title,x.description]}),b.listings.map(function(x){return [x.title,x.description]})]));
     });
     showAsks();showInfos();showHellos();showPhotos();showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
@@ -236,7 +268,7 @@ html{scroll-padding-bottom:140px}
   async function showAsks(said,saidArea){
     var r=await db.rpc('desk_requests');
     if(r.error){$('asks').hidden=false;return note('asknote',plain(r.error),true)}
-    var TABLE='Start a table',ul=$('askrows'),rows=(r.data||[]).filter(function(o){return o.kind!==TABLE});ul.textContent='';
+    var TABLE='Start a table',ul=$('askrows'),rows=(r.data||[]).filter(function(o){return o.kind!==TABLE});ul.textContent='';flagStart('askrows');
     showAreas((r.data||[]).filter(function(o){return o.kind===TABLE}),saidArea);
     $('asks').hidden=!rows.length&&!said;
     rows.forEach(function(o){
@@ -247,7 +279,7 @@ html{scroll-padding-bottom:140px}
       m.className='btn alt';m.textContent='Write back';m.setAttribute('aria-label','Write back about'+who);m.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('Your request '+o.id+' at The Radical Table');acts.append(m);
       function set(t,to,msg){var b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent=t;b.setAttribute('aria-label',t+':'+who);b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_request_set',{which:o.id,to_status:to});if(x.error){b.disabled=false;return note('asknote',plain(x.error),true)}await showAsks('Request '+o.id+msg);$('asks').querySelector('h2').focus()};acts.append(b)}
       if(o.status==='new')set('Working on it','working',' is marked as working on it.');set('Done','done',' is done.');
-      li.append(d,acts);ul.append(li);
+      li.append(d,acts);ul.append(li);flag(li,'askrows',o.id,'number '+o.id+' from '+o.name,allWords([o.name,o.business,o.details]));
     });
     note('asknote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' open request.':' open requests.'):'Nothing is waiting.'));
   }
@@ -293,7 +325,7 @@ html{scroll-padding-bottom:140px}
   async function showInfos(said){
     var r=await db.rpc('desk_page_infos');
     if(r.error){$('infos').hidden=false;return note('infonote',plain(r.error),true)}
-    var ul=$('inforows'),rows=r.data||[];ul.textContent='';$('infos').hidden=!rows.length&&!said;
+    var ul=$('inforows'),rows=r.data||[];ul.textContent='';flagStart('inforows');$('infos').hidden=!rows.length&&!said;
     rows.forEach(function(o){
       var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),s=document.createElement('span'),acts=document.createElement('div'),a=o.answers||{},det=document.createElement('details'),sum=document.createElement('summary'),dl=document.createElement('dl'),who=' for '+o.business;
       d.style.cssText='flex:1 1 100%;min-width:0';e.textContent=o.business;s.className='state '+(o.status==='working'?'published':'draft');s.textContent={sending:'Files did not finish sending',new:'New',working:'Draft made'}[o.status];
@@ -309,7 +341,7 @@ html{scroll-padding-bottom:140px}
       else btn('Put it into the template',async function(b){b.disabled=true;try{await build(o,function(t){note('infonote',t)});await showList('A draft is ready for '+o.business+'. Press "Open their page" to see it.')}catch(x){b.disabled=false;note('infonote',plain(x),true);$('infonote').scrollIntoView({block:'center'})}}).className='btn';
       var m=document.createElement('a');m.className='btn alt';m.textContent='Write back';m.setAttribute('aria-label','Write back about the page'+who);m.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('Your page at The Radical Table');acts.append(m);
       btn('Done',async function(b){b.disabled=true;var x=await db.rpc('desk_page_info_set',{which:o.id,to_status:'done'});if(x.error){b.disabled=false;return note('infonote',plain(x.error),true)}await showInfos(o.business+' is marked as done.');$('infos').querySelector('h2').focus()});
-      li.append(d,acts);ul.append(li);
+      li.append(d,acts);ul.append(li);flag(li,'inforows',o.id,o.business,allWords([o.business,o.answers,o.files.map(function(f){return [f.name,f.about]})]));
     });
     note('infonote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' business is':' businesses are')+' waiting.':'Nobody is waiting.'));
   }
@@ -317,7 +349,7 @@ html{scroll-padding-bottom:140px}
   async function showHellos(said){
     var r=await db.rpc('desk_welcomes');
     if(r.error){$('hellos').hidden=false;return note('hellonote',plain(r.error),true)}
-    var ul=$('hellorows'),rows=r.data||[];ul.textContent='';
+    var ul=$('hellorows'),rows=r.data||[];ul.textContent='';flagStart('hellorows');
     $('hellos').hidden=!rows.length&&!said;
     rows.forEach(function(o){
       var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),b=document.createElement('button');
@@ -325,7 +357,7 @@ html{scroll-padding-bottom:140px}
       [['Email',o.email],['Where',[o.town,o.local_table].filter(Boolean).join(', ')],['What they do',o.does],['Needs',o.needs],['Can help with',o.helps],['Website',o.website],['Page design',o.design],['Brand colors',o.colors]].forEach(function(q){if(q[1]){var p=document.createElement('p');p.className='soft';p.textContent=q[0]+': '+q[1];d.append(p)}});
       b.type='button';b.className='btn alt';b.textContent='Done';b.setAttribute('aria-label','Done: '+o.first_name+', '+o.business);
       b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_welcome_done',{which:o.id});if(x.error){b.disabled=false;return note('hellonote',plain(x.error),true)}await showHellos(o.first_name+' is marked as done.');$('hellos').querySelector('h2').focus()};
-      li.append(d,b);ul.append(li);
+      li.append(d,b);ul.append(li);flag(li,'hellorows',o.id,o.first_name+', '+o.business,allWords([o.business,o.does,o.needs,o.helps]));
     });
     note('hellonote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' new member.':' new members.'):'Nobody is waiting.'));
   }
