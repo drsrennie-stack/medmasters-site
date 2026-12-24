@@ -280,11 +280,11 @@
     return add(el('div','wrap pg'),add(el('div','prof'),say,fig),add(el('div','info'),left,right));
   }
   function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}
-  function show(n){var m=R.getElementById('main');m.textContent='';m.appendChild(n)}
+  function fill(n){var m=R.getElementById('main');m.textContent='';m.appendChild(n)}
   var ask=DB+'/rest/v1/businesses?select='+['slug','created_at','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','logo_url','card_photo_url','card_color','banner_photo_url','banner_line','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
   if(one)ask+='&slug=eq.'+encodeURIComponent(slug);
   fetch(ask,{headers:{apikey:KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
-    if(one)return show(list[0]?profile(list[0]):gone('This page is not available','The business may have changed its page or left the table.'));
+    if(one)return fill(list[0]?profile(list[0]):gone('This page is not available','The business may have changed its page or left the table.'));
     /* the newest member is welcomed for 30 days: a card on the Join page, a tag on the home page */
     var last=list[list.length-1];fresh=last&&Date.now()-Date.parse(last.created_at)<30*864e5?last:null,jp=R.getElementById('notyet')&&R.querySelector('.pt');
     if(fresh&&jp&&fresh.person&&fresh.photo_url){
@@ -325,5 +325,5 @@
       if(list.some(function(b){return b.type==='Photography and film'}))R.querySelectorAll('.open').forEach(function(s){if(s.querySelector('h3').textContent==='Photographers')s.remove()});
       window.newBiz(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}));
     }
-  }).catch(function(){if(one==='?')show(gone('We could not open this page','Please check your connection and try again.'))});
+  }).catch(function(){if(one==='?')fill(gone('We could not open this page','Please check your connection and try again.'))});
 })();

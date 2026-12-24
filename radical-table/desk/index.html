@@ -9,9 +9,9 @@
 <style>
 @font-face{font-family:Schibsted;src:url(../images/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#17130F;font:400 1rem/1.6 Schibsted,system-ui,sans-serif}
+body{margin:0;background:#fff;color:#1C1816;font:400 1rem/1.6 Schibsted,system-ui,sans-serif}
 [hidden]{display:none!important}
-a{color:#7A3E1D}
+a{color:#1C1816}
 h1,h2,h3{font-weight:500;line-height:1.2;margin:0}
 h1{font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.02em}
 h2{font-size:1.4rem}
@@ -21,42 +21,42 @@ p{margin:.5em 0}
 .skip:focus{left:12px;top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [tabindex="-1"]:focus{outline:none}
-:focus-visible:not([tabindex="-1"]){outline:3px solid #9A522A;outline-offset:3px}
+:focus-visible:not([tabindex="-1"]){outline:3px solid #1C1816;outline-offset:3px}
 .top{background:#0A0807;color:#F5F1E8}
 .top div{max-width:900px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
-.top img{display:block;width:190px;height:auto}
-.top :focus-visible{outline-color:#E3B58C}
+.top img{display:block;width:min(236px,56vw);height:auto}
+.top :focus-visible{outline-color:#FFFFFF}
 main{max-width:900px;margin:auto;padding:36px 20px 90px}
-.soft{color:#5A4A3E}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 26px;border:1px solid #B87850;border-radius:99px;background:#1B1511;color:#F8EDE0;font:inherit;text-decoration:none;cursor:pointer}
-.btn:hover{background:#35281E}
-.btn.alt{background:#fff;color:#17130F;border:1.5px solid #6B4A33}
-.btn.alt:hover{background:#F5F1E8}
-.top .btn{background:transparent;color:#F5F1E8;border-color:#C99767;min-height:44px}
+.soft{color:#45413E}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 26px;border:1px solid #1C1816;border-radius:99px;background:#1C1816;color:#F8EDE0;font:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#000}
+.btn.alt{background:#fff;color:#1C1816;border:1.5px solid #1C1816}
+.btn.alt:hover{background:#F2F1F0}
+.top .btn{background:transparent;color:#F5F1E8;border-color:#F5F1E8;min-height:44px}
 .btn[disabled]{opacity:.55;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .head{justify-content:space-between;margin-bottom:22px}
 label,legend{font-weight:500}
-input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #857468;border-radius:10px;background:#fff;color:inherit;font:inherit}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #77736F;border-radius:10px;background:#fff;color:inherit;font:inherit}
 textarea{min-height:110px;resize:vertical}
-input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:#3A2A1E;margin:0}
-input[type=range]{padding:0;accent-color:#3A2A1E;border:0}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:#1C1816;margin:0}
+input[type=range]{padding:0;accent-color:#1C1816;border:0}
 .check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}
 .f{margin:0 0 20px}
-.f .hint{margin:2px 0 6px;font-size:.94rem;color:#5A4A3E}
+.f .hint{margin:2px 0 6px;font-size:.94rem;color:#45413E}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
-fieldset{border:0;border-top:1px solid #D9CFC2;margin:36px 0 0;padding:26px 0 0;min-width:0}
+fieldset{border:0;border-top:1px solid #DAD8D6;margin:36px 0 0;padding:26px 0 0;min-width:0}
 legend{font-size:1.4rem;line-height:1.2;padding:0;float:left;width:100%;margin-bottom:8px}
 legend+*{clear:both}
-.item{border:1px solid #D9CFC2;border-radius:12px;padding:18px 18px 8px;margin:14px 0}
-.list{list-style:none;margin:0;padding:0;border-bottom:1px solid #D9CFC2}
-.list li{border-top:1px solid #D9CFC2;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
-.state{display:inline-block;border:1px solid #857468;border-radius:99px;padding:1px 12px;font-size:.92rem}
-.state.published{background:#2B2018;border-color:#2B2018;color:#fff}
+.item{border:1px solid #DAD8D6;border-radius:12px;padding:18px 18px 8px;margin:14px 0}
+.list{list-style:none;margin:0;padding:0;border-bottom:1px solid #DAD8D6}
+.list li{border-top:1px solid #DAD8D6;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.state{display:inline-block;border:1px solid #77736F;border-radius:99px;padding:1px 12px;font-size:.92rem}
+.state.published{background:#1C1816;border-color:#1C1816;color:#fff}
 .note{min-height:1.6em;margin:16px 0 0}
 .note.bad{color:#8C1D18;font-weight:500}
-.pic{width:180px;height:194px;object-fit:cover;border-radius:12px;display:block;background:#F1ECE4}
-.save{position:sticky;bottom:0;background:#fff;border-top:1px solid #D9CFC2;padding:14px 0;margin-top:40px}
+.pic{width:180px;height:194px;object-fit:cover;border-radius:12px;display:block;background:#F2F1F0}
+.save{position:sticky;bottom:0;background:#fff;border-top:1px solid #DAD8D6;padding:14px 0;margin-top:40px}
 form{scroll-padding-bottom:120px}
 html{scroll-padding-bottom:140px}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.save{position:static}}
@@ -65,7 +65,7 @@ html{scroll-padding-bottom:140px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="top"><div><img src="../images/name.webp" alt="The Radical Table" width="720" height="76"><button class="btn" id="out" type="button" hidden>Sign out</button></div></header>
+<header class="top"><div><img src="../images/logo-wide-dark.webp" alt="The Radical Table, for radically genuine humans" width="900" height="227"><button class="btn" id="out" type="button" hidden>Sign out</button></div></header>
 <main id="main" tabindex="-1">
 
 <section id="signin" hidden>
@@ -84,7 +84,7 @@ html{scroll-padding-bottom:140px}
 <p id="listnote" role="status"></p>
 <ul class="list" id="rows"></ul>
 <div id="asks" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Requests from members</h2>
-<p class="soft">Changes, upgrades and questions sent from the Request a change page. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
+<p class="soft">Changes, upgrades and questions sent from the Request a change page, and people who want to start a table where they live. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
 <div id="infos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Information for new pages</h2>
 <p class="soft">Sent from the Tell us about your page form. "Put it into the template" makes a draft from their answers and photos. Nobody sees it until you publish it.</p><p id="infonote" role="status"></p><ul class="list" id="inforows"></ul></div>
 <div id="hellos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">New members</h2>
