@@ -118,7 +118,7 @@ else try { mine = JSON.parse(keep(PLACE)); } catch {}
    Safari doesn't, so there the address keeps it and the icon opens the full address. */
 if (!apple) {
   if (location.hash) history.replaceState(null, '', location.pathname);
-  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.append(l);
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest?2'; document.head.append(l);
 } else if (mine) history.replaceState(null, '', location.pathname + '#s=' + mine.s + '&k=' + mine.k);
 
 const STEPS = {
