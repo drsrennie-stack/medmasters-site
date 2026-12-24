@@ -183,6 +183,7 @@
   var day=Math.floor(Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()))/864e5);
   function turn(a,ahead){return [0,1,2].map(function(i){return a[((day+ahead)*3+i)%a.length]})}
   function byPlace(x,y){return x.position-y.position}
+  /* The Recommendations words are Dr. Rennie's, for our first businesses, which are all new. Other pages leave the section out until there are some. */
   function section(title,body){return add(el('section'),el('h2',null,title),body)}
   function profile(b){
     document.title=b.name+': The Radical Table';
@@ -199,7 +200,7 @@
     b.business_contacts.sort(byPlace).forEach(function(c){add(dl,el('dt',null,c.kind),add(el('dd'),c.url?link(c.url,c.value):el('span',null,c.value)))});
     add(left,about.children.length?section('About',about):null,sv.children.length?section('Services',sv):null,of.children.length?section('In the marketplace',of):null);
     right.setAttribute('aria-label','Contact and details');
-    add(right,dl.children.length?section('Contact',dl):null,section('Recommendations',el('p',null,'None yet. They will come only from people who have used the business.')),section('At this table',add(el('p',null,'We ask every member to help other owners and to deal honestly. That is a commitment they make, and not a guarantee from us. '),link('standards.html','Read our standards'))));
+    add(right,dl.children.length?section('Contact',dl):null,OWN.indexOf(b.slug)>=0?section('Recommendations',el('p',null,'We are a new business. We expect recommendations to start coming in once people start using our service.')):null,section('At this table',add(el('p',null,'We ask every member to help other owners and to deal honestly. That is a commitment they make, and not a guarantee from us. '),link('standards.html','Read our standards'))));
     return add(el('div','wrap pg'),add(el('div','prof'),say,fig),add(el('div','info'),left,right));
   }
   function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}

@@ -89,6 +89,10 @@ html{scroll-padding-bottom:140px}
 <p class="soft">Sent from the Tell us about your page form. "Put it into the template" makes a draft from their answers and photos. Nobody sees it until you publish it.</p><p id="infonote" role="status"></p><ul class="list" id="inforows"></ul></div>
 <div id="hellos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">New members</h2>
 <p class="soft">Their answers from the welcome page. Start their business page, send it to them to check, then press Done.</p><p id="hellonote" role="status"></p><ul class="list" id="hellorows"></ul></div>
+<div id="photos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Email list for Dot Orchard Photography</h2>
+<p class="soft">People who asked Dot for email on the prints page. Anyone who unsubscribes drops off by itself. Copy the list for Dot. When Dot writes to everyone, the addresses go in Bcc so people can't see each other's, and the email needs a mailing address and a way to stop.</p>
+<p id="photonote" role="status"></p><div class="row"><button class="btn alt" type="button" id="copylist">Copy all emails</button></div>
+<ul class="list" id="photorows"></ul></div>
 <div id="stops" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Unsubscribe requests</h2>
 <p class="soft">In Kajabi, find each person under Contacts and unsubscribe them from marketing email. Then press Done here. The law gives you 10 business days.</p>
 <p id="stopnote" role="status"></p>
@@ -194,7 +198,7 @@ html{scroll-padding-bottom:140px}
       if(b.status==='published'){var a=document.createElement('a');a.className='btn alt';a.href='https://www.theradicaltable.com/business?b='+encodeURIComponent(b.slug);a.target='_blank';a.rel='noopener';a.textContent='See the page';var x=document.createElement('span');x.className='sr';x.textContent=' for '+b.name+' (opens in a new tab)';a.append(x);acts.append(a)}
       var st=document.createElement('a');st.className='btn alt';st.href='../studio/?id='+encodeURIComponent(b.id);st.target='_top';st.textContent='Design a page';st.setAttribute('aria-label','Design a page for '+b.name);acts.append(ed,st);li.append(d,acts);ul.append(li);
     });
-    showAsks();showInfos();showHellos();showStops();
+    showAsks();showInfos();showHellos();showPhotos();showStops();
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
   }
 
@@ -292,6 +296,21 @@ html{scroll-padding-bottom:140px}
       li.append(d,b);ul.append(li);
     });
     note('hellonote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' new member.':' new members.'):'Nobody is waiting.'));
+  }
+
+  async function showPhotos(said){
+    var r=await db.rpc('desk_photo_list');$('photos').hidden=false;
+    if(r.error)return note('photonote',plain(r.error),true);
+    var ul=$('photorows'),rows=r.data||[];ul.textContent='';$('copylist').hidden=!rows.length;
+    $('copylist').onclick=async function(){try{await navigator.clipboard.writeText(rows.map(function(o){return o.email}).join(', '));note('photonote','Copied '+rows.length+(rows.length===1?' email.':' emails.'))}catch(x){note('photonote','Your browser blocked the copy. Select the emails below and copy them.',true)}};
+    rows.forEach(function(o){
+      var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');
+      e.textContent=o.email;p.className='soft';p.textContent='Joined '+new Date(o.joined_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      b.type='button';b.className='btn alt';b.textContent='Remove';b.setAttribute('aria-label','Remove '+o.email);
+      b.onclick=async function(){b.disabled=true;var x=await db.rpc('desk_photo_list_remove',{which:o.id});if(x.error){b.disabled=false;return note('photonote',plain(x.error),true)}await showPhotos(o.email+' is removed.');$('photos').querySelector('h2').focus()};
+      d.append(e,p);li.append(d,b);ul.append(li);
+    });
+    note('photonote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' person.':' people.'):'Nobody has signed up yet.'));
   }
 
   async function showStops(said){

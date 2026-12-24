@@ -77,8 +77,15 @@
 <main id="v-prints" tabindex="-1" hidden>
   <div class="intro dark"><h1>Prints coming soon</h1></div>
   <section class="soon">
-    <p>I’m getting my nature and farm photos ready to sell as prints. If you’d like one, email me and I’ll let you know when they’re ready.</p>
-    <a class="tell" href="mailto:dorothymorchard@gmail.com?subject=Tell%20me%20when%20prints%20are%20ready">Email me about prints</a>
+    <p>I’m getting my nature and farm photos ready to sell as prints. </p>
+    <h2 class="get">Get an email when new prints are posted</h2>
+    <form class="join" id="join" novalidate>
+      <label for="mail">Your email</label>
+      <div><input id="mail" name="mail" type="email" autocomplete="email" required aria-describedby="fine joined"><button class="tell" type="submit">Sign up</button></div>
+      <div class="hp" aria-hidden="true"><label for="web">Leave this empty</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+      <p class="fine" id="fine">I’ll only write about prints. You can stop the emails at any time.</p>
+      <p class="said" id="joined" role="status"></p>
+    </form>
     <ul><li><img src="images/red-fox-resting-small.jpg" width="900" height="600" alt="Young red fox lying on pine needles and looking to the side" loading="lazy"></li><li><img src="images/hummingbird-on-canna-small.jpg" width="900" height="601" alt="Green hummingbird with its beak open in front of a bright red flower" loading="lazy"></li><li><img src="images/buck-in-autumn-light-small.jpg" width="900" height="600" alt="White-tailed buck with tall antlers looking at the camera in warm autumn light" loading="lazy"></li><li><img src="images/owl-in-grass-small.jpg" width="900" height="601" alt="Owl with bright yellow eyes sitting in tall dry grass" loading="lazy"></li><li><img src="images/blue-jay-in-autumn-small.jpg" width="900" height="600" alt="Blue jay on a branch with orange and yellow leaves behind it" loading="lazy"></li><li><img src="images/white-horse-in-pasture-small.jpg" width="900" height="600" alt="White horse standing in a golden pasture with rows of fences behind it" loading="lazy"></li></ul>
   </section>
 </main>
@@ -101,6 +108,20 @@
 }
 </script>
 <script src="hero.js"></script>
+<script>
+(function(){
+  var f=document.getElementById('join'),box=document.getElementById('mail'),said=document.getElementById('joined'),b=f.querySelector('button');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var v=box.value.trim();
+    if(!/^[^@\s]+@[^@\s]+[.][^@\s]+$/.test(v)){box.setAttribute('aria-invalid','true');said.textContent='Please type your whole email address, such as name@example.com.';box.focus();return}
+    box.removeAttribute('aria-invalid');b.disabled=true;said.textContent='Sending…';
+    fetch('https://ehwhoefzgmepuxkyvgho.supabase.co/rest/v1/rpc/join_photo_list',{method:'POST',headers:{apikey:'sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6','Content-Type':'application/json'},body:JSON.stringify({address:v,web:document.getElementById('web').value})})
+      .then(function(r){if(!r.ok)throw 0;box.value='';said.textContent='Thank you. I’ll email you when new prints are posted.'})
+      .catch(function(){said.textContent='That did not go through. Please try again, or email dorothymorchard@gmail.com.'})
+      .then(function(){b.disabled=false});
+  });
+})();
+</script>
 <script>
 (function () {
   var FRAME_ID = 'dot-orchard', last = 0;
