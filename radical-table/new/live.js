@@ -154,15 +154,17 @@
     }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. One more step: look in your email for a message from The Radical Table and confirm that it was you. The notes start after that. If you do not see it, check your spam folder.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
   });
   var nt=R.getElementById('newtable');
+  if(nt&&!R.getElementById('nt_state'))nt=null;
   if(nt)nt.querySelector('button').disabled=false;
   if(nt)nt.addEventListener('submit',function(ev){
-    ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('newtablesaid'),b=nt.querySelector('button'),bad='',v={};
-    [['town','Please type your city and state.'],['business','Please type the name of your business.'],['name','Please type your name.'],['email','Please type your whole email address, such as name@example.com.']].forEach(function(q){
+    ev.preventDefault();var g=function(i){return R.getElementById(i)},said=g('newtablesaid'),b=nt.querySelector('button'),bad='',v={},pick=nt.querySelector('[name=nt_want]:checked');
+    if(!pick){bad='Please choose what you would like.';nt.querySelector('[name=nt_want]').focus()}
+    [['city','Please type your city.'],['state','Please choose your state.'],['name','Please type your name.'],['email','Please type your whole email address, such as name@example.com.']].forEach(function(q){
       var x=g('nt_'+q[0]);v[q[0]]=x.value.trim();x.removeAttribute('aria-invalid');
       if(!v[q[0]]||q[0]=='email'&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(v.email)){x.setAttribute('aria-invalid','true');if(!bad){bad=q[1];x.focus()}}});
     if(bad){said.textContent=bad;return}
-    b.disabled=true;said.textContent='Sending...';
-    fetch(DB+'/rest/v1/rpc/send_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({kind:'Start a table',name:v.name,email:v.email,business:v.business,details:'Wants to start a table in '+v.town,web:g('nt_web').value})}).then(function(r){if(!r.ok)throw 0}).then(function(){nt.reset();said.textContent='Thank you, '+v.name+'. We will write to you at '+v.email+' about starting a table in '+v.town+'.';said.focus()}).catch(function(){said.textContent='That did not go through. Your words are still here, so please try again.'}).then(function(){b.disabled=false});
+    b.disabled=true;said.textContent='Sending...';v.wants_start=pick.value==='start';v.business=g('nt_business').value.trim();v.web=g('nt_web').value;
+    fetch(DB+'/rest/v1/rpc/send_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({kind:'Start a table',name:v.name,email:v.email,business:v.business,web:v.web,details:(v.wants_start?'Wants to start a table in ':'Wants a table in ')+v.city.replace(/[ ]+/g,' ')+', '+v.state})}).then(function(r){if(!r.ok)throw 0}).then(function(){nt.reset();said.textContent='Thank you, '+v.name+'. '+(v.wants_start?'We will write to you at '+v.email+' about starting a table in '+v.city+', '+v.state+'.':'You are on the list for '+v.city+', '+v.state+'. We will write to you at '+v.email+' when a table is starting near you.');said.focus()}).catch(function(){said.textContent='That did not go through. Your words are still here, so please try again.'}).then(function(){b.disabled=false});
   });
 /* the carved scenes on the table cards, for a page copy that doesn't have them yet */
   R.querySelectorAll('.tables p').forEach(function(t){if(t.textContent==='Fairfield, Vacaville and nearby.')t.textContent='Fairfield, Vacaville, Napa and surrounding areas.'});

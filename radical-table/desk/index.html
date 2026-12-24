@@ -61,6 +61,9 @@ form{scroll-padding-bottom:120px}
 html{scroll-padding-bottom:140px}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.save{position:static}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:background-color .15s}}
+.tally{font-size:1.5rem;font-weight:500;margin:0}
+.list details{flex:1 1 100%}.list summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.people{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #DAD8D6}.people li{padding:14px 0}.people li:first-child{border-top:0}.people p{margin:.15em 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -83,8 +86,10 @@ html{scroll-padding-bottom:140px}
 <div class="row head"><h1 tabindex="-1">Businesses</h1><button class="btn" id="add" type="button">Add a business</button></div>
 <p id="listnote" role="status"></p>
 <ul class="list" id="rows"></ul>
+<div id="areas" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Table requests by area</h2>
+<p class="soft">People who asked for a table on the Communities page. The area with the most people is first, and each person counts once.</p><p id="areanote" role="status"></p><ul class="list" id="arearows"></ul></div>
 <div id="asks" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Requests from members</h2>
-<p class="soft">Changes, upgrades and questions sent from the Request a change page, and people who want to start a table where they live. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
+<p class="soft">Changes, upgrades and questions sent from the Request a change page. Before you change a name, address or phone number, check that the email belongs to that member.</p><p id="asknote" role="status"></p><ul class="list" id="askrows"></ul></div>
 <div id="infos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">Information for new pages</h2>
 <p class="soft">Sent from the Tell us about your page form. "Put it into the template" makes a draft from their answers and photos. Nobody sees it until you publish it.</p><p id="infonote" role="status"></p><ul class="list" id="inforows"></ul></div>
 <div id="hellos" hidden><h2 tabindex="-1" style="margin:44px 0 6px">New members</h2>
@@ -202,10 +207,37 @@ html{scroll-padding-bottom:140px}
     note('listnote',(said?said+' ':'')+(r.data.length===1?'1 business.':r.data.length+' businesses.'));
   }
 
-  async function showAsks(said){
+  /* people who want a table, counted by city and state */
+  async function showAreas(all,said){
+    var ul=$('arearows'),rows=[],by={},el=function(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+    ul.textContent='';$('areas').hidden=false;
+    all.forEach(function(o){
+      var m=/^Wants (to start )?a table in (.+), ([^,]+)$/.exec(o.details);if(!m)return;
+      var key=(m[2]+'|'+m[3]).toLowerCase().replace(/[^a-z0-9|]+/g,' ').trim(),a=by[key]=by[key]||[],had=a.find(function(x){return x.email===o.email});
+      if(had){had.ids.push(o.id);had.wants_start=had.wants_start||!!m[1];return}
+      a.push(o={ids:[o.id],name:o.name,email:o.email,business:o.business,sent_at:o.sent_at,city:m[2].trim(),state:m[3],wants_start:!!m[1]});rows.push(o)});
+    var areas=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.length-a.length||a[0].city.localeCompare(b[0].city)});
+    areas.forEach(function(a){
+      var where=a[0].city+', '+a[0].state,lead=a.filter(function(o){return o.wants_start}).length,li=el('li'),d=el('div'),h=el('h3',null,where),box=el('details'),names=el('ul','people');
+      d.append(h,el('p','soft',lead?lead+(lead===1?' person wants':' people want')+' to start it':'Nobody has offered to start it yet'));
+      li.append(d,el('p','tally',a.length+(a.length===1?' person':' people')));
+      box.append(el('summary',null,'See who asked'));
+      a.forEach(function(o){
+        var one=el('li'),t=el('div'),act=el('div','row'),m=el('a','btn alt','Write'),x=el('button','btn alt','Take off the list'),sure=false;
+        t.append(el('strong',null,o.name),el('p','soft',(o.business?o.business+'. ':'')+(o.wants_start?'Wants to start it':'Wants a table')+'. '+new Date(o.sent_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})),el('p','soft',o.email));
+        m.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('A table in '+where);m.setAttribute('aria-label','Write to '+o.name);
+        x.type='button';x.setAttribute('aria-label','Take off the list: '+o.name+', '+where);
+        x.onclick=async function(){if(!sure){sure=true;x.textContent='Press again to confirm';x.setAttribute('aria-label','Press again to confirm: take '+o.name+' off the list for '+where);return}x.disabled=true;for(var n=0;n<o.ids.length;n++){var z=await db.rpc('desk_request_set',{which:o.ids[n],to_status:'done'});if(z.error){x.disabled=false;return note('areanote',plain(z.error),true)}}await showAsks('',o.name+' is off the list.');$('areas').querySelector('h2').focus()};
+        act.append(m,x);one.append(t,act);names.append(one)});
+      box.append(names);li.append(box);ul.append(li)});
+    note('areanote',(said?said+' ':'')+(rows.length?rows.length+(rows.length===1?' person in ':' people in ')+areas.length+(areas.length===1?' area.':' areas.'):'No requests yet.'));
+  }
+
+  async function showAsks(said,saidArea){
     var r=await db.rpc('desk_requests');
     if(r.error){$('asks').hidden=false;return note('asknote',plain(r.error),true)}
-    var ul=$('askrows'),rows=r.data||[];ul.textContent='';
+    var TABLE='Start a table',ul=$('askrows'),rows=(r.data||[]).filter(function(o){return o.kind!==TABLE});ul.textContent='';
+    showAreas((r.data||[]).filter(function(o){return o.kind===TABLE}),saidArea);
     $('asks').hidden=!rows.length&&!said;
     rows.forEach(function(o){
       var li=document.createElement('li'),d=document.createElement('div'),e=document.createElement('strong'),s=document.createElement('span'),acts=document.createElement('div'),m=document.createElement('a'),who=' request '+o.id;
