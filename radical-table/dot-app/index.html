@@ -35,6 +35,12 @@ label{display:block;font-size:15px;font-weight:500}
 :focus-visible{outline:3px solid #85602a;outline-offset:3px}
 #quick{margin:18px 0 26px}
 #quick p{margin:10px 0 0;color:#202023}
+#move{margin:20px 0 26px;padding:16px 18px;border:1px solid #dcdcdf;border-radius:12px}
+#move h2{margin:0 0 4px;font-size:17px}
+#move p{margin:0 0 12px;font-size:16px}
+#move #copied{margin:10px 0 0;color:#202023}
+#move #copied:empty{display:none}
+#move.first{border:2px solid #85602a}
 #install{min-height:56px;padding:10px 28px;font-size:18px}
 .later{margin-top:30px;padding-top:20px;border-top:1px solid #dcdcdf}
 .later button{display:block;margin-top:10px}
@@ -61,6 +67,13 @@ label{display:block;font-size:15px;font-weight:500}
   <img class="icon" src="icon-192.png" alt="">
   <h1 id="setupH" tabindex="-1">Get your Dot’s Photos icon</h1>
   <p>You’ll get this logo as an icon. After that, click the icon to open your photos, approvals and invoices. Everything you save shows up on all your devices.</p>
+  <section id="move" aria-labelledby="moveH">
+    <h2 id="moveH">Did this open inside your email or another app?</h2>
+    <p id="moveP">The icon can only be added from a real browser. Copy the link, open Chrome, Edge or Safari, and paste it in the address bar.</p>
+    <button type="button" id="copy">Copy my link</button>
+    <p id="copied" role="status"></p>
+    <label id="byHand" hidden>Select this and copy it<input id="whole" type="text" readonly></label>
+  </section>
   <div id="quick" hidden><button type="button" class="main" id="install">Add the icon now</button><p id="say" role="status"></p></div>
   <label for="kind">What are you using right now?</label>
   <select id="kind">
@@ -123,7 +136,22 @@ $('kind').onchange = steps; steps();
 /* Chrome and Edge allow the one-click install only after the page has been open and clicked for a little while */
 let ask = null, frame = null, waiting = 0;
 const say = t => { $('say').textContent = t; };
-$('quick').hidden = apple || !chrome;
+/* Mail apps, Claude and social apps open links in a small window of their own, where no icon can be added */
+const inside = /Electron|Claude|FBAN|FBAV|Instagram|GSA\/|; wv\)/.test(UA) || (phone && !/Safari\//.test(UA));
+$('quick').hidden = apple || !chrome || inside;
+if (inside) { $('move').className = 'first'; $('moveH').textContent = 'First, open this in your browser'; }
+else $('how').before($('move'));
+$('copy').onclick = async () => {
+  const link = location.origin + location.pathname + '#s=' + mine.s + '&k=' + mine.k;
+  let ok = false;
+  try { await navigator.clipboard.writeText(link); ok = true; }
+  catch {
+    $('byHand').hidden = false; $('whole').value = link; $('whole').focus(); $('whole').select();
+    try { ok = document.execCommand('copy'); } catch {}
+    if (ok) { $('byHand').hidden = true; $('copy').focus(); }
+  }
+  $('copied').textContent = ok ? 'Copied. Open Chrome, Edge or Safari, click the address bar, paste, and press Return.' : 'Your app blocked the button. Copy the link from the box below.';
+};
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; clearTimeout(waiting); if (waiting) say('Ready. Click “Add the icon now” again.'); });
 $('install').onclick = async () => {
   if (!ask) {
