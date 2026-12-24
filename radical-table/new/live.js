@@ -154,6 +154,22 @@
     }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. One more step: look in your email for a message from The Radical Table and confirm that it was you. The notes start after that. If you do not see it, check your spam folder.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
   });
   if(!one&&!first&&!all&&!hits&&!R.getElementById('notyet'))return;
+  /* the mission on the main page plays like an ad, one thought at a time. The full words stay in the page for screen readers, and for people who turn motion off. */
+  (function(){
+    var creed=first&&R.querySelector('.mission .creed'),aim=creed&&creed.parentNode.querySelector('.aim');
+    if(!aim||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var ps=[].slice.call(creed.querySelectorAll('p')).slice(0,3),say=[aim.innerText.split(String.fromCharCode(10)).map(function(t){return t.trim()}).filter(Boolean).join(String.fromCharCode(10))],box=document.createElement('div'),stop=document.createElement('button'),at=0,play=true,seen=false,timer;
+    ps.forEach(function(p){(p.textContent.match(/[^.]+[.]/g)||[]).forEach(function(t){say.push(t.trim())})});
+    var h=creed.parentNode.querySelector('h2');[h,aim].concat(ps).forEach(function(n){n.className='sr'});
+    box.className='cyc';box.setAttribute('aria-hidden','true');
+    var lines=say.map(function(t){var d=document.createElement('p');d.textContent=t;box.appendChild(d);return d});
+    function go(n){at=n%lines.length;lines.forEach(function(d,k){d.className=k===at?'on':''})}
+    function wait(){clearTimeout(timer);if(play&&seen)timer=setTimeout(function(){go(at+1);wait()},2600+say[at].length*45)}
+    stop.type='button';stop.className='cycb';stop.textContent='Pause';stop.setAttribute('aria-label','Pause the moving words');
+    stop.onclick=function(){play=!play;stop.textContent=play?'Pause':'Play';stop.setAttribute('aria-label',(play?'Pause':'Play')+' the moving words');wait()};
+    creed.parentNode.insertBefore(box,creed);creed.parentNode.insertBefore(stop,creed);creed.classList.add('after');go(0);
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting;wait()},{threshold:.3}).observe(box);
+  })();
   /* someone who already searched goes straight to the results */
   var show=R.getElementById('show'),fm=R.getElementById('find');
   /* Kajabi can serve an older copy of the page for a while: give it the banner space and heading too */
