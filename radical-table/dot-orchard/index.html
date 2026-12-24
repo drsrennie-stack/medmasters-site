@@ -91,23 +91,7 @@
 </main>
 <footer><span>© 2026 Dot Orchard Photography</span><p class="credits"><a href="https://www.theradicaltable.com/" target="_blank" rel="noopener">Member of The Radical Table<span class="sr"> (opens in a new tab)</span></a><a href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative" target="_blank" rel="noopener">Designed by MedMasters Launch Studio<span class="sr"> (opens in a new tab)</span></a></p></footer>
 <script src="photos.js"></script>
-<script src="gallery.js"></script>
-<script>
-{
-  const views = { home: document.getElementById("v-home"), portfolio: document.getElementById("v-portfolio"), prints: document.getElementById("v-prints") };
-  const go = () => {
-    const h = location.hash.slice(1), spot = h && document.getElementById(h), v = h === "portfolio" || CHAPTERS.some(c => c.id === h) ? "portfolio" : h === "prints" ? h : "home";
-    for (const k in views) views[k].hidden = k !== v;
-    document.body.classList.toggle("home", v === "home");
-    for (const a of document.querySelectorAll("header nav a")) a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-    if (spot) spot.scrollIntoView(); else scrollTo(0, 0);
-  };
-  addEventListener("hashchange", go);
-  document.querySelector(".skip").onclick = e => { e.preventDefault(); document.querySelector("main:not([hidden])").focus(); };
-  go();
-}
-</script>
-<script src="hero.js"></script>
+<script src="live.js"></script>
 <script>
 (function(){
   var f=document.getElementById('join'),box=document.getElementById('mail'),said=document.getElementById('joined'),b=f.querySelector('button');

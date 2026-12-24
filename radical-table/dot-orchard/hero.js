@@ -17,7 +17,7 @@
     if (!p) continue;
     const wait = window.WAITING?.includes(p.file);
     const li = document.createElement("li");
-    li.innerHTML = `<a class="cover"><span class="art"><img class="glass" src="images/${p.file}-lens.jpg" alt=""><img class="lens-cover" src="images/lens-banner.webp" alt="">${wait ? '<span class="veil"><span>Awaiting permission</span></span>' : ""}</span><span class="name">${c.name}<small>${mine.length === 1 ? "1 photo" : mine.length + " photos"}</small></span></a>`;
+    li.innerHTML = `<a class="cover"><span class="art"><img class="glass" src="${photoSrc(p, "-lens")}" alt=""><img class="lens-cover" src="images/lens-banner.webp" alt="">${wait ? '<span class="veil"><span>Awaiting permission</span></span>' : ""}</span><span class="name">${c.name}<small>${mine.length === 1 ? "1 photo" : mine.length + " photos"}</small></span></a>`;
     if (p.focus) li.querySelector(".glass").style.objectPosition = p.focus;
     const a = li.firstChild;
     a.href = (page[0] === "#" ? "" : page) + "#" + c.id;

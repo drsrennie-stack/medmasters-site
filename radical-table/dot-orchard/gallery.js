@@ -1,3 +1,5 @@
+// Where a photo is: in this folder, or in the store that Dot publishes to
+const photoSrc = (p, size = "") => `${p.url || "images/" + p.file}${size}.jpg`;
 {
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
@@ -22,7 +24,7 @@
   /* Large photo view */
   function show(i) {
     at = (i + shown.length) % shown.length;
-    big.src = `images/${shown[at].file}.jpg`;
+    big.src = photoSrc(shown[at]);
     big.alt = shown[at].alt;
     const wait = tag(shown[at]) === AWAIT;
     chip.hidden = !wait;
@@ -41,7 +43,7 @@
   function cards() {
     const list = el("ul", { className: "covers" }, ...chapters().map(c => {
       const mine = inChapter(c), p = mine.find(q => q.cover) || mine[0];
-      const pic = el("img", { className: "glass", src: p ? `images/${p.file}-lens.jpg` : "images/aperture-small.png", alt: "" });
+      const pic = el("img", { className: "glass", src: p ? photoSrc(p, "-lens") : "images/aperture-small.png", alt: "" });
       if (p && p.focus) pic.style.objectPosition = p.focus;
       return el("li", {}, el("a", { href: "#" + c.id, className: "cover" + (p ? "" : " blank") },
         el("span", { className: "art" }, pic, el("img", { className: "lens-cover", src: "images/lens-banner.webp", alt: "" }), ...(p ? veil(p) : [])),
@@ -67,8 +69,8 @@
         el("p", { className: "big", textContent: c.name, ariaHidden: "true" }),
         el("p", { textContent: mine.length ? plural(mine.length) : "Photos coming soon" }));
       const im = el("img", { alt: p.alt, width: p.w, height: p.h, sizes: "(max-width:760px) 92vw, 45vw" });
-      im.srcset = `images/${p.file}-small.jpg ${Math.round(p.w * Math.min(1, 900 / Math.max(p.w, p.h)))}w, images/${p.file}.jpg ${p.w}w`;
-      im.src = `images/${p.file}-small.jpg`;
+      im.srcset = `${photoSrc(p, "-small")} ${Math.round(p.w * Math.min(1, 900 / Math.max(p.w, p.h)))}w, ${photoSrc(p)} ${p.w}w`;
+      im.src = photoSrc(p, "-small");
       const b = el("button", { type: "button" }, el("span", { className: "pic" }, im, ...veil(p)), el("span", { className: "sr", textContent: ", view larger" }));
       b.onclick = () => { shown = mine; name = c.name; show(mine.indexOf(p)); box.showModal(); };
       const note = tag(p);

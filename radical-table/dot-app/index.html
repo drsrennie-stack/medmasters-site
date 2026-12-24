@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dot's Photos">
+<title>Dot's Photos</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#202023;font:400 17px/1.55 Montserrat,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:36px 20px 60px}
+.icon{display:block;width:104px;height:104px;border-radius:24px;box-shadow:0 6px 20px #0002}
+h1{margin:20px 0 6px;font-size:clamp(28px,6vw,38px);font-weight:300;line-height:1.15}
+h2{margin:28px 0 0;font-size:19px;font-weight:600}
+p{margin:0 0 14px;color:#55555b}
+b{color:#202023;font-weight:600}
+ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;position:relative;padding:14px 0 14px 46px;border-top:1px solid #dcdcdf}
+li::before{content:counter(s);position:absolute;left:0;top:7px;font-size:27px;font-weight:300;color:#85602a}
+button,select,input{min-height:48px;padding:8px 20px;border:1.5px solid #202023;border-radius:8px;background:#fff;color:#202023;font:500 16px Montserrat,system-ui,sans-serif}
+button{cursor:pointer}
+.main{background:#202023;color:#fff}
+select,input{width:100%;margin-top:6px;border-width:1px;border-color:#6d6d73;font-weight:400}
+label{display:block;font-size:15px;font-weight:500}
+.two{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+:focus-visible{outline:3px solid #85602a;outline-offset:3px}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#app iframe{flex:1;width:100%;border:0}
+#strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;border-bottom:1px solid #b8893f;font-size:15px}
+#strip button{min-height:44px;padding:6px 14px;font-size:15px}
+#wait{position:absolute;top:40%;left:0;right:0;margin:0;padding:0 20px;text-align:center;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="connect" hidden>
+  <img class="icon" src="icon-192.png" alt="">
+  <h1>Connect your photo page</h1>
+  <p>Copy the private link from your email and paste it here. You only do this once on each device.</p>
+  <form id="form" novalidate>
+    <label for="link">Your private link</label>
+    <input id="link" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="oops">
+    <p id="oops" role="status" style="margin-top:8px;color:#9b2c1f"></p>
+    <button class="main" type="submit">Connect</button>
+  </form>
+</main>
+<main id="setup" hidden>
+  <img class="icon" src="icon-192.png" alt="">
+  <h1 id="setupH" tabindex="-1">Put your photos one click away</h1>
+  <p>Add this icon once. After that, click it to open your photos, approvals and invoices. Everything you save shows up on all your devices.</p>
+  <div class="two"><button type="button" class="main" id="install" hidden>Add the icon now</button><button type="button" id="openB">Open my photos</button></div>
+  <label for="kind">What are you using right now?</label>
+  <select id="kind">
+    <option value="mac-safari">Mac, in Safari</option>
+    <option value="mac-chrome">Mac, in Chrome</option>
+    <option value="win-edge">Windows, in Edge</option>
+    <option value="win-chrome">Windows, in Chrome</option>
+    <option value="iphone">iPhone or iPad</option>
+    <option value="android">Android phone or tablet</option>
+  </select>
+  <h2>How to add it</h2>
+  <ol id="steps"></ol>
+  <p style="margin-top:18px">This opens your own private page, so keep it on your devices only.</p>
+</main>
+<div id="app" role="main" hidden>
+  <div id="strip"><span>Dot's Photos</span><button type="button" id="again">Add the icon</button></div>
+  <p id="wait" role="status">Opening your photos…</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const UA = navigator.userAgent, PLACE = 'dots-photos-link', SEEN = 'dots-photos-seen';
+const phone = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const android = /Android/.test(UA), chrome = /Chrome|CriOS/.test(UA), edge = /Edg/.test(UA), mac = /Macintosh/.test(UA) && !phone;
+const apple = phone || (mac && !chrome && !/Firefox/.test(UA));
+const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const keep = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch { return null; } };
+
+/* The private part of the link comes after # and is never sent to this website's server.
+   It is kept only in this browser. Without it, this page can't open anything. */
+const FULL = /^https:\/\/script\.google\.com\/macros\/s\/([\w-]{20,120})\/exec\?k=([\w-]{16,100})$/;
+const SHORT = /#s=([\w-]{20,120})&k=([\w-]{16,100})$/;
+function read(text) {
+  const m = FULL.exec(text.trim()) || SHORT.exec(text.trim());
+  return m && { s: m[1], k: m[2] };
+}
+let mine = read(location.hash);
+if (mine) keep(PLACE, JSON.stringify(mine));
+else try { mine = JSON.parse(keep(PLACE)); } catch {}
+
+/* Chrome and Edge share what is saved here with the installed app, so the key can leave the address.
+   Safari doesn't, so there the address keeps it and the icon opens the full address. */
+if (!apple) {
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.append(l);
+} else if (mine) history.replaceState(null, '', location.pathname + '#s=' + mine.s + '&k=' + mine.k);
+
+const STEPS = {
+  'mac-safari': ['At the top of the screen, click <b>File</b>, then <b>Add to Dock</b>.', 'Click <b>Add</b>. The icon is now in your Dock.', 'To have it on the desktop too, open your <b>home folder</b>, then <b>Applications</b>. Hold <b>Option</b> and <b>Command</b> and drag the icon to your desktop.'],
+  'mac-chrome': ['Click <b>Add the icon now</b> above, if you see it. If not, click the <b>three dots</b> at the top right, then <b>Cast, save, and share</b>, then <b>Install page as app</b>.', 'Click <b>Install</b>.', 'While it’s open, right-click its icon in the Dock. Choose <b>Options</b>, then <b>Keep in Dock</b>.'],
+  'win-edge': ['Click <b>Add the icon now</b> above, if you see it. If not, click the <b>three dots</b> at the top right, then <b>More tools</b>, <b>Apps</b> and <b>Install this site as an app</b>.', 'Click <b>Install</b>.', 'If Edge asks, check <b>Create Desktop shortcut</b>, then click <b>Allow</b>.'],
+  'win-chrome': ['Click <b>Add the icon now</b> above, if you see it. If not, click the <b>three dots</b> at the top right, then <b>Cast, save, and share</b>, then <b>Install page as app</b>.', 'Click <b>Install</b>. Look for the icon on your desktop.', 'No icon there? Type <b>chrome://apps</b> in Chrome’s address bar, right-click Dot’s Photos, and choose <b>Create shortcut</b>.'],
+  iphone: ['Open this page in <b>Safari</b>.', 'Tap the <b>Share</b> button, the square with an arrow. If you don’t see it, tap the <b>three dots</b> first.', 'Scroll down and tap <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, leave it on.', 'Tap <b>Add</b>.'],
+  android: ['Tap <b>Add the icon now</b> above, if you see it. If not, open this page in <b>Chrome</b>, tap the <b>three dots</b>, then <b>Add to Home screen</b>.', 'Tap <b>Install</b> or <b>Add</b>.']
+};
+$('kind').value = phone ? 'iphone' : android ? 'android' : mac ? (chrome ? 'mac-chrome' : 'mac-safari') : edge ? 'win-edge' : 'win-chrome';
+const steps = () => { $('steps').innerHTML = STEPS[$('kind').value].map(t => '<li>' + t + '</li>').join(''); };
+$('kind').onchange = steps; steps();
+
+let ask = null, frame = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('install').hidden = false; });
+$('install').onclick = async () => { const a = ask; if (!a) return; ask = null; $('install').hidden = true; await a.prompt(); };
+addEventListener('appinstalled', () => { keep(SEEN, '1'); $('setupH').textContent = 'Done. Look for your new icon'; $('setupH').focus(); });
+
+function show(name) {
+  for (const id of ['connect', 'setup', 'app']) $(id).hidden = id !== name;
+  if (name !== 'app' || frame) return;
+  frame = document.createElement('iframe');
+  frame.title = 'Dot’s photo page'; frame.allow = 'clipboard-write';
+  frame.src = 'https://script.google.com/macros/s/' + mine.s + '/exec?k=' + mine.k;
+  frame.onload = () => { $('wait').hidden = true; };
+  if (!navigator.onLine) $('wait').textContent = 'You’re offline. Connect to the internet, then open this again.';
+  else $('app').append(frame);
+}
+$('strip').hidden = isApp;
+$('openB').onclick = () => { keep(SEEN, '1'); show('app'); };
+$('again').onclick = () => { show('setup'); $('setupH').focus(); };
+$('form').onsubmit = e => {
+  e.preventDefault();
+  mine = read($('link').value);
+  if (!mine) { $('oops').textContent = 'That isn’t the whole link. Copy all of it from your email and try again.'; $('link').setAttribute('aria-invalid', 'true'); $('link').focus(); return; }
+  keep(PLACE, JSON.stringify(mine)); show('app');
+};
+show(!mine ? 'connect' : isApp || keep(SEEN) ? 'app' : 'setup');
+</script>
+</body>
+</html>

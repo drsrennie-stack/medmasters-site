@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Dot's Photos",
+  "short_name": "Dot's Photos",
+  "description": "Photos, approvals and invoices for Dot Orchard Photography.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
