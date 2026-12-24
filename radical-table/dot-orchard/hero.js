@@ -13,7 +13,7 @@
   // The portfolio books: one cover for each chapter that has photos. Each opens its book.
   const books = document.getElementById("books"), page = books.dataset.page;
   for (const c of CHAPTERS) {
-    const mine = PHOTOS.filter(p => p.in === c.id), p = mine.find(q => q.cover) || mine[0];
+    const mine = inFolder(PHOTOS, c.id), p = mine.find(q => q.cover) || mine[0];
     if (!p) continue;
     const wait = window.WAITING?.includes(p.file);
     const li = document.createElement("li");

@@ -1,5 +1,7 @@
 // Where a photo is: in this folder, or in the store that Dot publishes to
 const photoSrc = (p, size = "") => `${p.url || "images/" + p.file}${size}.jpg`;
+// The photos in one folder, in Dot's order. A photo can be in more than one: at = { folder: place }
+const inFolder = (list, id) => list.filter(p => p.at ? id in p.at : p.in === id).sort((a, b) => a.at && b.at ? a.at[id] - b.at[id] : 0);
 {
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
@@ -12,7 +14,7 @@ const photoSrc = (p, size = "") => `${p.url || "images/" + p.file}${size}.jpg`;
   let open = null, spread = 0;           // the open chapter and which pair of pages is showing
   let shown = [], at = 0, name = "";     // the large photo view
 
-  const inChapter = c => photos.filter(p => p.in === c.id);
+  const inChapter = c => inFolder(photos, c.id);
   const chapters = () => CHAPTERS.filter(c => showEmpty || inChapter(c).length);
   // Drafts only: photos of people stay under a see-through cover until permission is recorded
   const AWAIT = "Awaiting permission";

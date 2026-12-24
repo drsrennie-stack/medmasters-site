@@ -17,7 +17,7 @@
       if (Array.isArray(list)) {
         up = list.map(p => p.id);
         // Nature and farm photos take turns, 12 each week. The ones waiting come as a name only.
-        PHOTOS = list.filter(p => p.v).map(p => ({ file: p.id, url: `${HOME}/storage/v1/object/public/dot-photos/${p.id}/${p.v}`, w: p.w, h: p.h, in: p.in, alt: p.alt, focus: FOCUS[p.id], cover: COVER.includes(p.id) }));
+        PHOTOS = list.filter(p => p.v).map(p => ({ file: p.id, url: `${HOME}/storage/v1/object/public/dot-photos/${p.id}/${p.v}`, w: p.w, h: p.h, in: p.in, at: p.at, alt: p.alt, focus: FOCUS[p.id], cover: COVER.includes(p.id) }));
       }
     } catch {}
     // A photo that is no longer published also leaves the moving photos at the top
