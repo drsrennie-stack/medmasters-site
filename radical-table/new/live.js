@@ -174,6 +174,7 @@
   var show=R.getElementById('show'),fm=R.getElementById('find');
   /* Kajabi can serve an older copy of the page for a while: give it the banner space and heading too */
   if(!show&&fm&&hits){show=document.createElement('section');show.id='show';show.className='show';show.setAttribute('aria-roledescription','carousel');show.setAttribute('aria-label','Businesses at our table');var wr=fm.closest('.wrap');wr.parentNode.insertBefore(show,wr);R.querySelector('h1').textContent="I'm looking for a business"}
+  var filmBox=R.querySelector('.film');if(show&&filmBox&&filmBox.compareDocumentPosition(show)&4)filmBox.parentNode.insertBefore(show,filmBox);
   if(show&&/[?&](q|near|type)=[^&]/.test(location.search)){show.remove();show=null}
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
