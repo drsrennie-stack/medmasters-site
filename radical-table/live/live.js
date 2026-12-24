@@ -153,7 +153,7 @@
       return fetch('/forms/2149821385/form_submissions',{method:'POST',credentials:'same-origin',body:d})
     }).then(function(r){if(!r.ok)throw 0;var q=n.value;ny.querySelectorAll('.pair,button,.small').forEach(function(x){x.hidden=true;x.style.display='none'});said.textContent='Thank you, '+q+'. One more step: look in your email for a message from The Radical Table and confirm that it was you. The notes start after that. If you do not see it, check your spam folder.';said.focus()}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
   });
-  if(!one&&!first&&!all&&!hits)return;
+  if(!one&&!first&&!all&&!hits&&!R.getElementById('notyet'))return;
   var slug=one==='?'?new URLSearchParams(location.search).get('b')||'':one;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
@@ -204,14 +204,21 @@
   }
   function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}
   function show(n){var m=R.getElementById('main');m.textContent='';m.appendChild(n)}
-  var ask=DB+'/rest/v1/businesses?select='+['slug','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
+  var ask=DB+'/rest/v1/businesses?select='+['slug','created_at','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
   if(one)ask+='&slug=eq.'+encodeURIComponent(slug);
   fetch(ask,{headers:{apikey:KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
     if(one)return show(list[0]?profile(list[0]):gone('This page is not available','The business may have changed its page or left the table.'));
+    /* the newest member is welcomed for 30 days: a card on the Join page, a tag on the home page */
+    var last=list[list.length-1],fresh=last&&Date.now()-Date.parse(last.created_at)<30*864e5?last:null,jp=R.getElementById('notyet')&&R.querySelector('.pt');
+    if(fresh&&jp&&fresh.person&&fresh.photo_url){
+      var who=fresh.person.split(',')[0],nc=add(el('div','adcard'),photo(fresh,fresh.photo_alt||''),add(el('div'),el('h2',null,'Please welcome '+who+'.'),el('p',null,fresh.name),el('p',null,fresh.summary),el('p','small soft',fresh.area),add(el('p'),link(pageOf(fresh.slug),'See '+who+String.fromCharCode(8217)+'s page'))));
+      jp.parentNode.insertBefore(add(el('section','newest'),nc),jp.nextSibling);
+    }
     var offers=[];list.forEach(function(b){b.listings.sort(byPlace).forEach(function(o){offers.push(offer(b,o))})});
     if(first&&list.length){
       var spots=[].slice.call(first.querySelectorAll('.open'));first.textContent='';
       (list.length>3?turn(list,list.length>5?1:0):list.slice().reverse()).forEach(function(b){first.appendChild(card(b))});
+      if(fresh){var fc=first.querySelector('[data-id="'+fresh.slug+'"]');if(fc)fc.querySelector('h3').after(el('p','joined','Just joined'))}
       spots.slice(0,Math.max(0,3-list.length)).forEach(function(s){first.appendChild(s)});
       var full=0; /* the list of types appears once four of them have a business */
       R.querySelectorAll('.kinds a').forEach(function(a){var t=new URL(a.href).searchParams.get('type'),n=list.filter(function(b){return b.type===t}).length;a.lastChild.textContent=n;a.parentNode.hidden=!n;if(n)full++});R.getElementById('types').hidden=full<4;
