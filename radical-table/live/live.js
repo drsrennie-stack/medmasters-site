@@ -1,7 +1,7 @@
 /* Reads published businesses from The Radical Table's database. The key below is the public one:
    the database itself decides what a visitor may read. If it cannot be reached, the page keeps the copy it was built with. */
 (function(){
-  var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative"];
+  var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative", "dot-orchard-photography"];
   var R=window.RT_ROOT||document,LIVE='https://www.theradicaltable.com/',mark=R.querySelector('[data-biz]'),one=mark&&mark.dataset.biz,first=R.getElementById('first'),some=R.getElementById('some'),all=R.getElementById('all'),hits=R.getElementById('hits');
   var stop=R.getElementById('stop');
   if(stop)stop.addEventListener('submit',function(ev){
@@ -223,6 +223,8 @@
     if(all){all.textContent='';offers.forEach(function(o){all.appendChild(o)})}
     if(hits){
       hits.textContent='';list.forEach(function(b){hits.appendChild(card(b))});
+      /* once a photographer is listed, "Photographers: this spot is open" goes away */
+      if(list.some(function(b){return b.type==='Photography and film'}))R.querySelectorAll('.open').forEach(function(s){if(s.querySelector('h3').textContent==='Photographers')s.remove()});
       window.newBiz(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}));
     }
   }).catch(function(){if(one==='?')show(gone('We could not open this page','Please check your connection and try again.'))});
