@@ -175,6 +175,17 @@
     var c=el('article'),v=link(pageOf(b.slug),'','cover');c.dataset.id=b.slug;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
     add(v,photo(b,''));return add(c,v,add(el('h3'),link(pageOf(b.slug),b.name)),el('p',null,b.summary),el('p','small soft',b.area));
   }
+  /* one marketplace card for each business: logo, photo, what they offer, one button */
+  function shop(b){
+    var top=el('div','top'),v=link(pageOf(b.slug),'','cover'),i=el('img'),ul=el('ul'),tone=/^#[0-9a-f]{6}$/i.test(b.card_color||'')?b.card_color:'#1C1816';
+    top.style.background=tone;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
+    if(b.logo_url){var l=el('img');l.src=b.logo_url;l.alt='';top.appendChild(l)}else top.appendChild(el('span',null,b.name));
+    if(!b.logo_url)top.setAttribute('aria-hidden','true');
+    i.alt='';i.src=b.card_photo_url||b.photo_url||'';if(!b.card_photo_url)v.className='cover whole',v.style.background=tone;if(i.getAttribute('src'))v.appendChild(i);
+    b.business_services.slice().sort(byPlace).map(function(s){return s.title}).concat(b.listings.slice().sort(byPlace).filter(function(o){return o.kind!=='Service'}).map(function(o){return o.title+(/^coming soon/i.test(o.description||'')?' (coming soon)':'')})).slice(0,6).forEach(function(t){ul.appendChild(el('li',null,t))});
+    var go=b.action_url?link(b.action_url,b.action_label||'Contact','btn'):link(pageOf(b.slug),'See their page','btn');go.style.background=go.style.borderColor=tone;
+    return add(el('li'),top,v,add(el('div','in'),add(el('h3'),link(pageOf(b.slug),b.name)),el('p','small soft',b.area),ul,go));
+  }
   function offer(b,o){
     var from=add(el('p','small soft'),link(pageOf(b.slug),b.name));
     return add(el('li'),add(el('div'),o.kind==='Service'?null:el('span','tag',o.kind),el('h3',null,o.title),el('p',null,o.description),from),o.link_url?link(o.link_url,o.link_label||'Learn more','btn alt'):null);
@@ -204,7 +215,7 @@
   }
   function gone(title,text){return add(el('div','wrap pg'),add(el('div','pt'),el('h1',null,title),el('p',null,text),add(el('p'),link('find.html','Find a business','btn'))))}
   function show(n){var m=R.getElementById('main');m.textContent='';m.appendChild(n)}
-  var ask=DB+'/rest/v1/businesses?select='+['slug','created_at','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
+  var ask=DB+'/rest/v1/businesses?select='+['slug','created_at','name','type','person','summary','about','area','places','search_words','works_online','photo_url','photo_alt','photo_position','logo_url','card_photo_url','card_color','action_label','action_url','business_services(title,description,position)','business_contacts(kind,value,url,position)','listings(kind,title,description,link_label,link_url,position)'].join(',')+'&status=eq.published&order=created_at.asc,name.asc';
   if(one)ask+='&slug=eq.'+encodeURIComponent(slug);
   fetch(ask,{headers:{apikey:KEY}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(list){
     if(one)return show(list[0]?profile(list[0]):gone('This page is not available','The business may have changed its page or left the table.'));
@@ -227,7 +238,7 @@
         some.textContent='';show3.forEach(function(o){some.appendChild(o)});
       }
     }
-    if(all){all.textContent='';offers.forEach(function(o){all.appendChild(o)})}
+    if(all){all.className='shops';all.textContent='';list.forEach(function(b){all.appendChild(shop(b))})}
     if(hits){
       hits.textContent='';list.forEach(function(b){hits.appendChild(card(b))});
       /* once a photographer is listed, "Photographers: this spot is open" goes away */
