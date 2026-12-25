@@ -291,6 +291,7 @@
     else if(!/^(tel|mailto|sms):/i.test(u))a.target='_top';
     return a;
   }
+  var FILMS='https://drsrennie-stack.github.io/medmasters-site/radical-table/videos/members/';
   function pageOf(s){return OWN.indexOf(s)>=0?s+'.html':'business.html?b='+encodeURIComponent(s)}
   function photo(b,alt){
     if(!b.photo_url)return null;
@@ -302,23 +303,37 @@
   }
   /* the banners at the top of Find a Business. A different business goes first each day. */
   function turned(a){var n=day%a.length;return a.slice(n).concat(a.slice(0,n)).slice(0,8)}
+  /* a member's own video: it plays inside the banner when someone presses the button, never by itself.
+     An ad can link to /?meet=<page name> so the main page opens on that member and stays there. */
+  var FILM={'refinery-aesthetics':'refinery'},meet=new URLSearchParams(location.search).get('meet');
   function banners(a){
-    var still=matchMedia('(prefers-reduced-motion: reduce)').matches,at=0,play=!still&&a.length>1,over=false,timer,said=el('p','sr'),
+    if(meet&&a.some(function(b){return b.slug===meet}))a=a.filter(function(b){return b.slug===meet}).concat(a.filter(function(b){return b.slug!==meet}));else meet=null;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches,at=0,play=!still&&a.length>1&&!meet,over=false,timer,lab,said=el('p','sr'),
     slides=a.map(function(b,n){
       var s=el('div','slide'),pic=el('div','shot'),i=el('img'),say=el('div','words'),in1=el('div','inner');
       s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',(n+1)+' of '+a.length+': '+b.name);s.style.setProperty('--tone',/^#[0-9a-f]{6}$/i.test(b.card_color||'')?b.card_color:'#1C1816');
       i.alt='';i.src=b.banner_photo_url||b.photo_url||'';i.style.objectPosition=b.banner_photo_url?'50% 50%':b.photo_position;if(i.getAttribute('src'))pic.appendChild(i);
       if(b.logo_url){var l=el('img','lg');l.src=b.logo_url;l.alt=b.name;say.appendChild(l)}else say.appendChild(el('p','nm',b.name));
       add(say,el('p','line',b.banner_line||b.summary),el('p','where',b.area),link(pageOf(b.slug),'Meet '+(b.person?b.person.split(',')[0]:b.name),'btn'));
+      if(FILM[b.slug]){
+        var w=el('button','film1','Watch the video'),url=R.getElementById('show')?FILMS+FILM[b.slug]:'';w.type='button';
+        w.onclick=function(){
+          var v=pic.querySelector('video');
+          if(v){v.pause();v.remove();pic.classList.remove('on');w.textContent='Watch the video';return}
+          play=false;if(lab)lab();v=el('video');v.controls=true;v.playsInline=true;v.src=url+'.mp4';v.poster=url+'.jpg';v.setAttribute('aria-label',b.name+' video. Music only, all the words are on the screen.');
+          pic.classList.add('on');pic.appendChild(v);w.textContent='Close the video';v.play().catch(function(){});
+        };
+        var pair=el('div','pair');pair.appendChild(say.lastChild);pair.appendChild(w);say.appendChild(pair);
+      }
       return add(s,add(in1,say,pic));
     });
-    function go(n,tell){at=(n+a.length)%a.length;slides.forEach(function(s,k){s.classList.toggle('on',k===at);s.inert=k!==at;if(k===at)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true')});if(tell)said.textContent=slides[at].getAttribute('aria-label')}
+    function go(n,tell){show.querySelectorAll('video').forEach(function(v){v.pause()});at=(n+a.length)%a.length;slides.forEach(function(s,k){s.classList.toggle('on',k===at);s.inert=k!==at;if(k===at)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true')});if(tell)said.textContent=slides[at].getAttribute('aria-label')}
     function wait(){clearTimeout(timer);if(play)timer=setTimeout(function(){if(!over&&!document.hidden)go(at+1);wait()},6500)}
     show.textContent='';slides.forEach(function(s){show.appendChild(s)});
     if(a.length>1){
       var bar=el('div','bar'),back=el('button',null,'Back'),stop=el('button'),next=el('button',null,'Next');said.setAttribute('role','status');
       [back,stop,next].forEach(function(b){b.type='button';bar.appendChild(b)});
-      var lab=function(){stop.textContent=play?'Pause':'Play';wait()};
+      lab=function(){stop.textContent=play?'Pause':'Play';wait()};
       back.onclick=function(){play=false;lab();go(at-1,1)};next.onclick=function(){play=false;lab();go(at+1,1)};stop.onclick=function(){play=!play;lab()};
       show.onmouseenter=function(){over=true};show.onmouseleave=function(){over=false};
       show.addEventListener('focusin',function(e){if(!bar.contains(e.target))over=true});show.addEventListener('focusout',function(){over=false});
