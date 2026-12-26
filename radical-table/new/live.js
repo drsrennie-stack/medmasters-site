@@ -70,6 +70,20 @@
     /* booking questions follow the choice */
     function booking(){var c=inf.querySelector('[name=book]:checked'),v=c?c.value:'';g('booking').hidden=!v||/^(No|Call)/.test(v);g('booklinkbox').hidden=!/already/.test(v);g('bookmore').hidden=/already/.test(v)}
     function logo(){var c=inf.querySelector('[name=logo_plan]:checked'),v=c?c.value:'';g('havelogo').hidden=v!='I have a logo';g('makelogo').hidden=v!='Create a logo for me'}
+    /* the card that goes up right away starts from what they already typed */
+    var STATES=[].map.call(g('card_state').options,function(o){return o.value}).filter(Boolean),AB={CA:'California',WI:'Wisconsin'};
+    function card(first){
+      var on=inf.querySelector('[name=card_now]').checked;g('cardbox').hidden=!on;if(!on||!first)return;
+      var put=function(i,v){if(!g(i).value&&v)g(i).value=v.slice(0,g(i).maxLength>0?g(i).maxLength:300)},p=g('town').value.split(','),q=(p[1]||'').trim(),st=AB[q.toUpperCase()]||STATES.filter(function(x){return x.toLowerCase()===q.toLowerCase()})[0];
+      put('card_what',readItems('services').map(function(x){return x.title}).filter(Boolean).join(', ')||g('summary').value.trim());put('card_city',p[0].trim());if(st&&!g('card_state').value)g('card_state').value=st;
+      put('card_contact',inf.querySelector('[name=show_phone]').checked&&g('phone').value.trim()||inf.querySelector('[name=show_email]').checked&&g('public_email').value.trim()||'')}
+    function cardCheck(){
+      if(!inf.querySelector('[name=card_now]').checked)return true;var c=g('card_contact').value.trim();
+      if(!g('type').value)return bad(1,g('type'),'Please choose your type of business, so your card goes in the right place.');
+      if(!g('card_what').value.trim())return bad(5,g('card_what'),'Please say what you do, for your card.');
+      if(!g('card_city').value.trim())return bad(5,g('card_city'),'Please type your town, for your card.');
+      if(!g('card_state').value)return bad(5,g('card_state'),'Please choose your state, for your card.');
+      if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(c)&&c.replace(/[^0-9]/g,'').length<10)return bad(5,g('card_contact'),'Please type a business phone or email that customers can use.');return true}
     /* the lettering choices show the person's own business name */
     function names(){var v=g('business').value.trim()||'Your business name';inf.querySelectorAll('[data-say]').forEach(function(b){b.textContent=v})}
     var fs=mk('style');fs.textContent=[['Newsreader','newsreader'],['Source Serif','source-serif-4'],['Fraunces','fraunces'],['Libre Franklin','libre-franklin'],['Archivo','archivo'],['Bricolage','bricolage-grotesque']].map(function(x){return '@font-face{font-family:"'+x[0]+'";src:url(https://drsrennie-stack.github.io/medmasters-site/radical-table/fonts/'+x[1]+'.woff2) format("woff2");font-weight:200 900;font-display:swap}'}).join('');document.head.appendChild(fs);
@@ -82,7 +96,7 @@
       inf.querySelectorAll('[name]').forEach(function(x){var v=d[x.name];if(x.type=='checkbox')x.checked=!!v;else if(x.type=='radio')x.checked=x.value===v;else if(x.name!='web')x.value=v||''});
       inf.querySelectorAll('[data-in=feel]').forEach(function(x){x.checked=(d.feel||[]).indexOf(x.value)>-1});
       hues=(Array.isArray(d.colors)?d.colors:[]).filter(function(h){return /^#[0-9a-f]{6}$/i.test(h)});drawHues();
-      Object.keys(REP).forEach(function(k){box(k).querySelector('.set').textContent='';(d[k]||[]).forEach(function(v){addItem(k,v)})});['services','likes'].forEach(function(k){if(!(d[k]||[]).length)addItem(k)});booking();logo();names()}
+      Object.keys(REP).forEach(function(k){box(k).querySelector('.set').textContent='';(d[k]||[]).forEach(function(v){addItem(k,v)})});['services','likes'].forEach(function(k){if(!(d[k]||[]).length)addItem(k)});booking();logo();names();card()}
     function go(n,quiet){
       at=n;inf.querySelectorAll('.stage').forEach(function(s){s.hidden=+s.dataset.stage!==n});
       R.querySelectorAll('[data-go]').forEach(function(b){if(+b.dataset.go===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
@@ -104,7 +118,7 @@
     var EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/svg+xml':'svg','application/pdf':'pdf','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'};
     async function rpc(n,b){var r=await fetch(DB+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error((await r.json().catch(function(){return {}})).message||'');return r.status==204?null:r.json().catch(function(){return null})}
     async function send(){
-      if(!check())return;var all=allFiles(),d=read();if(all.length&&!d.rights)return bad(3,inf.querySelector('[name=rights]'),'Please check the box that says you may use these files.');
+      if(!check()||!cardCheck())return;var all=allFiles(),d=read();if(all.length&&!d.rights)return bad(3,inf.querySelector('[name=rights]'),'Please check the box that says you may use these files.');
       if(busy)return;busy=true;var btns=inf.querySelectorAll('.acts button');btns.forEach(function(b){b.disabled=true});said.textContent='Sending your answers...';
       try{
         /* trying again after a dropped connection picks up where it stopped */
@@ -117,6 +131,10 @@
           if(!x.ok&&x.status!=409){var m=await x.json().catch(function(){return {}});if(!/exist|duplicate/i.test(m.message||''))throw new Error('')}
           o.path=path}
         await rpc('page_info_finish',{which:sentId,files:all.map(function(o){return {path:o.path,name:o.file.name,about:o.about||''}})});
+        if(d.card_now){
+          said.textContent='Putting your card up.';var up='';
+          try{up=await rpc('add_listing',{business:d.business,type:d.type,services:d.card_what,city:d.card_city,state:d.card_state,contact:d.card_contact,website:/^(https?:[/][/])?[^ "<>@]+[.][^ "<>@]+$/i.test(d.website)?d.website:'',owner_name:d.first_name,owner_email:d.email,agreed:true,wants_notes:false,web:g('web').value})}catch(e){}
+          g('donecard').textContent=up==='published'?'Your card is on the website now, under '+d.type+'.':up==='review'?'We are checking your card before it goes up. If you already have a card in the listings, that one stays up.':'Your card did not go up this time. We have your answers, and you can add the card yourself from the business listings.';g('donecard').hidden=g('donesee').hidden=false}
         try{localStorage.removeItem(SAVE)}catch(e){}
         g('donewords').textContent='Your answers'+(all.length?' and '+all.length+(all.length==1?' file':' files'):'')+' came through, '+d.first_name+'.';
         inf.hidden=true;R.querySelector('.walk').parentNode.hidden=true;R.querySelector('.brief .pt').hidden=true;g('infodone').hidden=false;g('infodone').querySelector('h1').focus({preventScroll:true});g('infodone').scrollIntoView({block:'center'});
@@ -128,7 +146,7 @@
     g('infoback').onclick=function(){go(at-1)};
     R.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var n=+b.dataset.go;if(at===1&&n>1&&!check())return;keep();go(n)}});
     inf.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){addItem(b.dataset.add,null,true)}});
-    inf.addEventListener('input',function(e){var n=e.target.name;e.target.removeAttribute('aria-invalid');if(n=='book')booking();if(n=='logo_plan')logo();if(n=='business')names();keep()});
+    inf.addEventListener('input',function(e){var n=e.target.name;e.target.removeAttribute('aria-invalid');if(n=='book')booking();if(n=='logo_plan')logo();if(n=='business')names();if(n=='card_now')card(true);keep()});
     var sure=false;g('wipe').onclick=function(){if(!sure){sure=true;this.textContent='Press again to clear everything you typed';return}sure=false;this.textContent='Clear them';try{localStorage.removeItem(SAVE)}catch(e){}fill({});Object.keys(got).forEach(function(k){got[k]=[];drawFiles(k)});go(1);say('Everything is cleared.')};
     window.addEventListener('beforeunload',function(e){if(!inf.hidden&&allFiles().length)e.preventDefault()});
     var old={};try{old=JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){}fill(old);go(1,true);if(old.first_name||old.business)say('We kept what you typed last time.');
@@ -206,7 +224,7 @@
     var post={method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'};
     Promise.all([get('businesses?select=slug,name,type,area,places,search_words,works_online,summary,logo_url,card_photo_url,card_photo_alt,card_color,business_contacts(kind,value,url),business_services(title,position)&status=eq.published'),get('rpc/listings_public',post),get('rpc/thumbs_public',post).catch(function(){return[]})]).then(function(got){
       rows=got[0].map(function(b){return{id:b.slug,name:b.name,type:b.type,sv:b.business_services.sort(function(x,y){return x.position-y.position}).map(function(s){return s.title}).join(', '),town:b.area,mem:b,more:b.places+' '+b.search_words,online:b.works_online,links:b.business_contacts.filter(function(c){return /^(Phone|Email|Website)$/.test(c.kind)&&c.url&&c.url.indexOf('/'+b.slug)<0}).map(function(c){return[c.url,c.kind==='Phone'?c.value:c.kind,c.kind==='Website']}).concat([['/'+b.slug,'See their page',false]])}})
-      .concat(got[1].map(function(o){var m=o.contact.indexOf('@')>0,d=o.contact.replace(/[^0-9]/g,'');return{id:'f'+o.id,name:o.business,type:o.type,sv:o.services,town:o.city+', '+o.state,more:'',links:[m?['mailto:'+o.contact,'Email',false]:['tel:'+(d.length===10?'+1':'+')+d,o.contact,false]].concat(/^https?:[/][/]/.test(o.website)?[[o.website,'Website',true]]:[])}}))
+      .concat(got[1].filter(function(o){/* a member's bigger card takes the place of the small one */return !got[0].some(function(b){return b.name.trim().toLowerCase()===o.business.trim().toLowerCase()&&((b.area||'')+' '+(b.places||'')).toLowerCase().indexOf(o.city.trim().toLowerCase())>=0})}).map(function(o){var m=o.contact.indexOf('@')>0,d=o.contact.replace(/[^0-9]/g,'');return{id:'f'+o.id,name:o.business,type:o.type,sv:o.services,town:o.city+', '+o.state,more:'',links:[m?['mailto:'+o.contact,'Email',false]:['tel:'+(d.length===10?'+1':'+')+d,o.contact,false]].concat(/^https?:[/][/]/.test(o.website)?[[o.website,'Website',true]]:[])}}))
       .sort(function(x,y){return x.name.toLowerCase()<y.name.toLowerCase()?-1:1});
       var names=rows.map(function(o){return o.type}).filter(function(t,i,a){return a.indexOf(t)===i}).sort(function(x,y){return x==='Something else'?1:y==='Something else'?-1:x<y?-1:1});
       [].slice.call(lc.children).forEach(function(n){if(n!==mine)n.remove()});
