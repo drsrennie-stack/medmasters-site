@@ -1,3 +1,4 @@
+/* Copyright 2026 MedMasters Collaborative, LLC. All rights reserved. */
 /* Draws a business page from its information and a template.
    The template (order, lettering, words, starting color) lives in the database apart from the business's own words and photos,
    so changing a template never changes what someone wrote. Everything is added as text, never as HTML. */
