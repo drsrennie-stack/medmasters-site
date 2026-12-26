@@ -125,7 +125,7 @@
     ['Design', 'Pick a design', 'You can change this at any time. Your words and photos stay the same.', function (f) {
       f.append(choose('looks', 'Designs', 'template', looks.map(function (t) { return [t.id, t.name, t.fits]; }), function (o) { return el('span', { style: 'padding:0' }, el('img', { src: 'looks/' + o[0] + '.webp', alt: '', width: 420, height: 295 }), el('span', {}, el('b', { text: o[1] }), el('small', { text: o[2] }))); }));
       var fs = el('fieldset', { 'class': 'kinds' }, el('legend', { text: 'Which version?' }));
-      [[false, 'Included: a landing page', 'One page that comes with your membership. Everything people need to find you and call.'], [true, 'Upgraded: a website', 'Separate pages for home, services, about, photos and contact, with a menu. Click the menu in the preview to look around.']].forEach(function (o) {
+      [[false, 'Included: a member page', 'One page that comes with your membership. Everything people need to find you and call.'], [true, 'Upgraded: a website', 'Separate pages for home, services, about, photos and contact, with a menu. Click the menu in the preview to look around.']].forEach(function (o) {
         var i = el('input', { type: 'radio', name: 'plus' }); i.checked = d.plus === o[0]; i.addEventListener('change', function () { d.plus = o[0]; touched(); }); fs.append(el('label', {}, i, el('span', {}, el('b', { text: o[1] }), el('small', { text: o[2] }))));
       });
       f.append(fs, el('p', { 'class': 'soft', text: 'You can try both. Switching never changes your words or photos.' }));
