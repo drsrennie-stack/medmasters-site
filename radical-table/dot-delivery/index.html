@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Send photos to your clients</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#202023;font:400 17px/1.6 Montserrat,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:44px 20px 70px}
+h1{margin:0 0 8px;font-size:clamp(30px,6vw,42px);font-weight:300;line-height:1.12}
+p{margin:0 0 14px;color:#55555b}
+ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;position:relative;padding:20px 0 20px 54px;border-top:1px solid #dcdcdf}
+li::before{content:counter(s);position:absolute;left:0;top:14px;font-size:30px;font-weight:300;color:#85602a}
+h2{margin:0 0 6px;font-size:19px;font-weight:600;line-height:1.4}
+li p:last-child{margin:0}b{color:#202023;font-weight:600}
+button,a.b{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border:1.5px solid #202023;border-radius:8px;background:#202023;color:#fff;font:500 16px Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a.b{background:#fff;color:#202023}:focus-visible{outline:3px solid #85602a;outline-offset:3px}
+button:disabled{opacity:.6}#s{margin:10px 0 0;font-weight:500;color:#202023;min-height:1.6em}
+.w{display:block;margin:12px 0 8px;padding:14px 16px;border:1px solid #dcdcdf;border-radius:8px;color:#202023;white-space:pre-line}.r{display:inline-block;margin-left:12px;font-weight:500;color:#202023}ul{margin:0;padding-left:20px;color:#55555b}ul li{counter-increment:none;padding:3px 0;border:0}ul li::before{content:none}textarea{display:block;width:100%;height:130px;margin-top:10px;font:13px monospace}[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lab{margin:18px 0 0;color:#202023;font-weight:600}.w{overflow-wrap:anywhere;margin-top:6px}p{overflow-wrap:anywhere}label{display:block;margin:14px 0 4px;color:#202023;font-weight:600}input{width:100%;min-height:50px;padding:8px 14px;border:1.5px solid #6b6b70;border-radius:8px;background:#fff;color:#202023;font:400 16px Montserrat,system-ui,sans-serif}</style></head><body><main>
+<h1>Send photos to your clients</h1>
+<p>Clients get their finished photos by a private link. It’s free, the photos stay full size, and it takes about 10 minutes plus upload time. Google changes its buttons now and then, so if a name is a little different, pick the closest one.</p>
+<ol><li><h2>Open Google Drive</h2><p>Use a computer, and sign in as <b>dotorchardphotography@gmail.com</b>, not your personal account.</p><p><a class="b" href="https://drive.google.com" target="_blank" rel="noopener">Open Google Drive<span class="sr"> (opens in a new tab)</span></a></p></li>
+<li><h2>Make a folder for this client</h2><p>Click <b>New</b>, then <b>New folder</b>. Use the client’s last name and the date, like “Miller, June 12.” Give every client a separate folder, because the link opens everything inside it.</p></li>
+<li><h2>Add the finished photos</h2><p>Open the folder and drag in the edited, full-size photos without the watermark. Wait until every photo says it’s uploaded. Keep your own copy on your computer or a backup drive too.</p></li>
+<li><h2>Check that the client has paid</h2><p>Send the link after the balance is paid. Once someone has the link, they can download everything.</p></li>
+<li><h2>Get the link</h2><p>Right-click the folder, choose <b>Share</b>, then <b>Share</b> again. Under <b>General access</b>, change <b>Restricted</b> to <b>Anyone with the link</b>. Leave the role on <b>Viewer</b>. Click <b>Copy link</b>, then <b>Done</b>.</p></li>
+<li><h2>Test the link</h2><p>In Chrome, open the <b>three dots</b> menu and choose <b>New Incognito window</b>. Paste the link there. You should see the photos without signing in, just like your client will.</p></li>
+<li><h2>Email your client</h2><p>Fill in these two boxes and the email fills itself in. Nothing you type here is saved.</p>
+<label for="n">Client’s first name</label><input id="n" type="text" autocomplete="off"><label for="l">Folder link</label><input id="l" type="url" inputmode="url" autocomplete="off">
+<p class="lab">Subject</p><p class="w">Your photos are ready</p><button type="button" class="c">Copy</button><span class="r" role="status"></span>
+<p class="lab">Email</p><p class="w" id="m"></p><button type="button" class="c">Copy</button><span class="r" role="status"></span><p style="margin-top:16px"><a class="b" href="https://mail.google.com" target="_blank" rel="noopener">Open Gmail<span class="sr"> (opens in a new tab)</span></a></p></li>
+<li><h2>After 30 days, turn off the link</h2><p>Put a reminder on your calendar. Make sure you have your own copy, then right-click the folder, choose <b>Share</b> twice, and change <b>Anyone with the link</b> back to <b>Restricted</b>. You can delete the folder then if you need the space. Google gives you 15 GB free, shared with your Gmail. If you run out, 100 GB is about $2 a month.</p></li>
+</ol>
+<h2 style="margin-top:34px">Good to know</h2><ul><li>Don’t send finished photos by text or Facebook. Both can shrink them.</li><li>If a client wants a USB drive, you can offer it as an extra and charge for the drive and mailing.</li><li>Sending photos to a client doesn’t give you permission to post them. That still needs the signed form.</li></ul></main>
+<script>
+const n=document.getElementById('n'),l=document.getElementById('l'),m=document.getElementById('m');
+function fill(){m.textContent=`Hi ${n.value.trim()||'[first name]'},
+
+Your photos are ready! You can see them and download them here:
+${l.value.trim()||'[folder link]'}
+
+A computer is the easiest way to save them all. Open the link, click the folder name at the top, and choose Download. They’ll arrive in a zip file, so double-click it to open it. On a phone, open each photo and choose Download.
+
+Please save them within 30 days, because the link will be turned off after that. It’s a good idea to keep a second copy somewhere safe.
+
+You’re welcome to print them and share them with family and friends. Anyone who has the link can open the photos, so only send it to people you trust.
+
+Thank you for letting me take your photos!
+
+Dot
+Dot Orchard Photography
+715-869-9922`}
+n.oninput=l.oninput=fill;fill();
+document.querySelectorAll('.c').forEach(b=>{const w=b.previousElementSibling,r=b.nextElementSibling;b.setAttribute('aria-label','Copy the '+w.previousElementSibling.textContent.toLowerCase());b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(w.textContent);ok=true}catch{const s=getSelection();s.selectAllChildren(w);try{ok=document.execCommand('copy')}catch{}}r.textContent=ok?'Copied':'The words are selected. Copy them from there.'}})</script></body></html>
