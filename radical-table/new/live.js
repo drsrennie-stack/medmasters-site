@@ -174,6 +174,26 @@
   var fl=R.getElementById('freeform');
   // The button stays off until this code is here, so nothing typed can end up in the web address
   if(fl)fl.querySelector('button').disabled=false;
+  // Each local ad links here with its own place, so the page talks about the same area as the ad
+  var pl=/[?&]place=(wisconsin|northern-california)(?:&|$)/.exec(location.search);
+  if(fl&&pl&&R.getElementById('fl_where')){
+    var wi=pl[1]==='wisconsin';
+    R.getElementById('fl_h').textContent='List your '+(wi?'Central Wisconsin':'Northern California')+' business for free';
+    R.getElementById('fl_where').textContent=wi?'We have a local table in Central Wisconsin, around Stevens Point and Plover. Our office is in Fairfield, California, where our other local table is.':'We have a local table around Fairfield, Vacaville and Napa, and our office is in Fairfield.';
+    R.getElementById('fl_state').value=wi?'Wisconsin':'California';
+  }
+  // The sample card turns into theirs as they type
+  if(fl&&R.getElementById('fl_card'))(function(){
+    var card=R.getElementById('fl_card'),note=R.getElementById('fl_cardnote'),was={},wasNote=note.textContent,at=function(k){return card.querySelector('[data-c='+k+']')},g=function(i){return R.getElementById('fl_'+i).value.trim()};
+    ['type','business','what','town','public'].forEach(function(k){was[k]=at(k).textContent});
+    var blank={type:'Kind of business',business:'Your business name',what:'What you do',town:was.town,public:was.public};
+    function show(){
+      var v={type:g('type'),business:g('business'),what:g('what'),town:[g('city'),g('state')].filter(Boolean).join(', '),public:g('public')},any=v.type||v.business||v.what||g('city')||v.public;
+      Object.keys(v).forEach(function(k){at(k).textContent=v[k]||(any?blank:was)[k]});
+      note.textContent=any?'This is your card so far.':wasNote;
+    }
+    fl.addEventListener('input',show);fl.addEventListener('change',show);show();
+  })();
   if(fl)fl.addEventListener('submit',function(ev){
     ev.preventDefault();var g=function(i){return R.getElementById('fl_'+i)},said=R.getElementById('freesaid'),b=fl.querySelector('button'),v={},bad='',mail=/^[^@ ]+@[^@ ]+[.][^@ ]+$/;
     [['business','Please type your business name.'],['type','Please choose the kind of business.'],['what','Please tell us what services you offer.'],['city','Please type your town.'],['state','Please choose your state.'],['public','Please type a business phone or email that customers can use.'],['web',''],['name','Please type your name.'],['email','Please type your whole email address, such as name@example.com.']].forEach(function(q){
