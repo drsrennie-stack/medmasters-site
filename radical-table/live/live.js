@@ -188,7 +188,7 @@
     ['type','business','what','town','public'].forEach(function(k){was[k]=at(k).textContent});
     var blank={type:'Kind of business',business:'Your business name',what:'What you do',town:was.town,public:was.public};
     function show(){
-      var v={type:g('type'),business:g('business'),what:g('what'),town:[g('city'),g('state')].filter(Boolean).join(', '),public:g('public')},any=v.type||v.business||v.what||g('city')||v.public;
+      var v={type:g('type'),business:g('business'),what:g('what'),town:g('city')||g('state')?(g('city')||'Your town')+', '+(g('state')||'your state'):'',public:g('public')},any=v.type||v.business||v.what||g('city')||v.public;
       Object.keys(v).forEach(function(k){at(k).textContent=v[k]||(any?blank:was)[k]});
       note.textContent=any?'This is your card so far.':wasNote;
     }
