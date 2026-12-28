@@ -418,3 +418,20 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:0 var(--gut)}
   .kinds p:not(.ask){display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:10px;margin-top:10px}
   .kinds b{font-size:36px}
 }
+
+/* Dot can change the words, prices and banner. Sizes for any number of price groups. */
+.wait :is(.stage,.ticker ul,.line h2,.meet,.contact address,.contact h2,#soon,.intro h1){visibility:hidden}
+.hold .prices{display:none}
+.kinds{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));row-gap:clamp(22px,2.4vw,32px)}
+.kinds>div+div.lead{border-left:0;padding-left:0}
+.kinds:empty{margin:0}
+.kinds b,.kinds h3,.ask,.fine{overflow-wrap:anywhere}
+.tariff .ask{margin:0 0 18px;font-size:15px;line-height:1.55}
+.site .tariff .ask a{color:#85602a;font-weight:500}
+.site .tariff .ask a:hover{color:var(--ink)}
+.tariff .fine p+p{margin-top:8px}
+#first p,#more p{white-space:pre-line}
+#first p{max-width:38em;margin-top:10px;font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--soft)}
+#moreB.none{display:none}
+#soon p+p{margin-top:12px}
+@media(max-width:760px){.kinds{grid-template-columns:minmax(0,1fr)}.kinds>div+div.lead{border-top:1px solid #e6e4e1;padding-top:20px}}

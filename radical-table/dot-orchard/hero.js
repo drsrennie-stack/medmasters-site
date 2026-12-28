@@ -1,8 +1,9 @@
 /* The landing page: moving photos at the top and a moving row of portfolio books. One Pause button stops both. They stop for anyone who asks their device for less motion. */
 {
-  const hero = document.getElementById("hero"), slides = [...hero.querySelectorAll(".slide")];
+  const hero = document.getElementById("hero"), find = () => [...hero.querySelectorAll(".slide")];
+  let slides = find();
   const stop = document.getElementById("h-stop"), still = matchMedia("(prefers-reduced-motion: reduce)");
-  let at = 0, playing = !still.matches, timer;
+  let at = 0, playing = !still.matches && !window.EDITING, timer;
   // Drafts only: mark photos that still need permission
   for (const s of slides) if (window.WAITING?.includes(s.dataset.photo)) {
     const p = document.createElement("p");
@@ -30,9 +31,10 @@
     books.scrollTo({ left: to, behavior: still.matches ? "auto" : "smooth" });
   };
   const show = i => {
+    if (!slides.length) return;
     at = (i + slides.length) % slides.length;
     slides.forEach((s, k) => { s.classList.toggle("on", k === at); s.inert = k !== at; });
-    document.body.classList.toggle("photo", at > 0);
+    document.body.classList.toggle("photo", Boolean(slides[at].dataset.photo));
   };
   const wait = () => {
     clearTimeout(timer);
@@ -50,8 +52,12 @@
   document.getElementById("b-back").onclick = () => { playing = false; label(); slide(-2); };
   document.getElementById("b-next").onclick = () => { playing = false; label(); slide(2); };
   still.addEventListener("change", () => { if (still.matches) { playing = false; label(); } });
+  // With no banner photos at all, only the moving words stay
+  if (!slides.length && !window.EDITING) { hero.querySelector(".stage").hidden = true; hero.querySelector(".foot .steer").hidden = true; }
   show(0);
   label();
+  // Edit mode adds, moves and removes banner photos
+  window.HERO = { get at() { return at; }, redo(i) { slides = find(); show(i); } };
 }
 
 /* Meet Dot: the rest of the story opens with a button. Without JavaScript it is all showing. */
@@ -59,7 +65,7 @@
   const more = document.getElementById("more"), b = document.getElementById("moreB");
   const set = open => { more.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Read less" : "Read more"; };
   b.hidden = false;
-  set(false);
+  set(Boolean(window.EDITING));
   b.onclick = () => {
     const open = more.hidden;
     set(open);

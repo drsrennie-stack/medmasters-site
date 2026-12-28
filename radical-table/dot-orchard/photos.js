@@ -16,7 +16,6 @@ let PHOTOS = [
   { file: "white-horse-in-pasture", w: 1200, h: 800, in: "country", alt: "White horse standing in a golden pasture with rows of fences behind it" },
   { file: "calf-in-wildflowers", w: 1200, h: 800, in: "country", alt: "Brown and white calf looking at the camera from a field of wildflowers" },
   { file: "pony-black-and-white", w: 1200, h: 800, in: "country", alt: "Black and white photo of a shaggy pony walking toward the camera" },
-  { file: "hummingbird-on-canna", w: 1200, h: 801, in: "nature", focus: "36% 50%", alt: "Green hummingbird with its beak open in front of a bright red flower" },
   { file: "red-fox-resting", w: 1200, h: 800, in: "nature", alt: "Young red fox lying on pine needles and looking to the side" },
   { file: "buck-in-autumn-light", w: 1200, h: 800, in: "nature", alt: "White-tailed buck with tall antlers looking at the camera in warm autumn light" },
   { file: "blue-jay-in-autumn", w: 1200, h: 800, in: "nature", alt: "Blue jay on a branch with orange and yellow leaves behind it" },
@@ -29,9 +28,8 @@ const FOCUS = {
   "graduate-in-cap": "62% 32%",
   "man-and-child": "32% 40%",
   "graduation-line": "46% 50%",
-  "spaniel-on-path": "30% 50%",
   "truck-in-sunflowers": "50% 50%",
-  "hummingbird-on-canna": "36% 50%",
+  "spaniel-on-path": "30% 50%",
   "wood-duck": "45% 50%"
 };
 const COVER = [];
