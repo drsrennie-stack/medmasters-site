@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample member page with text to book</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../page/page.css">
+<style>
+.book{background:var(--tint);padding:34px 34px 38px!important;margin:34px 0 14px}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero .two{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.biz .hero .two .go{margin:0}.biz.t-steady .hero .two .line{background:none;color:#fff;border:2px solid #fff}.biz.t-steady .hero .two .line:hover{background:#fff;color:#1C1816}
+.book>p{max-width:36em;margin-bottom:20px}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.book label,.book legend{display:block;font-weight:700;margin-bottom:6px;padding:0}
+.book input,.book select,.book textarea{width:100%;min-height:50px;padding:11px 13px;font:inherit;color:#1C1816;background:#fff;border:1px solid #767170;border-radius:0}
+.book .wide{grid-column:1/-1}
+.book :is(input,select,textarea,button):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.book button{border:0;font:inherit;font-weight:700;cursor:pointer;font-size:1.08rem}
+.book .say-it{margin-top:14px;font-size:.96rem}
+.book output{display:block}.book output p{margin-top:12px}.book output .msg{background:#fff;border-left:5px solid var(--brand);padding:14px 16px;white-space:pre-line}
+@media(max-width:640px){.book{padding:26px 18px 30px!important}.book form{grid-template-columns:minmax(0,1fr)}.book button{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="page"></div>
+<script src="../page/page.js"></script>
+<script>
+(function () {
+  var PHONE = '(707) 555-0123', NUM = '+17075550123', box = document.getElementById('page');
+  RTPage.render(box, {
+    template: 'steady', brand: '#2B2E30', font: 'strong', settings: { order: ['services', 'story', 'contact'], words: { services: 'What I do', story: 'About me', contact: 'Call or text' } },
+    name: 'Your Business Name', person: 'Your first name', area: 'Serving Fairfield, Vacaville and nearby towns',
+    headline: 'Good work from someone local.', intro: 'Call or text me. I answer my own phone.',
+    hero: { url: '../page/samples/steady-1.webp', alt: 'A worker standing on the wooden frame of a new building' },
+    services: [{ title: 'Your first service', description: 'One or two plain sentences about what people get.' }, { title: 'Your second service', description: 'What it includes, and a starting price if you want to show one.' }, { title: 'Your third service', description: 'You tell us what you do. We write it up with you.' }],
+    story: 'This is where your story goes. How you got started, how long you have done this work, and why you care about doing it right.\nA few sentences is plenty.',
+    contacts: [{ kind: 'Call', value: PHONE, url: 'tel:' + NUM }], hours: [{ day: 'Monday to Friday', time: '8 AM to 5 PM' }, { day: 'Saturday', time: 'By request' }],
+    action: { label: 'Call ' + PHONE, url: 'tel:' + NUM }
+  });
+  var note = document.createElement('aside'); note.className = 'sample'; note.textContent = 'This is a sample. The business and the phone number are made up.'; box.before(note);
+
+  var s = document.createElement('section'); s.className = 'book'; s.id = 'book'; s.setAttribute('aria-labelledby', 'bh');
+  s.innerHTML = '<h2 id="bh">Text me to book</h2><p>Pick what you need. Your phone writes the text for you, and you press Send.</p>' +
+    '<form novalidate><div><label for="n">Your first name</label><input id="n" autocomplete="given-name" required></div>' +
+    '<div><label for="w">What do you need?</label><select id="w"><option>Your first service</option><option>Your second service</option><option>Your third service</option><option>Something else</option></select></div>' +
+    '<div><label for="d">What day works?</label><input id="d" type="date"></div>' +
+    '<div><label for="t">What time?</label><select id="t"><option>Morning</option><option>Afternoon</option><option>Either one</option></select></div>' +
+    '<div class="wide"><label for="m">Anything I should know? (optional)</label><textarea id="m" rows="2"></textarea></div>' +
+    '<div class="wide"><button class="go" type="submit">Text my request</button><p class="say-it">I\'ll text you back to confirm the time.</p><output aria-live="polite"></output></div></form>';
+  var rest = document.querySelector('.rest'); rest.insertBefore(s, rest.querySelector('.s-story'));
+  var call = document.querySelector('.say .go'), two = document.createElement('div'), t = document.createElement('a');
+  two.className = 'two'; call.before(two); t.className = 'go'; t.href = '#book'; t.textContent = 'Text me to book'; call.classList.add('line'); two.append(t, call);
+  s.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (i) { return document.getElementById(i).value.trim(); }, out = s.querySelector('output'), n = document.getElementById('n');
+    out.textContent = '';
+    function p(t, c) { var x = document.createElement('p'); x.textContent = t; if (c) x.className = c; out.append(x); }
+    if (!v('n')) { n.setAttribute('aria-invalid', 'true'); p('Please add your first name.'); n.focus(); return; }
+    n.removeAttribute('aria-invalid');
+    var day = v('d') ? new Date(v('d') + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : 'any day';
+    var msg = 'Hi, this is ' + v('n') + '. I\'d like to book: ' + v('w') + '.\nDay: ' + day + '\nTime: ' + v('t') + (v('m') ? '\nNote: ' + v('m') : '');
+    p('Here is the text. If it didn\'t open by itself, send this to ' + PHONE + ':'); p(msg, 'msg');
+    location.href = 'sms:' + NUM + '?&body=' + encodeURIComponent(msg);
+  });
+})();
+</script>
+<script>
+(function () {
+  var last = 0;
+  function send() { var h = Math.ceil(document.body.scrollHeight); if (h === last) return; last = h; window.parent.postMessage({ type: 'iframe-height', id: 'text-to-book', height: h }, '*'); }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send); window.addEventListener('resize', send); send();
+})();
+</script>
+</body>
+</html>
