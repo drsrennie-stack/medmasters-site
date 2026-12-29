@@ -8,7 +8,7 @@
     var box=document.createElement('div'),host=window.RT_ROOT&&window.RT_ROOT.host,id=null,seen=false;
     if(host){var slot=document.createElement('slot');slot.name='human';form.insertBefore(slot,before);box.slot='human';host.append(box)}else form.insertBefore(box,before);
     var draw=function(){id=window.turnstile.render(box,{sitekey:'0x4AAAAAAHH1r_4UTLICtwV-',theme:'light',action:'listing'})};
-    var load=function(){if(seen)return;seen=true;if(window.turnstile)return draw();var t=document.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';t.async=true;t.onload=function(){window.turnstile.ready(draw)};document.head.appendChild(t)};
+    var load=function(){if(seen)return;seen=true;if(window.turnstile)return draw();var t=document.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';t.async=true;t.onload=draw;document.head.appendChild(t)};
     form.addEventListener('focusin',load);form.addEventListener('input',load);
     return {load:load,token:function(){return id!==null&&window.turnstile.getResponse(id)||''},again:function(){if(id!==null)window.turnstile.reset(id)}}}
   function addListing(d){return fetch(DB+'/functions/v1/add-listing',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {}}).then(function(x){if(!r.ok)throw new Error(x&&x.message||'');return x})})}
