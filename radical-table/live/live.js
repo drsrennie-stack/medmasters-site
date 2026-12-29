@@ -88,7 +88,7 @@
       put('card_what',readItems('services').map(function(x){return x.title}).filter(Boolean).join(', ')||g('summary').value.trim());put('card_city',p[0].trim());if(st&&!g('card_state').value)g('card_state').value=st;
       put('card_contact',inf.querySelector('[name=show_phone]').checked&&g('phone').value.trim()||inf.querySelector('[name=show_email]').checked&&g('public_email').value.trim()||'')}
     function cardCheck(){
-      if(!inf.querySelector('[name=card_now]').checked)return true;var c=g('card_contact').value.trim();
+      if(!inf.querySelector('[name=card_now]').checked)return true;if(!g('email').value.trim())return bad(5,inf.querySelector('[name=card_now]'),'The small card needs an email from you. Add one in step 1, or uncheck this box and we will help you with the card.');var c=g('card_contact').value.trim();
       if(!g('type').value)return bad(1,g('type'),'Please choose your type of business, so your card goes in the right place.');
       if(!g('card_what').value.trim())return bad(5,g('card_what'),'Please say what you do, for your card.');
       if(!g('card_city').value.trim())return bad(5,g('card_city'),'Please type your town, for your card.');
@@ -116,8 +116,9 @@
     function check(){
       inf.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
       if(!g('first_name').value.trim())return bad(1,g('first_name'),'Please type your first name.');
-      if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(g('email').value.trim()))return bad(1,g('email'),'Please type your whole email address, such as name@example.com.');
-      if(!g('business').value.trim())return bad(1,g('business'),'Please type the name of your business.');return true}
+      var em=g('email').value.trim();if(em&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em))return bad(1,g('email'),'Please type your whole email address, such as name@example.com, or leave it empty.');
+      if(!g('business').value.trim())return bad(1,g('business'),'Please type the name of your business.');
+      if(!em&&(at===LAST||at===4)&&g('phone').value.replace(/[^0-9]/g,'').length<10)return bad(4,g('phone'),'Please type a phone number so we can reach you, or add your email in step 1. Your number only shows on your page if you check the box.');return true}
     function allFiles(){return [].concat.apply([],Object.keys(got).map(function(k){if(k=='logo'&&g('havelogo').hidden)return [];return got[k].map(function(o){o.kind=k;return o})}))}
     /* photos are made smaller here, which also removes the place and time a phone hides inside them */
     async function ready(o){
