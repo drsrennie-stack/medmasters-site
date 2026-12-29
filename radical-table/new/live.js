@@ -3,6 +3,16 @@
 (function(){
   var DB='https://ehwhoefzgmepuxkyvgho.supabase.co',KEY='sb_publishable_TpllMMSc_hKTbFsxwLmbVg_BMCNnoL6',OWN=["refinery-aesthetics", "medmasters-collaborative", "dot-orchard-photography"];
   var R=window.RT_ROOT||document,LIVE='',mark=R.querySelector('[data-biz]'),one=mark&&mark.dataset.biz,first=R.getElementById('first'),some=R.getElementById('some'),all=R.getElementById('all'),hits=R.getElementById('hits'),seat=R.getElementById('seated');
+  /* The "are you human" check (Cloudflare Turnstile) on the two forms that make a listing. It sits outside our own space on the page, where Cloudflare can reach it. */
+  function human(form,before){
+    var box=document.createElement('div'),host=window.RT_ROOT&&window.RT_ROOT.host,id=null,seen=false;
+    if(host){var slot=document.createElement('slot');slot.name='human';form.insertBefore(slot,before);box.slot='human';host.append(box)}else form.insertBefore(box,before);
+    var draw=function(){id=window.turnstile.render(box,{sitekey:'0x4AAAAAAHH1r_4UTLICtwV-',theme:'light',action:'listing'})};
+    var load=function(){if(seen)return;seen=true;if(window.turnstile)return draw();var t=document.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';t.async=true;t.onload=function(){window.turnstile.ready(draw)};document.head.appendChild(t)};
+    form.addEventListener('focusin',load);form.addEventListener('input',load);
+    return {load:load,token:function(){return id!==null&&window.turnstile.getResponse(id)||''},again:function(){if(id!==null)window.turnstile.reset(id)}}}
+  function addListing(d){return fetch(DB+'/functions/v1/add-listing',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {}}).then(function(x){if(!r.ok)throw new Error(x&&x.message||'');return x})})}
+  var HUMAN='Please finish the "are you human" check above the button, then press Send again. If you do not see it, write to srennie@medmasterscollaborative.com and we will add your listing for you.';
   var stop=R.getElementById('stop');
   if(stop)stop.addEventListener('submit',function(ev){
     ev.preventDefault();var box=R.getElementById('mail'),said=R.getElementById('stopsaid'),b=stop.querySelector('button'),v=box.value.trim();
@@ -117,8 +127,9 @@
       var b=await new Promise(function(ok){c.toBlob(ok,'image/jpeg',.88)});if(!b)throw 0;return {body:b,type:'image/jpeg'}}
     var EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/svg+xml':'svg','application/pdf':'pdf','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'};
     async function rpc(n,b){var r=await fetch(DB+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error((await r.json().catch(function(){return {}})).message||'');return r.status==204?null:r.json().catch(function(){return null})}
+    var infHuman=human(inf,inf.querySelector('.acts')),d_card=function(){return inf.querySelector('[name=card_now]').checked};
     async function send(){
-      if(!check()||!cardCheck())return;var all=allFiles(),d=read();if(all.length&&!d.rights)return bad(3,inf.querySelector('[name=rights]'),'Please check the box that says you may use these files.');
+      if(!check()||!cardCheck())return;if(d_card()&&!infHuman.token()){infHuman.load();said.textContent=HUMAN;return}var all=allFiles(),d=read();if(all.length&&!d.rights)return bad(3,inf.querySelector('[name=rights]'),'Please check the box that says you may use these files.');
       if(busy)return;busy=true;var btns=inf.querySelectorAll('.acts button');btns.forEach(function(b){b.disabled=true});said.textContent='Sending your answers...';
       try{
         /* trying again after a dropped connection picks up where it stopped */
@@ -133,8 +144,8 @@
         await rpc('page_info_finish',{which:sentId,files:all.map(function(o){return {path:o.path,name:o.file.name,about:o.about||''}})});
         if(d.card_now){
           said.textContent='Putting your card up.';var up='';
-          try{up=await rpc('add_listing',{business:d.business,type:d.type,services:d.card_what,city:d.card_city,state:d.card_state,contact:d.card_contact,website:/^(https?:[/][/])?[^ "<>@]+[.][^ "<>@]+$/i.test(d.website)?d.website:'',owner_name:d.first_name,owner_email:d.email,agreed:true,wants_notes:false,web:g('web').value})}catch(e){}
-          g('donecard').textContent=up==='published'?'Your card is on the website now, under '+d.type+'.':up==='review'?'We are checking your card before it goes up. If you already have a card in the listings, that one stays up.':'Your card did not go up this time. We have your answers, and you can add the card yourself from the business listings.';g('donecard').hidden=g('donesee').hidden=false}
+          try{up=await addListing({token:infHuman.token(),business:d.business,type:d.type,services:d.card_what,city:d.card_city,state:d.card_state,contact:d.card_contact,website:/^(https?:[/][/])?[^ "<>@]+[.][^ "<>@]+$/i.test(d.website)?d.website:'',owner_name:d.first_name,owner_email:d.email,agreed:true,wants_notes:false,web:g('web').value})}catch(e){}
+          g('donecard').textContent=up==='published'?'Your card is on the website now, under '+d.type+'.':up==='review'?'We are checking your card before it goes up, and we will write to you. If you already have a card in the listings, that one stays up.':'Your card did not go up this time. We have your answers, and you can add the card yourself from the business listings.';g('donecard').hidden=g('donesee').hidden=false}
         try{localStorage.removeItem(SAVE)}catch(e){}
         g('donewords').textContent='Your answers'+(all.length?' and '+all.length+(all.length==1?' file':' files'):'')+' came through, '+d.first_name+'.';
         inf.hidden=true;R.querySelector('.walk').parentNode.hidden=true;R.querySelector('.brief .pt').hidden=true;g('infodone').hidden=false;g('infodone').querySelector('h1').focus({preventScroll:true});g('infodone').scrollIntoView({block:'center'});
@@ -174,6 +185,7 @@
   var fl=R.getElementById('freeform');
   // The button stays off until this code is here, so nothing typed can end up in the web address
   if(fl)fl.querySelector('button').disabled=false;
+  var flHuman=fl&&human(fl,fl.querySelector('button'));
   // Each local ad links here with its own place, so the page talks about the same area as the ad
   var pl=/[?&]place=(wisconsin|northern-california)(?:&|$)/.exec(location.search);
   if(fl&&pl&&R.getElementById('fl_where')){
@@ -202,8 +214,9 @@
       if(wrong){x.setAttribute('aria-invalid','true');if(!bad){bad=q[1]||'Please check the website address, or leave it empty.';x.focus()}}});
     if(!bad&&!g('ok').checked){bad='Please check the box that says this is your business and you agree to the policies.';g('ok').focus()}
     if(bad){said.textContent=bad;return}
+    var pass=flHuman.token();if(!pass){flHuman.load();said.textContent=HUMAN;said.focus();return}
     var notes=g('notes').checked;b.disabled=true;said.textContent='Sending...';
-    fetch(DB+'/rest/v1/rpc/add_listing',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({business:v.business,type:v.type,services:v.what,city:v.city,state:v.state,contact:v.public,website:v.web,owner_name:v.name,owner_email:v.email,agreed:true,wants_notes:notes,web:g('hp').value})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(put){
+    addListing({token:pass,business:v.business,type:v.type,services:v.what,city:v.city,state:v.state,contact:v.public,website:v.web,owner_name:v.name,owner_email:v.email,agreed:true,wants_notes:notes,web:g('hp').value}).then(function(put){
       // Kajabi hands each visitor its own copy of the form; we fill in that copy and send it. If it fails, the listing is still saved.
       var kajabi=function(id){return fetch('/forms/'+id+'/embed.js',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
         var k=/name=[\\]*["']authenticity_token[\\]*["'][^>]*?value=[\\]*["']([^"'\\]+)/.exec(t)||/value=[\\]*["']([^"'\\]+)[\\]*["'][^>]*?name=[\\]*["']authenticity_token/.exec(t),d=new URLSearchParams();
@@ -211,7 +224,7 @@
         d.set('form_submission[name]',v.name);d.set('form_submission[email]',v.email);
         return fetch('/forms/'+id+'/form_submissions',{method:'POST',credentials:'same-origin',body:d})}).then(function(r){return r.ok},function(){return false})};
       return (put==='published'?kajabi('2149822245'):Promise.resolve(false)).then(function(mail){return (notes?kajabi('2149822242'):Promise.resolve(false)).then(function(ok){return '/listed?up='+(put==='published'?mail?2:1:0)+(ok?'&notes=1':'')})})
-    }).then(function(to){window.top.location.href=to}).catch(function(){b.disabled=false;said.textContent='That did not go through. Your words are still here, so please try again.'});
+    }).then(function(to){window.top.location.href=to}).catch(function(e){b.disabled=false;flHuman.again();said.textContent=e&&e.message==='human'?HUMAN:'That did not go through. Your words are still here, so please try again.'});
   });
   var lp=R.getElementById('listedp'),up=/[?&]up=([12])/.exec(location.search);
   if(lp&&up){R.getElementById('listedh').textContent='Your business is on our website.';lp.textContent='Thank you. You can see your card in the business listings now, under the kind of business you picked.'+(up[1]==='2'?' We sent you an email that tells you how to change it or take it down.':'')}
