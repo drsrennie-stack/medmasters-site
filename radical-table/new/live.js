@@ -263,7 +263,7 @@
       [].slice.call(lc.children).forEach(function(n){if(n!==mine)n.remove()});
       names.forEach(function(k){
         var g=mk('section','','grp'),ul=mk('ul');g.append(mk('h2',k),ul);lc.insertBefore(g,mine);
-        rows.forEach(function(o){if(o.type!==k)return;var li=mk('li'),ls=mk('p','','ln');o.words=[o.name,o.type,o.sv,o.more].join(' ').toLowerCase();o.town=o.town||'';got[2].forEach(function(t){if(t.which===o.id)o.n=t.n});o.links.forEach(function(x){ls.append(to(x[0],x[1],o.name,x[2]))});if(o.mem){li.className='mem';[[o.mem.card_photo_url,o.mem.card_photo_alt,'shot'],[o.mem.logo_url,'','lg']].forEach(function(x){if(!x[0])return;var i=mk('img','',x[2]);i.src=x[0];i.alt=x[1]||'';i.loading='lazy';if(x[2]==='lg'){var w=mk('span','','lgw');w.style.background=/^#[0-9a-f]{6}$/i.test(o.mem.card_color)?o.mem.card_color:'#1a1817';w.append(i);i=w}li.append(i)})}
+        rows.forEach(function(o){if(o.type!==k)return;var li=mk('li'),ls=mk('p','','ln');o.words=[o.name,o.type,o.sv,o.more].join(' ').toLowerCase();o.town=o.town||'';got[2].forEach(function(t){if(t.which===o.id)o.n=t.n});o.links.forEach(function(x){ls.append(to(x[0],x[1],o.name,x[2]))});if(o.mem){li.className='mem';[[o.mem.card_photo_url,o.mem.card_photo_alt,'shot'],[o.mem.logo_url,'','lg']].forEach(function(x){if(!x[0])return;var i=mk('img','',x[2]);i.src=x[0];i.alt=x[1]||'';i.loading='lazy';if(x[2]==='lg'){var w=mk('span','','lgw');w.style.background=/^#[0-9a-f]{6}$/i.test(o.mem.card_color)?o.mem.card_color:'#1a1817';if(pale(o.mem))i.style.maxHeight='104px';w.append(i);i=w}li.append(i)})}
         li.append(mk('h3',o.name),mk('p',o.mem?o.mem.summary:o.sv),mk('p',o.town+(o.mem?'. Member of The Radical Table.':''),'soft'),ls,thumb(o));o.li=li;ul.append(li)})});
       ['All'].concat(names).forEach(function(t){var b=mk('button',t);b.type='button';b.setAttribute('aria-pressed',String(t==='All'));b.onclick=function(){kind=t==='All'?'':t;[].forEach.call(kinds.children,function(x){x.setAttribute('aria-pressed',String(x===b))});run()};kinds.append(b)});
       kinds.hidden=false;run();
@@ -357,14 +357,16 @@
   /* a member's own video: it plays inside the banner when someone presses the button, never by itself.
      An ad can link to /?meet=<page name> so the main page opens on that member and stays there. */
   var FILM={'refinery-aesthetics':'refinery'},meet=new URLSearchParams(location.search).get('meet');
+  /* a white card (To Have & Hold): dark buttons, and the banner keeps its dark look with the name in words */
+  function pale(b){var c=/^#[0-9a-f]{6}$/i.test(b.card_color||'')&&parseInt(b.card_color.slice(1),16);return c!==false&&(c>>16)*.299+(c>>8&255)*.587+(c&255)*.114>186}
   function banners(a){
     if(meet&&a.some(function(b){return b.slug===meet}))a=a.filter(function(b){return b.slug===meet}).concat(a.filter(function(b){return b.slug!==meet}));else meet=null;
     var still=matchMedia('(prefers-reduced-motion: reduce)').matches,at=0,play=!still&&a.length>1&&!meet,over=false,timer,lab,said=el('p','sr'),
     slides=a.map(function(b,n){
       var s=el('div','slide'),pic=el('div','shot'),i=el('img'),say=el('div','words'),in1=el('div','inner');
-      s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',(n+1)+' of '+a.length+': '+b.name);s.style.setProperty('--tone',/^#[0-9a-f]{6}$/i.test(b.card_color||'')?b.card_color:'#1C1816');
+      s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',(n+1)+' of '+a.length+': '+b.name);s.style.setProperty('--tone',/^#[0-9a-f]{6}$/i.test(b.card_color||'')&&!pale(b)?b.card_color:'#1C1816');
       i.alt='';i.src=b.banner_photo_url||b.photo_url||'';i.style.objectPosition=b.banner_photo_url?'50% 50%':b.photo_position;if(i.getAttribute('src'))pic.appendChild(i);
-      if(b.logo_url){var l=el('img','lg');l.src=b.logo_url;l.alt=b.name;say.appendChild(l)}else say.appendChild(el('p','nm',b.name));
+      if(b.logo_url&&!pale(b)){var l=el('img','lg');l.src=b.logo_url;l.alt=b.name;say.appendChild(l)}else say.appendChild(el('p','nm',b.name));
       add(say,el('p','line',b.banner_line||b.summary),el('p','where',b.area),link(pageOf(b.slug),'Meet '+(b.person?b.person.split(',')[0]:b.name),'btn'));
       if(FILM[b.slug]){
         var w=el('button','film1','Watch the video'),url=R.getElementById('show')?FILMS+FILM[b.slug]:'';w.type='button';
@@ -398,11 +400,11 @@
   function shop(b,pic,tag){
     var top=el('div','top'),v=link(pageOf(b.slug),'','cover'),i=el('img'),ul=el('ul'),tone=/^#[0-9a-f]{6}$/i.test(b.card_color||'')?b.card_color:'#1C1816';
     top.style.background=tone;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
-    if(b.logo_url){var l=el('img');l.src=b.logo_url;l.alt='';top.appendChild(l)}else top.appendChild(el('span',null,b.name));
+    if(b.logo_url){var l=el('img');l.src=b.logo_url;l.alt='';top.appendChild(l);if(pale(b)){l.style.maxHeight='92px';top.style.borderBottom='1px solid #D9D5D0'}}else top.appendChild(el('span',null,b.name));
     if(!b.logo_url)top.setAttribute('aria-hidden','true');
     i.alt='';i.src=b.card_photo_url||b.photo_url||'';if(!b.card_photo_url)v.className='cover whole',v.style.background=tone;if(i.getAttribute('src'))v.appendChild(i);
     b.business_services.slice().sort(byPlace).map(function(s){return s.title}).concat(b.listings.slice().sort(byPlace).filter(function(o){return o.kind!=='Service'}).map(function(o){return o.title+(/^coming soon/i.test(o.description||'')?' (coming soon)':'')})).slice(0,6).forEach(function(t){ul.appendChild(el('li',null,t))});
-    var go=b.action_url?link(b.action_url,b.action_label||'Contact','btn'):null;if(go)go.style.background=go.style.borderColor=tone;
+    var go=b.action_url?link(b.action_url,b.action_label||'Contact','btn'):null;if(go)go.style.background=go.style.borderColor=pale(b)?'#1C1816':tone;
     var box=el('details'),h=el('h3',null,b.name),sum=add(el('summary'),top,add(el('span','nmrow'),add(el('span'),h,b===fresh?el('span','joined','Just joined'):null),el('i')));
     h.id='shop-'+b.slug;
     var c=add(el(tag||'li'),add(box,sum,pic&&v.firstChild?v:null,add(el('div','in'),el('p','small soft',b.area),ul,go,add(el('p','pg1'),link(pageOf(b.slug),'See their page')))));c.dataset.id=b.slug;return c;
