@@ -344,7 +344,9 @@
     return a;
   }
   var FILMS='https://drsrennie-stack.github.io/medmasters-site/radical-table/videos/members/';
-  function pageOf(s){return OWN.indexOf(s)>=0?s+'.html':'business.html?b='+encodeURIComponent(s)}
+  /* a member whose page lives on its own address: their card opens it directly */
+  var SITE={'westover-land-improvement':'https://drsrennie-stack.github.io/theradicaltable/westover/?from=The%20Radical%20Table'};
+  function pageOf(s){return SITE[s]?SITE[s]:OWN.indexOf(s)>=0?s+'.html':'business.html?b='+encodeURIComponent(s)}
   function photo(b,alt){
     if(!b.photo_url)return null;
     var i=el('img');i.src=b.photo_url;i.alt=alt;i.style.objectPosition=b.photo_position;return i;
@@ -421,7 +423,7 @@
   function section(title,body){return add(el('section'),el('h2',null,title),body)}
   function profile(b){
     document.title=b.name+': The Radical Table';
-    var c=document.querySelector('link[rel=canonical]');if(c&&LIVE)c.href=LIVE+pageOf(b.slug).replace('.html','');
+    var c=document.querySelector('link[rel=canonical]');if(c&&LIVE)c.href=SITE[b.slug]?SITE[b.slug].split('?')[0]:LIVE+pageOf(b.slug).replace('.html','');
     var say=add(el('div'),el('h1',null,b.name),el('p','big',b.summary),el('p','soft',b.area)),acts=el('div','acts'),copy=el('button','btn alt','Copy page link'),said=el('p','small soft');
     say.firstChild.tabIndex=-1;copy.type='button';copy.id='copy';said.id='copied';said.setAttribute('role','status');
     add(say,add(acts,b.action_url?link(b.action_url,b.action_label||'Contact','btn'):null,copy),said);
@@ -452,7 +454,10 @@
     var offers=[];list.forEach(function(b){b.listings.sort(byPlace).forEach(function(o){offers.push(offer(b,o))})});
     if(first&&!some&&list.length){
       /* the main page: the same picture cards as the marketplace, three at a time */
-      var row=el('ul','shops');(list.length>3?turn(list,1):list.slice().reverse()).forEach(function(b){row.appendChild(shop(b))});
+      var row=el('ul','shops'),three=list.length>3?turn(list,1):list.slice().reverse();
+      /* the newest member stays on the main page for 30 days, in the first spot */
+      if(fresh)three=[fresh].concat(three.filter(function(b){return b!==fresh})).slice(0,3);
+      three.forEach(function(b){row.appendChild(shop(b))});
       first.className='';first.textContent='';first.appendChild(row);
     }
     if(first&&some&&list.length){
