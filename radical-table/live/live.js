@@ -453,11 +453,8 @@
     }
     var offers=[];list.forEach(function(b){b.listings.sort(byPlace).forEach(function(o){offers.push(offer(b,o))})});
     if(first&&!some&&list.length){
-      /* the main page: the same picture cards as the marketplace, three at a time */
-      var row=el('ul','shops'),three=list.length>3?turn(list,1):list.slice().reverse();
-      /* the newest member stays on the main page for 30 days, in the first spot */
-      if(fresh)three=[fresh].concat(three.filter(function(b){return b!==fresh})).slice(0,3);
-      three.forEach(function(b){row.appendChild(shop(b))});
+      /* the main page: every business has its card here, with the newest one first */
+      var row=el('ul','shops');(fresh?[fresh].concat(list.filter(function(b){return b!==fresh})):list).forEach(function(b){row.appendChild(shop(b))});
       first.className='';first.textContent='';first.appendChild(row);
     }
     if(first&&some&&list.length){
@@ -483,7 +480,11 @@
       }}
     /* the page for one Table: the businesses that belong to it */
     if(seat){var near=list.filter(function(b){return (b.area+' '+b.places).toLowerCase().indexOf(seat.dataset.area)>=0});if(near.length){var sr=el('ul','shops');near.forEach(function(b){sr.appendChild(shop(b))});seat.textContent='';seat.appendChild(sr)}}
-    if(show)banners(turned(list));
+    if(show){
+      /* main page: each business is in the scrolling banner for its first 30 days. If nobody is that new, everyone takes turns. Find a Business always shows everyone. */
+      var recent=first&&!some?list.filter(function(b){return b.slug===meet||Date.now()-Date.parse(b.created_at)<30*864e5}):[];
+      banners(recent.length?recent.slice().reverse():turned(list));
+    }
     if(hits){
       hits.className='shops';hits.textContent='';list.forEach(function(b){hits.appendChild(shop(b,false,'article'))});
       /* once a photographer is listed, "Photographers: this spot is open" goes away */
