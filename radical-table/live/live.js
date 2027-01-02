@@ -414,6 +414,21 @@
     h.id='shop-'+b.slug;
     var c=add(el(tag||'li'),add(box,sum,pic&&v.firstChild?v:null,add(el('div','in'),el('p','small soft',b.area),ul,go,add(el('p','pg1'),link(pageOf(b.slug),'See their page')))));c.dataset.id=b.slug;return c;
   }
+  /* a free listing: a small card with words and contact only. The pictures, the logo and the page come with membership. */
+  function small(o,tag){
+    var mail=o.contact.indexOf('@')>0,d=o.contact.replace(/[^0-9]/g,''),ln=el('p'),inn=el('div','in'),h=el('h3',null,o.business);
+    inn.style.paddingTop='16px';ln.style.cssText='display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px';
+    [[mail?'mailto:'+o.contact:'tel:'+(d.length===10?'+1':'+')+d,mail?'Email':o.contact],/^https?:[/][/]/.test(o.website||'')?[o.website,'Website']:null].forEach(function(x){
+      if(!x)return;var a=el('a',null,x[1]);a.href=x[0];a.style.cssText='display:inline-flex;align-items:center;min-height:44px';a.appendChild(el('span','sr',': '+o.business));
+      if(x[1]==='Website'){a.target='_blank';a.rel='noopener nofollow ugc';a.appendChild(el('span','sr',' (opens in a new tab)'))}ln.appendChild(a)});
+    var says=el('p',null,o.services);says.style.margin='8px 0';
+    var c=add(el(tag),add(inn,h,says,el('p','small soft',o.city+', '+o.state),ln));c.dataset.id='f'+o.id;return c;
+  }
+  /* free listings, without the ones whose owner already has a member card. If they can't load, the members still show. */
+  function frees(list){
+    return fetch(DB+'/rest/v1/rpc/listings_public',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+      return a.filter(function(o){return !list.some(function(b){return b.name.trim().toLowerCase()===o.business.trim().toLowerCase()&&(b.area+' '+b.places).toLowerCase().indexOf(o.city.trim().toLowerCase())>=0})}).sort(function(x,y){return x.business.toLowerCase()<y.business.toLowerCase()?-1:1})}).catch(function(){return[]});
+  }
   function offer(b,o){
     var from=add(el('p','small soft'),link(pageOf(b.slug),b.name));
     return add(el('li'),add(el('div'),o.kind==='Service'?null:el('span','tag',o.kind),el('h3',null,o.title),el('p',null,o.description),from),o.link_url?link(o.link_url,o.link_label||'Learn more','btn alt'):null);
@@ -471,15 +486,18 @@
         some.textContent='';show3.forEach(function(o){some.appendChild(o)});
       }
     }
-    if(all){all.className='shops';all.textContent='';list.forEach(function(b){all.appendChild(shop(b,true))});
+    if(all)frees(list).then(function(extra){all.className='shops';all.textContent='';list.forEach(function(b){all.appendChild(shop(b,true))});
       /* a button for each type that has a business */
-      var types=[];list.forEach(function(b){if(types.indexOf(b.type)<0)types.push(b.type)});types.sort();
+      var types=[];list.concat(extra).forEach(function(b){if(types.indexOf(b.type)<0)types.push(b.type)});types.sort();
+      var more=el('section'),mu=el('ul','shops');
+      if(extra.length){more.style.margin='44px 0';var mh=el('h2',null,'Free listings'),mp=el('p',null,'Small cards from local businesses. ');mp.style.margin='6px 0 0';mu.style.marginTop='20px';mp.appendChild(link('list-your-business.html','List your business for free'));
+        extra.forEach(function(o){mu.appendChild(small(o,'li'))});all.after(add(more,mh,mp,mu))}
       if(types.length>1&&!R.querySelector('.sorts')){
         var bar=el('div','sorts'),told=el('p','small soft'),btns=[];bar.setAttribute('role','group');bar.setAttribute('aria-label','Show one type of business');told.setAttribute('role','status');
-        var pick=function(t){var n=0;list.forEach(function(b,k){var on=!t||b.type===t;all.children[k].hidden=!on;if(on)n++});btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});told.textContent=n+(n===1?' business':' businesses')};
+        var pick=function(t){var n=0;list.forEach(function(b,k){var on=!t||b.type===t;all.children[k].hidden=!on;if(on)n++});var m=0;extra.forEach(function(o,k){var on=!t||o.type===t;mu.children[k].hidden=!on;if(on)m++});more.hidden=!m;n+=m;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});told.textContent=n+(n===1?' business':' businesses')};
         [''].concat(types).forEach(function(t){var b=el('button',null,t||'All');b.type='button';b.dataset.t=t;b.onclick=function(){pick(t)};btns.push(b);bar.appendChild(b)});
         all.before(bar,told);pick('');
-      }}
+      }});
     /* the page for one Table: the businesses that belong to it */
     if(seat){var near=list.filter(function(b){return (b.area+' '+b.places).toLowerCase().indexOf(seat.dataset.area)>=0});if(near.length){var sr=el('ul','shops');near.forEach(function(b){sr.appendChild(shop(b))});seat.textContent='';seat.appendChild(sr)}}
     if(show){
@@ -488,10 +506,14 @@
       banners(recent.length?recent.slice().reverse():turned(list));
     }
     if(hits){
-      hits.className='shops';hits.textContent='';list.forEach(function(b){hits.appendChild(shop(b,false,'article'))});
+      /* members and free listings together, A to Z, because nobody can pay for a higher spot */
+      frees(list).then(function(extra){
+      var both=list.map(function(b){return[b.name,shop(b,false,'article')]}).concat(extra.map(function(o){return[o.business,small(o,'article')]})).sort(function(x,y){return x[0].toLowerCase()<y[0].toLowerCase()?-1:1});
+      hits.className='shops';hits.textContent='';both.forEach(function(x){hits.appendChild(x[1])});
       /* once a photographer is listed, "Photographers: this spot is open" goes away */
       if(list.some(function(b){return b.type==='Photography and film'}))R.querySelectorAll('.open').forEach(function(s){if(s.querySelector('h3').textContent==='Photographers')s.remove()});
-      window.newBiz(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}));
+      window.newBiz(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}).concat(extra.map(function(o){return{id:'f'+o.id,t:o.type,o:false,z:(o.city+' '+o.state).toLowerCase(),w:[o.business,o.type,o.services].join(' ').toLowerCase()}})));
+      });
     }
   }).catch(function(){if(one==='?')fill(gone('We could not open this page','Please check your connection and try again.'))});
 })();
