@@ -243,6 +243,8 @@
       [].forEach.call(lc.querySelectorAll('section'),function(g){g.hidden=!g.querySelector('li:not([hidden])')});
       said.textContent=n?n+(n===1?' business':' businesses'):'We do not have that business yet. Try another word, or leave the town empty.';
     }
+    /* an ad or post can link here with ?q=words&near=town so the page opens on that business */
+    try{var ask=new URLSearchParams(location.search);q.value=(ask.get('q')||'').slice(0,80);near.value=(ask.get('near')||'').slice(0,80)}catch(e){}
     /* thumbs: a random number kept in this browser lets one person give one and take it back */
     var mineUp={},me='';
     try{me=localStorage.getItem('rt-thumb')||'';mineUp=JSON.parse(localStorage.getItem('rt-thumbs')||'{}')}catch(e){}
