@@ -535,3 +535,5 @@
     }
   }).catch(function(){if(one==='?')fill(gone('We could not open this page','Please check your connection and try again.'))});
 })();
+/* Daily visit totals: see count.js */
+(function(){var t=document.createElement('script');t.async=true;t.src='https://drsrennie-stack.github.io/medmasters-site/radical-table/live/count.js';document.body.appendChild(t)})();
