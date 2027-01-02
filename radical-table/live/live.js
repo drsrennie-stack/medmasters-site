@@ -241,7 +241,7 @@
       var a=q.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),z=near.value.trim().toLowerCase(),n=0;
       rows.forEach(function(o){var w=o.words,ok=(!kind||o.type===kind)&&a.every(function(x){return w.indexOf(x.length>3?x.replace(/s$/,''):x)>=0})&&(!z||o.online||o.town.toLowerCase().indexOf(z)>=0);o.li.hidden=!ok;if(ok)n++});
       [].forEach.call(lc.querySelectorAll('section'),function(g){g.hidden=!g.querySelector('li:not([hidden])')});
-      said.textContent=n?n+(n===1?' business':' businesses'):'We do not have that business yet. Try another word, or leave the town empty.';
+      said.className=n?'sr':'';said.textContent=n?n+(n===1?' business':' businesses'):'We do not have that business yet. Try another word, or leave the town empty.';
     }
     /* an ad or post can link here with ?q=words&near=town so the page opens on that business */
     try{var ask=new URLSearchParams(location.search);q.value=(ask.get('q')||'').slice(0,80);near.value=(ask.get('near')||'').slice(0,80)}catch(e){}
@@ -496,7 +496,7 @@
       if(extra.length){more.style.margin='44px 0';var mh=el('h2',null,'Free listings'),mp=el('p',null,'Small cards from local businesses. ');mp.style.margin='6px 0 0';mu.style.marginTop='20px';mp.appendChild(link('list-your-business.html','List your business for free'));
         extra.forEach(function(o){mu.appendChild(small(o,'li'))});all.after(add(more,mh,mp,mu))}
       if(types.length>1&&!R.querySelector('.sorts')){
-        var bar=el('div','sorts'),told=el('p','small soft'),btns=[];bar.setAttribute('role','group');bar.setAttribute('aria-label','Show one type of business');told.setAttribute('role','status');
+        var bar=el('div','sorts'),told=el('p','sr'),btns=[];bar.setAttribute('role','group');bar.setAttribute('aria-label','Show one type of business');told.setAttribute('role','status');
         var pick=function(t){var n=0;list.forEach(function(b,k){var on=!t||b.type===t;all.children[k].hidden=!on;if(on)n++});var m=0;extra.forEach(function(o,k){var on=!t||o.type===t;mu.children[k].hidden=!on;if(on)m++});more.hidden=!m;n+=m;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});told.textContent=n+(n===1?' business':' businesses')};
         [''].concat(types).forEach(function(t){var b=el('button',null,t||'All');b.type='button';b.dataset.t=t;b.onclick=function(){pick(t)};btns.push(b);bar.appendChild(b)});
         all.before(bar,told);pick('');
@@ -527,9 +527,10 @@
         b.style.cssText='display:flex;flex-direction:column;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;color:#1C1816;font:inherit;text-align:left;cursor:pointer';
         i.src=IMG+t[3]+'.webp';i.alt='';i.width=960;i.height=400;i.style.cssText='display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;border-radius:0';
         w.style.cssText='display:block;padding:12px 16px 14px;line-height:1.35';var nm=el('b',null,t[1]+' Table'),tw=el('span','small soft',t[2]),ct=el('span','small soft',n+(n===1?' business':' businesses'));
-        [nm,tw,ct].forEach(function(x){x.style.display='block';w.appendChild(x);w.appendChild(document.createTextNode(' '))});nm.style.fontWeight='600';
+        /* counts are hidden for now (January 1, 2027): put ct back in this list to show them */
+        [nm,tw].forEach(function(x){x.style.display='block';w.appendChild(x);w.appendChild(document.createTextNode(' '))});nm.style.fontWeight='600';
         b.onclick=function(){pickArea(here===t[0]?'':t[0])};sq.push(b);two.appendChild(add(b,i,w))});
-      fmr.before(two);pickArea('');
+      fmr.before(two);R.getElementById('said').className='sr';pickArea('');
       });
     }
   }).catch(function(){if(one==='?')fill(gone('We could not open this page','Please check your connection and try again.'))});
