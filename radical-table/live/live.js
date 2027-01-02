@@ -310,6 +310,8 @@
 /* the carved scenes on the table cards, for a page copy that doesn't have them yet */
   R.querySelectorAll('.tables p').forEach(function(t){if(t.textContent==='Fairfield, Vacaville and nearby.')t.textContent='Fairfield, Vacaville, Napa and surrounding areas.'});
   R.querySelectorAll('.tables li').forEach(function(l,k){if(l.querySelector('.art')||k>2)return;var i=document.createElement('img');i.className='art';i.alt='';i.width=960;i.height=400;i.src='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/'+['golden-gate','central-wisconsin','united-states'][k]+'.webp';l.insertBefore(i,l.firstChild)});
+  /* plainer words for a pasted page copy that still has the old ones */
+  R.querySelectorAll('.pt p,details p').forEach(function(p){p.childNodes.forEach(function(n){if(n.nodeType!==3)return;var t=n.textContent,u=t.replace('Search is free, and nobody can pay for a higher spot.','Pick your area, or search for what you need.').replace(' We are new and growing, starting in Northern California and Central Wisconsin.','').replace("Listings are free, they're in A to Z order, and nobody can pay for a higher spot.",'Listings are free.').replace(' gets a turn, and nobody can pay to go first.',' gets a turn.');if(u!==t)n.textContent=u})});
   if(!one&&!first&&!all&&!hits&&!seat&&!R.getElementById('notyet'))return;
   /* the mission on the main page plays like an ad, one thought at a time. The full words stay in the page for screen readers, and for people who turn motion off. */
   (function(){
@@ -506,13 +508,27 @@
       banners(recent.length?recent.slice().reverse():turned(list));
     }
     if(hits){
-      /* members and free listings together, A to Z, because nobody can pay for a higher spot */
+      /* members and free listings together, A to Z */
       frees(list).then(function(extra){
       var both=list.map(function(b){return[b.name,shop(b,false,'article')]}).concat(extra.map(function(o){return[o.business,small(o,'article')]})).sort(function(x,y){return x[0].toLowerCase()<y[0].toLowerCase()?-1:1});
       hits.className='shops';hits.textContent='';both.forEach(function(x){hits.appendChild(x[1])});
       /* once a photographer is listed, "Photographers: this spot is open" goes away */
       if(list.some(function(b){return b.type==='Photography and film'}))R.querySelectorAll('.open').forEach(function(s){if(s.querySelector('h3').textContent==='Photographers')s.remove()});
-      window.newBiz(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}).concat(extra.map(function(o){return{id:'f'+o.id,t:o.type,o:false,z:(o.city+' '+o.state).toLowerCase(),w:[o.business,o.type,o.services].join(' ').toLowerCase()}})));
+      var every=(list.map(function(b){return{id:b.slug,t:b.type,o:b.works_online,z:(b.area+' '+b.places).toLowerCase(),w:[b.name,b.type,b.person,b.summary,b.search_words].concat(b.business_services.map(function(s){return s.title+' '+s.description})).join(' ').toLowerCase()}}).concat(extra.map(function(o){return{id:'f'+o.id,t:o.type,o:false,z:(o.city+' '+o.state).toLowerCase(),w:[o.business,o.type,o.services].join(' ').toLowerCase()}})));
+      /* two squares, one for each Table. Pressing one shows the businesses in that area; pressing it again shows everyone. */
+      var IMG='https://drsrennie-stack.github.io/medmasters-site/radical-table/images/tables/',fmr=R.getElementById('find'),here='',two=el('div'),sq=[];
+      two.setAttribute('role','group');two.setAttribute('aria-label','Pick your area');two.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.5vw,24px);margin:22px 0 30px;max-width:760px';
+      function inArea(b,k){return b.o||b.z.indexOf(k)>=0}
+      function pickArea(k){here=k;every.forEach(function(b){if(k&&!inArea(b,k))hits.querySelector('[data-id="'+b.id+'"]').hidden=true});window.newBiz(k?every.filter(function(b){return inArea(b,k)}):every);
+        sq.forEach(function(b){var on=b.dataset.k===k;b.setAttribute('aria-pressed',String(on));b.style.boxShadow=on?'0 0 0 3px #1C1816':'0 1px 3px #4A382833,0 8px 22px #4A38281F'})}
+      [['wisconsin','Central Wisconsin','Stevens Point, Plover and nearby','central-wisconsin'],['california','Northern California','Fairfield, Vacaville, Napa and nearby','golden-gate']].forEach(function(t){
+        var b=el('button'),i=el('img'),n=every.filter(function(x){return inArea(x,t[0])}).length,w=el('span');b.type='button';b.dataset.k=t[0];
+        b.style.cssText='display:flex;flex-direction:column;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;color:#1C1816;font:inherit;text-align:left;cursor:pointer';
+        i.src=IMG+t[3]+'.webp';i.alt='';i.width=960;i.height=400;i.style.cssText='display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;border-radius:0';
+        w.style.cssText='display:block;padding:12px 16px 14px;line-height:1.35';var nm=el('b',null,t[1]+' Table'),tw=el('span','small soft',t[2]),ct=el('span','small soft',n+(n===1?' business':' businesses'));
+        [nm,tw,ct].forEach(function(x){x.style.display='block';w.appendChild(x);w.appendChild(document.createTextNode(' '))});nm.style.fontWeight='600';
+        b.onclick=function(){pickArea(here===t[0]?'':t[0])};sq.push(b);two.appendChild(add(b,i,w))});
+      fmr.before(two);pickArea('');
       });
     }
   }).catch(function(){if(one==='?')fill(gone('We could not open this page','Please check your connection and try again.'))});
