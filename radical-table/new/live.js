@@ -414,15 +414,15 @@
     h.id='shop-'+b.slug;
     var c=add(el(tag||'li'),add(box,sum,pic&&v.firstChild?v:null,add(el('div','in'),el('p','small soft',b.area),ul,go,add(el('p','pg1'),link(pageOf(b.slug),'See their page')))));c.dataset.id=b.slug;return c;
   }
-  /* a free listing: a small card with words and contact only. The pictures, the logo and the page come with membership. */
+  /* a free listing: a small card with the name and contact; the arrow opens the words. The pictures, the logo and the page come with membership. */
   function small(o,tag){
-    var mail=o.contact.indexOf('@')>0,d=o.contact.replace(/[^0-9]/g,''),ln=el('p'),inn=el('div','in'),h=el('h3',null,o.business);
-    inn.style.paddingTop='16px';ln.style.cssText='display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px';
+    var mail=o.contact.indexOf('@')>0,d=o.contact.replace(/[^0-9]/g,''),ln=el('p'),box=el('details'),h=el('h3',null,o.business);
+    ln.style.cssText='display:flex;flex-wrap:wrap;gap:0 20px;padding:0 16px 8px';
     [[mail?'mailto:'+o.contact:'tel:'+(d.length===10?'+1':'+')+d,mail?'Email':o.contact],/^https?:[/][/]/.test(o.website||'')?[o.website,'Website']:null].forEach(function(x){
       if(!x)return;var a=el('a',null,x[1]);a.href=x[0];a.style.cssText='display:inline-flex;align-items:center;min-height:44px';a.appendChild(el('span','sr',': '+o.business));
       if(x[1]==='Website'){a.target='_blank';a.rel='noopener nofollow ugc';a.appendChild(el('span','sr',' (opens in a new tab)'))}ln.appendChild(a)});
-    var says=el('p',null,o.services);says.style.margin='8px 0';
-    var c=add(el(tag),add(inn,h,says,el('p','small soft',o.city+', '+o.state),ln));c.dataset.id='f'+o.id;return c;
+    var says=el('p',null,o.services);says.style.margin='0 0 8px';
+    var c=add(el(tag),add(box,add(el('summary'),add(el('span','nmrow'),add(el('span'),h),el('i'))),add(el('div','in'),says,el('p','small soft',o.city+', '+o.state))),ln);c.dataset.id='f'+o.id;return c;
   }
   /* free listings, without the ones whose owner already has a member card. If they can't load, the members still show. */
   function frees(list){
